@@ -3,8 +3,6 @@
 // Kırmızı ve yeşil YOK (onları ileride uyarılar için saklıyoruz).
 // Her sette ilk 5 renk hazır kategoriler için, kalan 3 renk yeni eklenecek kategoriler için.
 
-import type { IconName } from "./Icon";
-
 export type Palette = {
   id: string;
   name: string;
@@ -12,12 +10,14 @@ export type Palette = {
   colors: string[]; // 8 renk
 };
 
-export const DEFAULT_CATEGORIES: { name: string; icon: IconName }[] = [
-  { name: "Yemek", icon: "food" },
-  { name: "Ulaşım", icon: "transport" },
-  { name: "Ev", icon: "home" },
-  { name: "Eğlence", icon: "fun" },
-  { name: "Diğer", icon: "other" },
+// Kategori simgeleri: iOS emojileri, arka plansız.
+// iPhone'da Apple'ın kendi emojileri görünür; diğer cihazlarda o cihazın emojileri.
+export const DEFAULT_CATEGORIES: { name: string; emoji: string }[] = [
+  { name: "Yemek", emoji: "🍽️" },
+  { name: "Ulaşım", emoji: "🚌" },
+  { name: "Ev", emoji: "🏠" },
+  { name: "Eğlence", emoji: "🎉" },
+  { name: "Diğer", emoji: "📦" },
 ];
 
 export const PALETTES: Palette[] = [

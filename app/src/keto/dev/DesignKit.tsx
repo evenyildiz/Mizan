@@ -1,10 +1,11 @@
 // Tasarım kiti: Keto'nun renklerini, yazılarını ve yapı taşlarını tek sayfada gösterir.
 // Gerçek ekranlar yapılınca bu sayfa sadece geliştirme sırasında kullanılacak.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "../design/Icon";
 import { Wordmark, LensMark } from "../design/Logo";
 import { PALETTES, DEFAULT_CATEGORIES } from "../design/palettes";
+import { SCHEMES, FIERY_OCEAN, type Scheme } from "../design/schemes";
 import { Button, AddButton, IconButton, Group, Row, Amount } from "../design/parts";
 import "./design-kit.css";
 
@@ -12,8 +13,74 @@ type Theme = "auto" | "light" | "dark";
 
 const SAMPLE_SHARES = [34, 22, 20, 14, 10]; // örnek ay dağılımı (%)
 
+function useResolvedTheme(theme: Theme): "light" | "dark" {
+  const [sysDark, setSysDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
+  useEffect(() => {
+    const m = matchMedia("(prefers-color-scheme: dark)");
+    const on = () => setSysDark(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return theme === "auto" ? (sysDark ? "dark" : "light") : theme;
+}
+
+const RECENT = [
+  { cat: 0, title: "Öğle yemeği", amount: 245 },
+  { cat: 1, title: "Metro kartı", amount: 100 },
+  { cat: 3, title: "Sinema", amount: 320 },
+];
+
+/** Yeni paletin bir seçeneğini küçük bir ana ekran taslağında gösterir */
+function MiniHome({ scheme, mode }: { scheme: Scheme; mode: "light" | "dark" }) {
+  const v = scheme[mode];
+  return (
+    <div className="mini" style={{ background: v.bg, color: v.label }}>
+      <div className="mini-top" style={{ color: v.accent }}>
+        <Wordmark size={22} withMark />
+        <Icon name="gear" size={20} />
+      </div>
+      <div className="mini-hero" style={{ background: v.hero, color: v.heroText }}>
+        <span className="mini-cap">Bu ay</span>
+        <span className="mini-total">
+          <Amount value={12480.5} size="xl" />
+        </span>
+        <div className="kit-bar mini-bar" aria-hidden="true">
+          {SAMPLE_SHARES.map((s, i) => (
+            <span key={i} style={{ flex: s, background: PALETTES[0].colors[i] }} />
+          ))}
+        </div>
+      </div>
+      <span className="mini-sec" style={{ color: v.label2 }}>Son harcamalar</span>
+      <div className="mini-list" style={{ background: v.card }}>
+        {RECENT.map((r) => (
+          <div key={r.title} className="mini-row">
+            <span className="mini-emoji">{DEFAULT_CATEGORIES[r.cat].emoji}</span>
+            <span className="mini-row-t">
+              {r.title}
+              <small style={{ color: v.label2 }}>{DEFAULT_CATEGORIES[r.cat].name}</small>
+            </span>
+            <Amount value={r.amount} />
+          </div>
+        ))}
+        <div className="mini-row mini-swipe">
+          <span className="mini-emoji">{DEFAULT_CATEGORIES[2].emoji}</span>
+          <span className="mini-row-t">
+            Elektrik faturası
+            <small style={{ color: v.label2 }}>Ev</small>
+          </span>
+          <span className="mini-del" style={{ background: v.warn }}>Sil</span>
+        </div>
+      </div>
+      <button type="button" className="mini-add" style={{ background: v.add, color: v.onAdd }} aria-label="Ekle">
+        <Icon name="plus" size={26} weight={2} />
+      </button>
+    </div>
+  );
+}
+
 export function DesignKit() {
   const [theme, setTheme] = useState<Theme>("auto");
+  const mode = useResolvedTheme(theme);
 
   return (
     <div className="keto-root" data-theme={theme === "auto" ? undefined : theme}>
@@ -22,7 +89,7 @@ export function DesignKit() {
           <h1 className="kit-title">Tasarım kiti</h1>
           <p className="kit-lead">
             Keto'nun renkleri, yazıları ve butonları. Seçmen gereken iki yer var:{" "}
-            <b>logo yazısı</b> ve <b>kategori renkleri</b>.
+            <b>yeni paletin nasıl kullanılacağı</b> ve <b>kategori renkleri</b>.
           </p>
           <div className="kit-seg" role="radiogroup" aria-label="Tema">
             {(["auto", "light", "dark"] as Theme[]).map((t) => (
@@ -39,31 +106,43 @@ export function DesignKit() {
           </div>
         </header>
 
-        {/* 1. Logo yazısı */}
+        {/* 1. Logo yazısı (seçildi: mercekli) */}
         <section className="kit-sec">
-          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Logo yazısı</h2>
-          <div className="kit-two">
-            {[false, true].map((withMark) => (
-              <div key={String(withMark)} className="kit-card kit-logo">
-                <div className="kit-logo-big"><Wordmark size={56} withMark={withMark} /></div>
-                <div className="kit-logo-bar">
-                  <Wordmark size={22} withMark={withMark} />
-                  <IconButton icon="gear" label="Ayarlar" />
-                </div>
-                <p className="kit-cap">
-                  <b>{withMark ? "2 · Mercekli" : "1 · Sade"}</b>{" "}
-                  {withMark
-                    ? "Yanında küçük mercek sembolü. Daha tanınır, ikonla bağ kurar."
-                    : "Sadece yazı. En sakin, Apple'ın kendi uygulamaları gibi."}
-                </p>
+          <h2 className="kit-h2"><span className="kit-pick kit-done">Seçildi</span> Logo yazısı</h2>
+          <div className="kit-card kit-logo kit-logo-one">
+            <div className="kit-logo-big"><Wordmark size={56} withMark /></div>
+            <div className="kit-logo-bar">
+              <Wordmark size={22} withMark />
+              <IconButton icon="gear" label="Ayarlar" />
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Genel palet */}
+        <section className="kit-sec">
+          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Yeni palet: nasıl kullanılsın?</h2>
+          <div className="kit-card kit-fiery">
+            {Object.entries(FIERY_OCEAN).map(([k, c]) => (
+              <div key={k} className="kit-fiery-sw">
+                <i style={{ background: c }} />
+                <code>{c}</code>
+              </div>
+            ))}
+          </div>
+          <div className="kit-three kit-minis">
+            {SCHEMES.map((sc) => (
+              <div key={sc.id}>
+                <MiniHome scheme={sc} mode={mode} />
+                <h3 className="kit-h3 kit-mini-name">{sc.name}</h3>
+                <p className="kit-cap kit-mini-note">{sc.note}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 2. Kategori renkleri */}
+        {/* 3. Kategori renkleri (grafik çubuğu için) */}
         <section className="kit-sec">
-          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Kategori renkleri</h2>
+          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Kategori renkleri (grafik çubuğu)</h2>
           <div className="kit-three">
             {PALETTES.map((p) => (
               <div key={p.id} className="kit-card kit-pal">
@@ -76,10 +155,9 @@ export function DesignKit() {
                 <ul className="kit-cats">
                   {DEFAULT_CATEGORIES.map((c, i) => (
                     <li key={c.name}>
-                      <span className="kit-cat-ic" style={{ background: p.colors[i] }}>
-                        <Icon name={c.icon} size={17} weight={1.8} />
-                      </span>
+                      <span className="kit-cat-emoji">{c.emoji}</span>
                       <span className="kit-cat-name">{c.name}</span>
+                      <i className="kit-cat-dot" style={{ background: p.colors[i] }} />
                       <span className="kit-cat-pct">%{SAMPLE_SHARES[i]}</span>
                     </li>
                   ))}

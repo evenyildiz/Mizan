@@ -104,3 +104,48 @@
 .kit-btn-row { display: flex; align-items: center; gap: var(--keto-s4); margin-top: var(--keto-s2); }
 
 .kit-foot { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--keto-label-3); font: 600 13px var(--keto-font); }
+
+/* Seçildi etiketi */
+.kit-done { color: var(--keto-label-2); background: var(--keto-fill); }
+.kit-logo-one { max-width: 520px; }
+
+/* Kategori emojileri: arka plansız */
+.kit-cat-emoji { width: 30px; font-size: 24px; line-height: 30px; text-align: center; flex: none; }
+.kit-cat-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* Yeni palet */
+.kit-fiery { display: flex; gap: var(--keto-s3); margin-bottom: var(--keto-s4); padding: var(--keto-s4); }
+.kit-fiery-sw { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.kit-fiery-sw i { height: 44px; border-radius: var(--keto-r-sm); box-shadow: inset 0 0 0 0.5px var(--keto-separator); }
+.kit-fiery-sw code { font: 500 11px var(--keto-font); color: var(--keto-label-2); text-align: center; }
+.kit-mini-name { margin: var(--keto-s3) var(--keto-s1) 0; }
+.kit-mini-note { margin: 4px var(--keto-s1) 0; }
+
+/* Küçük ana ekran taslağı */
+.mini {
+  position: relative;
+  border-radius: 34px;
+  padding: var(--keto-s5) var(--keto-s4) 96px;
+  box-shadow: inset 0 0 0 0.5px var(--keto-separator);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow: hidden;
+}
+.mini-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--keto-s4); padding: 0 var(--keto-s1); }
+.mini-hero { border-radius: var(--keto-r-lg); padding: var(--keto-s4); display: grid; gap: 2px; }
+.mini-cap { font: var(--keto-footnote); opacity: 0.7; }
+.mini-total .keto-amount-xl { font-size: 38px; }
+.mini-bar { margin: var(--keto-s3) 0 0; height: 8px; }
+.mini-sec { display: block; font: var(--keto-footnote); text-transform: uppercase; letter-spacing: 0.02em; margin: var(--keto-s5) var(--keto-s3) var(--keto-s2); }
+.mini-list { border-radius: var(--keto-r-lg); overflow: hidden; }
+.mini-row { display: flex; align-items: center; gap: var(--keto-s3); padding: 10px var(--keto-s3); font: var(--keto-callout); }
+.mini-row + .mini-row { border-top: 0.5px solid var(--keto-separator); }
+.mini-emoji { font-size: 24px; width: 30px; text-align: center; flex: none; }
+.mini-row-t { flex: 1; min-width: 0; display: grid; }
+.mini-row-t small { font: var(--keto-caption); }
+.mini-swipe { padding-right: 0; }
+.mini-del { align-self: stretch; display: grid; place-items: center; padding: 0 var(--keto-s5); margin: -10px 0; color: #fff; font: var(--keto-headline); }
+.mini-add {
+  position: absolute; right: var(--keto-s5); bottom: var(--keto-s5);
+  appearance: none; border: 0; width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+}

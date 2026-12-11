@@ -42,6 +42,8 @@ Sakin, rafine, akışkan, derin, kaliteli hissettiren.
   - Koyu temada: `#5FA8D3` aynı tonun açık hali (çünkü #003049 siyah zeminde kaybolur)
   - Koyu temada `#003049` arka planda, camın arkasındaki derin renk tonu olarak kullanılabilir
 - **Arka planlar:** iOS'un sistem renkleri (açıkta açık gri, koyuda tam siyah)
+- **Genel palet (karar: 11 Aralık 2026): "Fiery Ocean"**: `#780000` lav kırmızısı, `#C1121F` bayrak kırmızısı,
+  `#FDF0D5` krem, `#003049` derin lacivert, `#669BBC` gök mavisi. Nasıl yerleşeceği seçilecek.
 - **Kategori renkleri:** lacivertle uyumlu, birbirinden kolay ayırt edilen, sakin tonlar. Claude Code önersin, ben seçeyim.
 
 ## Cam efekti (Liquid Glass)
@@ -81,6 +83,7 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
 - **Gölge:** neredeyse hiç; derinliği cam ve katmanlar versin
 - **Listeler:** Ayarlar uygulamasındaki gibi gruplanmış satırlar
 - **İkonlar:** ince çizgili, SF Symbols tarzı
+- **Kategori simgeleri:** iOS emojileri, arka plansız (karar: 11 Aralık 2026)
 
 ## Logo
 Seçilen yön: **"Mercek"**, yani orkanın gözünün arkasındaki beyaz lekenin geometrik hali.
@@ -103,7 +106,7 @@ Hazır deneme: `referanslar/logo-mercek.html` (tarayıcıda aç). Son hali bunun
 
 **Yazı logo (uygulamanın içi):**
 - Küçük harflerle, sistem yazı tipinde (SF Pro), kalın "keto".
-- Yanında küçük bir mercek sembolü olabilir. Olsun mu, olmasın mı, 2 seçenek göster.
+- Yanında küçük mercek sembolü **olacak** (karar: 11 Aralık 2026).
 - Açılış ekranında ve ana sayfanın başlığında kullanılır.
 
 **Logo animasyonu:** Uygulama açılırken iki daire yayı birbirine doğru kayar, kesiştikleri yerde
