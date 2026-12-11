@@ -21,6 +21,7 @@ const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", d
 const PALETTES = [
   { id: "summer", name: "Summer Ocean" },
   { id: "nightfall", name: "Vivid Nightfall" },
+  { id: "contrast", name: "Contrast Pop" },
 ];
 
 const SHARES = [34, 22, 20, 14, 10];
