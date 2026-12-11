@@ -3,7 +3,7 @@
 
 export type IconName =
   | "plus" | "food" | "transport" | "home" | "fun" | "other"
-  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close";
+  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close" | "bars" | "ring" | "back";
 
 import type { ReactElement } from "react";
 
@@ -71,6 +71,14 @@ const PATHS: Record<IconName, ReactElement> = {
     </>
   ),
   chevron: <path d="m9.5 6 6 6-6 6" />,
+  back: <path d="m14.5 6-6 6 6 6" />,
+  bars: <path d="M4.5 7h11M4.5 12h15M4.5 17h7" />,
+  ring: (
+    <>
+      <circle cx="12" cy="12" r="7.5" />
+      <path d="M12 2.5v4M20.2 16.75l-3.45-2" />
+    </>
+  ),
   calendar: (
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />

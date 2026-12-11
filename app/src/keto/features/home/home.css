@@ -66,9 +66,80 @@
   padding: var(--keto-s2) var(--keto-s4);
 }
 .home-list { border-radius: var(--keto-r-lg); overflow: hidden; }
-.home-cat { display: flex; align-items: center; gap: var(--keto-s3); padding: 10px 0; }
+/* Ay kartının üst satırı: ay adı ve oklar */
+.home-hero { touch-action: pan-y; }
+.home-hero-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
+.home-hero-nav { display: flex; gap: 2px; margin: -8px -10px -8px 0; }
+.home-hero-arrow {
+  appearance: none;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+.home-hero-arrow:disabled { cursor: default; }
+.home-hero > * { position: relative; z-index: 2; }
+
+/* Kategoriler başlığı ve yanındaki yazısız görünüm düğmesi */
+.home-sec-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.home-sec-row .home-sec { margin-right: 0; }
+.home-toggle {
+  display: flex;
+  padding: 3px;
+  margin: 0 var(--keto-s1) calc(var(--keto-s3) - 4px) 0;
+  border-radius: var(--keto-r-pill);
+}
+.home-toggle-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 30px;
+  border-radius: var(--keto-r-pill);
+  display: grid;
+  place-items: center;
+  color: var(--keto-label-2);
+  cursor: pointer;
+}
+.home-toggle-btn.on { color: var(--keto-accent); }
+.home-toggle-btn > svg { position: relative; z-index: 1; }
+.home-toggle-pill { position: absolute; inset: 0; border-radius: inherit; background: var(--keto-accent-tint); }
+
+/* Kategori dağılımı kartı */
+.home-chart { overflow: hidden; }
+.home-chart-in { position: relative; z-index: 2; padding: var(--keto-s2) 0; }
+.home-ring-wrap { display: grid; place-items: center; padding: var(--keto-s4) 0 var(--keto-s3); }
+.home-ring { position: relative; width: 200px; height: 200px; }
+.home-ring svg { display: block; overflow: visible; }
+.home-ring-seg { cursor: pointer; }
+.home-ring-mid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  pointer-events: none;
+  font: var(--keto-footnote);
+  color: var(--keto-label-2);
+}
+.home-ring-mid b { font: var(--keto-title-3); color: var(--keto-label); font-variant-numeric: tabular-nums; }
+
+.home-cat { display: flex; align-items: center; gap: var(--keto-s3); padding: 10px 0; cursor: pointer; transition: opacity 0.4s ease; }
+.home-cat.is-zero { opacity: 0.45; }
 .home-cat-main { flex: 1; min-width: 0; display: grid; gap: 7px; }
-.home-cat-line { display: flex; justify-content: space-between; font: var(--keto-callout); }
+.home-cat-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--keto-s2); font: var(--keto-callout); }
+.home-cat-name { display: flex; align-items: center; min-width: 0; }
+.home-cat-dot { display: block; flex: none; height: 8px; border-radius: 50%; }
+.home-cat-num { display: flex; align-items: baseline; gap: var(--keto-s2); white-space: nowrap; }
+.home-cat-num small { font: var(--keto-footnote); color: var(--keto-label-2); font-variant-numeric: tabular-nums; }
 .home-cat-track { height: 6px; border-radius: 3px; background: var(--keto-fill); overflow: hidden; }
 .home-cat-track i { display: block; height: 100%; border-radius: 3px; transform-origin: 0 50%; }
 
@@ -160,3 +231,27 @@
 .home-soon > * { position: relative; z-index: 2; }
 .home-soon svg { color: var(--keto-accent); margin-bottom: var(--keto-s2); }
 .home-soon b { font: var(--keto-title-3); color: var(--keto-label); }
+
+/* Kategori detayı: satırdan büyüyerek açılan tam ekran */
+.home-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--cat) 30%, transparent), transparent 70%),
+    color-mix(in srgb, var(--keto-bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+.home-detail-in {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 18px) var(--keto-s4) calc(env(safe-area-inset-bottom) + 40px);
+}
+.home-detail-bar { display: flex; margin-bottom: var(--keto-s2); }
+.home-detail-hero { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.home-detail-hero h1 { font: var(--keto-large-title); margin: var(--keto-s2) 0 0; }
+.home-detail-cap { font: var(--keto-subhead); color: var(--keto-label-2); margin-bottom: var(--keto-s3); }
+.home-detail-sub { font: var(--keto-footnote); color: var(--keto-label-2); margin-top: 2px; }

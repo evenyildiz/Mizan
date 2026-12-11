@@ -71,3 +71,11 @@
 - **Deneme ekranı gerçek ana ekrana dönüştü** (`app/src/keto/features/home/`). Deneme notları kaldırıldı. Tasarım kiti geliştirme için duruyor; adresin sonuna `#kit` yazınca açılıyor.
 - **Geçmiş ve Ayarlar sekmeleri şimdilik "yakında" gösteriyor**; Aşama 3'te yapılacaklar.
 - **Tema seçimi (otomatik/açık/koyu) de cihazda saklanıyor**, ayrı bir anahtarda ("keto:tema") ki harcama verisiyle karışmasın.
+
+## 2026-12-11: Kategori dağılımı
+
+- **Aylık özet hesabı tek bir yerde** (`app/src/keto/data/summary.ts`): toplam, günlük ortalama, kategori payları. Ana ekran, kategori detayı ve ileride Geçmiş ekranı aynı sonucu gösterir.
+- **İki görünüm: çubuk ve halka.** Başlığın yanındaki yazısız iki ikonlu düğmeyle geçiliyor; seçim cihazda ayrı bir anahtarda ("keto:grafik") hatırlanıyor. Halka ek araç olmadan, düz SVG daire parçalarıyla çiziliyor.
+- **Sıralama Ekran Süresi gibi:** en çok harcanan en üstte, yüzdesiyle; harcama olmayan kategoriler sönük ve en altta. Sıra değişince satırlar kayarak yer değiştiriyor.
+- **Önceki aylar:** ay kartındaki oklarla veya kartı yana kaydırarak. En eski harcamanın ayından geriye ve bu aydan ileriye gidilmiyor. Geçmiş aylarda günlük ortalama ayın tüm günlerine bölünüyor.
+- **Kategori detayı ayrı bir sayfa değil, satırın büyümesi:** satır kırpılarak tam ekrana açılıyor, kapanınca satırın o anki yerine geri küçülüyor. İçindeki harcamaya dokununca aynı düzenleme paneli açılıyor.

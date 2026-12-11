@@ -1,28 +1,29 @@
-// Ana ekran: bu ayın toplamı, kategorilere göre dağılım ve son harcamalar.
+// Ana ekran: seçili ayın toplamı, kategorilere göre dağılım ve son harcamalar.
+// Ay kartındaki oklarla (veya kartı yana kaydırarak) önceki aylara bakılır.
 // Alttaki cam menüden sekmeler, + ile harcama ekleme; listedeki harcamaya
-// dokununca düzenleme.
+// dokununca düzenleme; kategoriye dokununca o kategorinin detayı.
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Backdrop, Glass } from "../../design/Glass";
 import { Icon, type IconName } from "../../design/Icon";
 import { Wordmark } from "../../design/Logo";
-import { Emoji } from "../../design/Emoji";
 import { AddButton, Amount, IconButton, Row } from "../../design/parts";
 import { RollingAmount, RollingText } from "../../design/Rolling";
 import { springFill, springMove, springPress, springSheet } from "../../design/motion";
+import { monthName, monthOf, shiftMonth, summarizeMonth } from "../../data/summary";
 import { ExpensesProvider, useExpenses } from "../../data/store";
 import { dateLabel, formatKurus, todayISO } from "../../data/format";
 import type { Expense } from "../../data/types";
 import { AddExpenseSheet } from "../add/AddExpenseSheet";
+import { CategoryChart, ChartToggle, loadChartMode, saveChartMode, type ChartMode } from "./CategoryChart";
+import { CategoryDetail, rowBox, type Box } from "./CategoryDetail";
 import "./home.css";
 
 type Theme = "auto" | "light" | "dark";
 const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "auto" };
 const THEME_ICON: Record<Theme, IconName> = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", dark: "Koyu" };
-
-const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 const THEME_KEY = "keto:tema";
 function loadTheme(): Theme {
@@ -57,6 +58,21 @@ export function HomeScreen() {
 
 function Home() {
   const { expenses, categories, categoryById, storageIssue } = useExpenses();
+  const [chartMode, setChartMode] = useState<ChartMode>(loadChartMode);
+  useEffect(() => saveChartMode(chartMode), [chartMode]);
+  // açık kategori detayı ve büyüdüğü/küçüleceği yer
+  const [detail, setDetail] = useState<string | null>(null);
+  const [detailBox, setDetailBox] = useState<Box>({ top: 0, left: 0, right: 0, bottom: 0 });
+  const openDetail = (id: string) => {
+    setDetailBox(rowBox(id));
+    setDetail(id);
+  };
+  // kapanırken önce satırın şimdiki yerini panele bildir, sonra kapat (panel oraya küçülür)
+  const closeDetail = useCallback(() => {
+    if (!detail) return;
+    setDetailBox(rowBox(detail));
+    requestAnimationFrame(() => setDetail(null));
+  }, [detail]);
   const [justAdded, setJustAdded] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>(loadTheme);
   useEffect(() => saveTheme(theme), [theme]);
@@ -71,16 +87,22 @@ function Home() {
   const bigScale = useTransform(scrollY, [-80, 0, 60], [1.08, 1, 0.92]);
   const barOpacity = useTransform(scrollY, [30, 70], [0, 1]);
 
-  // Bu ayın özeti: toplam, harcama sayısı, kategorilere göre dağılım
-  const month = useMemo(() => {
-    const today = todayISO();
-    const prefix = today.slice(0, 7);
-    const list = expenses.filter((e) => e.date.startsWith(prefix));
-    const total = list.reduce((s, e) => s + e.amount, 0);
-    const byCat = categories.map((c) => list.filter((e) => e.categoryId === c.id).reduce((s, e) => s + e.amount, 0));
-    const day = Number(today.slice(8, 10));
-    return { name: MONTHS[Number(today.slice(5, 7)) - 1], total, count: list.length, byCat, max: Math.max(1, ...byCat), avg: Math.round(total / day) };
-  }, [expenses, categories]);
+  // Hangi aya bakıyoruz: varsayılan bu ay. En eski harcamanın ayına kadar geri gidilebilir.
+  const thisMonth = monthOf(todayISO());
+  const [ym, setYm] = useState(thisMonth);
+  const firstMonth = useMemo(
+    () => expenses.reduce((m, e) => (monthOf(e.date) < m ? monthOf(e.date) : m), thisMonth),
+    [expenses, thisMonth],
+  );
+  const canPrev = ym > firstMonth;
+  const canNext = ym < thisMonth;
+  const goMonth = (delta: number) => {
+    if (delta < 0 ? !canPrev : !canNext) return;
+    setYm((m) => shiftMonth(m, delta));
+  };
+
+  // Seçili ayın özeti: toplam, harcama sayısı, kategorilere göre dağılım
+  const month = useMemo(() => summarizeMonth(expenses, categories, ym), [expenses, categories, ym]);
 
   const recent = useMemo(
     () =>
@@ -132,56 +154,55 @@ function Home() {
           </div>
         )}
 
-        {/* Bu ay kartı */}
+        {/* Ay kartı: oklarla veya yana kaydırarak önceki aylar */}
         <Glass
           className="home-hero"
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={springMove}
           whileTap={{ scale: 0.98 }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.16}
+          onDragEnd={(_, info) => {
+            if (info.offset.x > 60) goMonth(-1);
+            else if (info.offset.x < -60) goMonth(1);
+          }}
         >
-          <span className="home-hero-cap">{month.name} · bu ay</span>
+          <div className="home-hero-top">
+            <span className="home-hero-cap">
+              <RollingText text={`${monthName(ym)}${month.isCurrent ? " · bu ay" : ""}`} />
+            </span>
+            <span className="home-hero-nav">
+              <MonthArrow dir={-1} disabled={!canPrev} onClick={() => goMonth(-1)} />
+              <MonthArrow dir={1} disabled={!canNext} onClick={() => goMonth(1)} />
+            </span>
+          </div>
           <RollingAmount kurus={month.total} />
           <span className="home-hero-sub">
             <RollingText text={`${month.count} harcama · günde ortalama ${formatKurus(month.avg)}`} />
           </span>
           <div className="home-hero-bar">
             {month.total === 0 && <span className="home-hero-bar-empty" />}
-            {month.total > 0 && categories.map((c, i) => (
+            {month.total > 0 && month.shares.map((s, i) => (
               <motion.span
-                key={c.id}
-                style={{ background: c.color }}
+                key={s.category.id}
+                layout="position"
+                style={{ background: s.category.color }}
                 initial={{ flexGrow: 0.0001 }}
-                animate={{ flexGrow: Math.max(0.0001, month.byCat[i]) }}
+                animate={{ flexGrow: Math.max(0.0001, s.amount), marginRight: s.amount ? 0 : -3 }}
                 transition={{ ...springFill, delay: 0.15 + i * 0.05 }}
               />
             ))}
           </div>
         </Glass>
 
-        {/* Kategoriler: çubuklar soldan sağa dolar */}
-        <h2 className="home-sec">Kategoriler</h2>
-        <Glass className="home-card keto-glass-card">
-          {categories.map((c, i) => (
-            <div key={c.id} className="home-cat">
-              <Emoji char={c.emoji} size={30} className="keto-row-emoji" />
-              <div className="home-cat-main">
-                <div className="home-cat-line">
-                  <span>{c.name}</span>
-                  <Amount value={month.byCat[i] / 100} />
-                </div>
-                <div className="home-cat-track">
-                  <motion.i
-                    style={{ background: c.color }}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: month.byCat[i] / month.max }}
-                    transition={{ ...springFill, delay: 0.25 + i * 0.06 }}
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
-        </Glass>
+        {/* Kategori dağılımı: çubuk veya halka */}
+        <div className="home-sec-row">
+          <h2 className="home-sec">Kategoriler</h2>
+          <ChartToggle mode={chartMode} onChange={setChartMode} />
+        </div>
+        <CategoryChart summary={month} mode={chartMode} onOpen={openDetail} />
 
         {/* Son harcamalar: kaydırınca camın altından akar */}
         <h2 className="home-sec">Son harcamalar</h2>
@@ -251,6 +272,17 @@ function Home() {
         />
       </div>
 
+      <CategoryDetail
+        categoryId={detail}
+        box={detailBox}
+        summary={month}
+        onClose={closeDetail}
+        onEdit={(e) => {
+          setEditing(e);
+          setSheet(true);
+        }}
+      />
+
       <AddExpenseSheet
         open={sheet}
         editing={editing}
@@ -262,6 +294,25 @@ function Home() {
         }}
       />
     </div>
+  );
+}
+
+/** Ay kartındaki küçük ok: önceki / sonraki ay */
+function MonthArrow({ dir, disabled, onClick }: { dir: -1 | 1; disabled: boolean; onClick: () => void }) {
+  return (
+    <motion.button
+      type="button"
+      className="home-hero-arrow"
+      aria-label={dir < 0 ? "Önceki ay" : "Sonraki ay"}
+      disabled={disabled}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={onClick}
+      animate={{ opacity: disabled ? 0.3 : 1 }}
+      whileTap={disabled ? undefined : { scale: 0.82 }}
+      transition={springPress}
+    >
+      <Icon name={dir < 0 ? "back" : "chevron"} size={18} weight={2.2} />
+    </motion.button>
   );
 }
 

@@ -15,7 +15,7 @@
 - [x] Veriler kalıcı olarak kaydediliyor (uygulamayı kapatıp açınca duruyor)
 
 ## Aşama 3: Tamamlama
-- [ ] Kategori dağılımı (grafik)
+- [x] Kategori dağılımı (grafik): çubuk ve halka görünümü, önceki aylar, kategori detayı
 - [ ] Geçmiş ekranı: düzenleme ve silme
 - [ ] Ayarlar: kategori ekleme, para birimi
 - [ ] Yedek al / geri yükle
