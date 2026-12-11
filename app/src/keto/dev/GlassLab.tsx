@@ -67,6 +67,8 @@ function Lab() {
   const [theme, setTheme] = useState<Theme>("auto");
   const [tab, setTab] = useState("ozet");
   const [sheet, setSheet] = useState(false);
+  // düzenlenen harcama (panel kapanma animasyonu bitene kadar tutulur)
+  const [editing, setEditing] = useState<Expense | null>(null);
 
   // Kaydırınca büyük başlık küçülüp üstteki cama yerleşir
   const { scrollY } = useScroll();
@@ -194,6 +196,10 @@ function Lab() {
                     title={e.note || c.name}
                     subtitle={`${e.note ? c.name + " · " : ""}${dateLabel(e.date)}`}
                     detail={<Amount value={e.amount / 100} />}
+                    onClick={() => {
+                      setEditing(e);
+                      setSheet(true);
+                    }}
                   />
                 </motion.div>
               );
@@ -208,6 +214,8 @@ function Lab() {
             <li>Cam butonlara bas: hafifçe büyüyüp parmağının değdiği yerden parlar.</li>
             <li>Karta ve satırlara bas: içeri çöküp yaylanarak geri gelir.</li>
             <li>+ butonuna bas, tutarı yaz, kategoriye dokun: harcama listeye eklenir, bu ayın toplamı kayarak güncellenir.</li>
+            <li>Kategorilerin sonundaki "Yeni" ile kendi kategorini ekle.</li>
+            <li>Son harcamalardan birine dokun: tutarını, kategorisini, tarihini veya notunu değiştir.</li>
             <li>Sağ üstteki düğmeyle açık/koyu temayı değiştir.</li>
           </ul>
           <a href="#kit" className="lab-link">Tasarım kitine git →</a>
@@ -232,12 +240,19 @@ function Lab() {
             </motion.button>
           ))}
         </Glass>
-        <AddButton onClick={() => setSheet(true)} />
+        <AddButton
+          onClick={() => {
+            setEditing(null);
+            setSheet(true);
+          }}
+        />
       </div>
 
       <AddExpenseSheet
         open={sheet}
+        editing={editing}
         onClose={() => setSheet(false)}
+        onClosed={() => setEditing(null)}
         onSaved={(e) => {
           setJustAdded(e.id);
           setTimeout(() => setJustAdded(null), 1600);

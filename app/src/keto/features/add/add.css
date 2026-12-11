@@ -5,7 +5,7 @@
   align-items: center;
   margin-bottom: var(--keto-s2);
 }
-.add-cancel {
+.add-link {
   appearance: none;
   border: 0;
   background: none;
@@ -15,6 +15,8 @@
   font: var(--keto-body);
   cursor: pointer;
 }
+.add-link-strong { justify-self: end; font-weight: 600; }
+.add-link:disabled { opacity: 0.35; cursor: default; }
 .add-title { font: var(--keto-headline); }
 
 /* Tutar */
@@ -78,15 +80,31 @@
   font: var(--keto-footnote);
   color: var(--keto-label-2);
 }
+/* Kategoriler yan yana kayar: 5 tanesi görünür, fazlası yana kaydırılır */
 .add-cats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 16px) / 5.4);
   gap: 4px;
-  margin-bottom: var(--keto-s4);
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
+  margin: 0 calc(-1 * var(--keto-s5)) var(--keto-s4);
+  padding: 2px var(--keto-s5);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  touch-action: pan-x;
 }
-.add-cats.is-ready { opacity: 1; }
+.add-cats::-webkit-scrollbar { display: none; }
+.add-cats > * { scroll-snap-align: start; }
+.add-cats .add-cat:not(.add-cat-new) { transition: opacity 0.3s ease; }
+.add-cats:not(.is-ready) .add-cat:not(.add-cat-new) { opacity: 0.45 !important; }
+.add-cat-new .add-cat-icon {
+  background: none;
+  box-shadow: none;
+  border: 1.5px dashed var(--keto-label-3);
+  color: var(--keto-accent);
+}
+.add-cat-new .add-cat-name { color: var(--keto-label-2); }
+.add-cat-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .add-cat {
   appearance: none;
   border: 0;
@@ -111,7 +129,7 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) 30%, transparent);
   transition: background-color 0.25s ease;
 }
-.add-cat.is-saving .add-cat-icon { background: color-mix(in srgb, var(--cat) 45%, transparent); }
+.add-cat.is-picked .add-cat-icon { background: color-mix(in srgb, var(--cat) 45%, transparent); }
 .add-cat-check {
   position: absolute;
   right: -2px;
@@ -138,3 +156,49 @@
   box-shadow: var(--keto-glass-inner), var(--keto-shadow-sm), 0 0 0 0.5px var(--keto-glass-line);
 }
 .add-key-del { font-size: 22px; position: relative; z-index: 2; }
+
+/* Yeni kategori */
+.add-newcat-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--keto-s3);
+  margin: var(--keto-s4) 0 var(--keto-s2);
+  padding: 10px 14px;
+  border-radius: var(--keto-r-lg);
+  background: var(--keto-fill);
+}
+.add-newcat-emoji { display: grid; place-items: center; flex: none; }
+.add-newcat-name {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--keto-label);
+  font: 600 22px/28px var(--keto-font-rounded);
+}
+.add-newcat-name::placeholder { color: var(--keto-label-3); }
+.add-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding-bottom: var(--keto-s2);
+}
+.add-emoji {
+  appearance: none;
+  border: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--keto-r-md);
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.add-emoji.is-picked {
+  background: var(--keto-accent-tint);
+  box-shadow: inset 0 0 0 2px var(--keto-accent);
+}

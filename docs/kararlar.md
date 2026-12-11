@@ -51,3 +51,9 @@
 - **Tutarlar kuruş cinsinden tam sayı olarak tutuluyor** (245,50 TL = 24550). Böylece toplamalarda küsurat hatası olmaz.
 - **Her harcamanın benzersiz kimliği ve oluşturulma/değişme zamanı var.** İleride eşitleme ve galaksi uygulamasına taşıma kolay olsun diye.
 - **Veri işleri tek bir yerde** (`app/src/keto/data/`). Ekranlar veriye sadece buradan ulaşıyor; kalıcı kaydetme eklenince ekranlara dokunmak gerekmeyecek. Şimdilik veriler uygulama kapanınca siliniyor (sıradaki adım).
+
+## 2026-12-11: Kategori ekleme ve harcama düzenleme
+
+- **Kategori ekleme, gider ekleme panelinin içinde** (kategori sırasının sonundaki "Yeni"). Ad ve emoji seçiliyor, renk paletten otomatik geliyor. Kategoriler yana kayıyor, böylece kaç kategori olursa olsun panel uzamıyor.
+- **Yeni kategori emojileri cihazın kendi emojisiyle gösteriliyor.** iPhone'da bu zaten iOS emojisi demek. Varsayılan 5 kategori ise her cihazda aynı görünen resimlerle duruyor.
+- **Düzenleme için ayrı ekran yok:** listedeki harcamaya dokununca aynı panel o harcamanın bilgileriyle açılıyor. Burada kategoriye dokunmak kaydetmiyor, sadece seçiyor; değişiklik sağ üstteki "Kaydet" ile kaydediliyor (yanlışlıkla değişmesin diye).
