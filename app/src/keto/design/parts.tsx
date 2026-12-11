@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Icon, type IconName } from "./Icon";
 import { useGlow } from "./Glass";
+import { Emoji } from "./Emoji";
 import { glassPress, pressIn, springPress } from "./motion";
 
 type ButtonKind = "filled" | "tinted" | "plain";
@@ -103,7 +104,7 @@ export function Row({
 }) {
   return (
     <motion.div className="keto-row" whileTap={{ scale: 0.985 }} transition={springPress}>
-      {emoji && <span className="keto-row-emoji">{emoji}</span>}
+      {emoji && <Emoji char={emoji} size={30} className="keto-row-emoji" />}
       {icon && !emoji && (
         <span className="keto-row-icon" style={{ background: iconColor ?? "var(--keto-accent)" }}>
           <Icon name={icon} size={18} weight={1.8} />

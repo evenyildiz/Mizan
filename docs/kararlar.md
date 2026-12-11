@@ -29,3 +29,8 @@
 - **Tüm hareketler 4 ortak "yay" ayarını kullanıyor** (`app/src/keto/design/motion.ts`), böylece her şey aynı fiziksel hisle hareket ediyor.
 - **"Hareketi azalt" açıksa** arka plan duruyor ve animasyonlar sadeleşiyor.
 - **Deneme ekranı** varsayılan sayfa, tasarım kiti adresin sonuna `#kit` eklenince açılıyor. Gerçek ekranlar gelince ikisi de sadece geliştirme için kalacak.
+
+## 2026-12-11: Emojiler
+
+- **Emojiler resim olarak gösteriliyor: Microsoft "Fluent Emoji" 3 boyutlu set** (MIT lisansı, `app/src/keto/assets/emoji/LICENSE.txt`). Apple'ın emoji çizimleri Apple'a ait ve başka uygulamada kullanılamadığı için, görünüşü onlara en yakın ve kullanımı serbest olan bu set seçildi; böylece iPhone'da da bilgisayarda da aynı görünüyor.
+- Sadece kullanılan emojilerin resimleri ekli (her biri ~40 KB). Resmi olmayan bir emoji gelirse cihazın kendi emojisi gösteriliyor. Yeni kategori eklerken seçilecek emojiler ileride bu setten eklenecek.

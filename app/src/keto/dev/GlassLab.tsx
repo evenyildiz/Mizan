@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Backdrop, Glass } from "../design/Glass";
 import { Icon, type IconName } from "../design/Icon";
 import { Wordmark } from "../design/Logo";
+import { Emoji } from "../design/Emoji";
 import { DEFAULT_CATEGORIES } from "../design/palettes";
 import { AddButton, Amount, IconButton, Row, formatTL } from "../design/parts";
 import { springFill, springMove, springPress, springSheet } from "../design/motion";
@@ -139,7 +140,7 @@ export function GlassLab() {
         <div className="lab-card">
           {DEFAULT_CATEGORIES.map((c, i) => (
             <div key={c.name} className="lab-cat">
-              <span className="keto-row-emoji">{c.emoji}</span>
+              <Emoji char={c.emoji} size={30} className="keto-row-emoji" />
               <div className="lab-cat-main">
                 <div className="lab-cat-line">
                   <span>{c.name}</span>

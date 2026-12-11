@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { Wordmark } from "../design/Logo";
+import { Emoji } from "../design/Emoji";
 import { Backdrop } from "../design/Glass";
 import { CATEGORY_COLORS, DEFAULT_CATEGORIES } from "../design/palettes";
 import { Button, AddButton, IconButton, Group, Row, Amount } from "../design/parts";
@@ -80,7 +81,7 @@ export function DesignKit() {
             <ul className="kit-cats">
               {DEFAULT_CATEGORIES.map((c, i) => (
                 <li key={c.name}>
-                  <span className="kit-cat-emoji">{c.emoji}</span>
+                  <Emoji char={c.emoji} size={30} className="kit-cat-emoji" />
                   <span className="kit-cat-name">{c.name}</span>
                   <i className="kit-cat-dot" style={{ background: c.color }} />
                   <span className="kit-cat-pct">%{SAMPLE_SHARES[i]}</span>

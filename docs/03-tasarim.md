@@ -87,7 +87,8 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
 - **Gölge:** yumuşak, geniş ve hafif (2. referanstaki gibi); asla sert değil. Derinliği cam ve katmanlar versin
 - **Listeler:** Ayarlar uygulamasındaki gibi gruplanmış satırlar
 - **İkonlar:** ince çizgili, SF Symbols tarzı
-- **Kategori simgeleri:** iOS emojileri, arka plansız (karar: 11 Aralık 2026)
+- **Kategori simgeleri:** emojiler, arka plansız. Her cihazda aynı görünsün diye Microsoft'un 3 boyutlu
+  "Fluent Emoji" setinden resimler (Apple emojilerine en yakın, kullanımı serbest). (karar: 11 Aralık 2026)
 
 ## Logo
 Seçilen yön: **"Mercek"**, yani orkanın gözünün arkasındaki beyaz lekenin geometrik hali.
