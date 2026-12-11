@@ -39,3 +39,8 @@
 
 - **Beş palet denendi** (Summer Ocean Breeze, Vivid Nightfall, Contrast Pop, Earthy Tones, Blush); **Blush seçildi**. Değerleri `tokens.css`'e taşındı, diğer deneme dosyaları ve palet düğmesi silindi (gerekirse kayıt geçmişinden geri getirilebilir).
 - Kategori renkleri Blush'a göre yeniden seçildi: birbirinden kolay ayrılan, pembe-mor zeminle uyumlu sakin tonlar; kırmızı ve yeşil yok.
+
+## 2026-12-11: Sıvı cam (kırılma)
+
+- **Cam artık kenarlarda arkadaki görüntüyü kırıyor** (Apple'ın Liquid Glass'ındaki mercek etkisi). Her cam parçası için şekline göre bir "bükme haritası" çiziliyor, tarayıcının kendi filtresi arkadaki görüntüyü bu haritaya göre büküyor. Ek araç yok (`app/src/keto/design/liquidGlass.ts`).
+- **Sınır:** Bu kırılmayı şu an sadece Chrome/Edge tabanlı tarayıcılar destekliyor. iPhone'daki Safari desteklemiyor; orada otomatik olarak berrak/buzlu cam + kenar ışığı gösteriliyor. iPhone'da gerçek kırılma için ileride Keto'yu "yerel iPhone uygulaması"na çevirmek gerekir.

@@ -92,6 +92,14 @@ body { background: #ffeef2; }
   pointer-events: none;
   z-index: 1;
 }
+/* Sıvı cam: kenarlarda arkadaki görüntüyü kırar, ortası neredeyse berrak.
+   (--keto-liquid-filter her cam parçası için kendi şekline göre hazırlanır) */
+.keto-glass.keto-liquid {
+  --keto-glass-bg: var(--keto-glass-bg-clear);
+  -webkit-backdrop-filter: var(--keto-liquid-filter) var(--keto-liquid-blur);
+  backdrop-filter: var(--keto-liquid-filter) var(--keto-liquid-blur);
+}
+
 /* dokunma parıltısı */
 .keto-glass::after {
   content: "";

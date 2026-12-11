@@ -59,9 +59,9 @@ export function GlassLab() {
       <Backdrop />
 
       {/* Üst cam başlık: kaydırınca belirir */}
-      <motion.header className="lab-top keto-glass" style={{ opacity: barOpacity }}>
+      <Glass className="lab-top" style={{ opacity: barOpacity }}>
         <Wordmark size={19} withMark />
-      </motion.header>
+      </Glass>
 
       <motion.div
         className="lab-page"
@@ -201,9 +201,9 @@ function AddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
-          <motion.div
+          <Glass
             key="sheet"
-            className="lab-sheet keto-glass"
+            className="lab-sheet"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -233,7 +233,7 @@ function AddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                 </Glass>
               ))}
             </div>
-          </motion.div>
+          </Glass>
         </>
       )}
     </AnimatePresence>

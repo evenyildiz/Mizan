@@ -3,9 +3,10 @@
 import { useRef, type ComponentProps, type PointerEvent } from "react";
 import { motion } from "motion/react";
 import { glassPress, springPress } from "./motion";
+import { useLiquidGlass } from "./liquidGlass";
 
 /** Cam ancak arkasında bir şey varsa güzel görünür: arka planda yavaş
- *  hareket eden lacivert tonlarında renk lekeleri. */
+ *  hareket eden renk lekeleri. */
 export function Backdrop() {
   return (
     <div className="keto-backdrop" aria-hidden="true">
@@ -14,6 +15,23 @@ export function Backdrop() {
       <span className="keto-blob keto-blob-3" />
     </div>
   );
+}
+
+/** Her cam parçasının ortak davranışı:
+ *  - kenarlarda arkadaki görüntüyü kırar (sıvı cam)
+ *  - dokununca parmağın değdiği yerden parlar
+ *  refract: false verilirse kırılma olmaz (ör. dolu renkli + butonu). */
+export function useGlow<T extends HTMLElement>(refract = true) {
+  const ref = useRef<T>(null);
+  useLiquidGlass(ref, refract);
+  const onPointerDown = (e: PointerEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--gx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--gy", `${e.clientY - r.top}px`);
+  };
+  return { ref, onPointerDown };
 }
 
 type GlassProps = ComponentProps<typeof motion.div> & {
@@ -37,17 +55,4 @@ export function Glass({ interactive, className = "", children, ...rest }: GlassP
       {children}
     </motion.div>
   );
-}
-
-/** Basılabilir her şeyin ortak davranışı: parmağın yerini parlama için kaydeder */
-export function useGlow<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const onPointerDown = (e: PointerEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--gx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--gy", `${e.clientY - r.top}px`);
-  };
-  return { ref, onPointerDown };
 }

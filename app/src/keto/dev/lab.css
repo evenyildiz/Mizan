@@ -155,6 +155,8 @@
   touch-action: none;
   --keto-glass-bg: color-mix(in srgb, var(--keto-bg-2) 58%, transparent);
 }
+/* panelde tuşlar okunaklı kalsın: kırılma olsa da biraz daha dolu */
+.lab-sheet.keto-liquid { --keto-glass-bg: color-mix(in srgb, var(--keto-bg-2) 45%, transparent); }
 .lab-sheet > * { position: relative; z-index: 2; }
 .lab-grabber {
   display: block;

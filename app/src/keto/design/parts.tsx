@@ -38,7 +38,7 @@ export function Button({
 
 /** Büyük, yuvarlak "ekle" butonu: vurgu renginde cam */
 export function AddButton({ onClick, label = "Harcama ekle" }: { onClick?: () => void; label?: string }) {
-  const glow = useGlow<HTMLButtonElement>();
+  const glow = useGlow<HTMLButtonElement>(false);
   return (
     <motion.button
       {...glow}
