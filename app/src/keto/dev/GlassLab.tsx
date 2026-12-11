@@ -24,6 +24,7 @@ const PALETTES = [
   { id: "nightfall", name: "Vivid" },
   { id: "contrast", name: "Contrast" },
   { id: "earthy", name: "Earthy" },
+  { id: "blush", name: "Blush" },
 ];
 
 const SHARES = [34, 22, 20, 14, 10];
