@@ -20,9 +20,10 @@ const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", d
 
 // Denenen paletler (palet düğmesi)
 const PALETTES = [
-  { id: "summer", name: "Summer Ocean" },
-  { id: "nightfall", name: "Vivid Nightfall" },
-  { id: "contrast", name: "Contrast Pop" },
+  { id: "summer", name: "Summer" },
+  { id: "nightfall", name: "Vivid" },
+  { id: "contrast", name: "Contrast" },
+  { id: "earthy", name: "Earthy" },
 ];
 
 const SHARES = [34, 22, 20, 14, 10];

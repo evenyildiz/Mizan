@@ -1,0 +1,94 @@
+/* DENEME: "Earthy Tones" paleti
+   #BFB5AF gümüş · #ECE2D0 kum · #D5B9B2 badem · #A26769 isli gül · #582C4D erik
+   Deneme ekranındaki palet düğmesiyle açılır (data-palette="earthy").
+   Kullanım: açık temada kum zemin, erik vurgu; "bu ay" kartı erikten isli güle geçer.
+   Palette kırmızı yok; silme/uyarı için palete uyan yumuşak bir kırmızı kullanılır. */
+
+.keto-root[data-palette="earthy"] {
+  --keto-accent: #582c4d;
+  --keto-accent-tint: rgba(88, 44, 77, 0.09);
+  --keto-on-accent: #ece2d0;
+  --keto-warn: #c2413b;
+  --keto-hero: linear-gradient(135deg, #582c4d 0%, #7a4258 55%, #a26769 125%);
+  --keto-hero-text: #f6efe4;
+  --keto-bg: #f4eee4;
+  --keto-bg-2: #fbf8f3;
+  --keto-bg-3: #ece2d0;
+  --keto-label: #2b1626;
+  --keto-label-2: rgba(88, 44, 77, 0.60);
+  --keto-label-3: rgba(88, 44, 77, 0.30);
+  --keto-separator: rgba(88, 44, 77, 0.12);
+  --keto-fill: rgba(88, 44, 77, 0.07);
+  --keto-blob-1: rgba(213, 185, 178, 0.55);
+  --keto-blob-2: rgba(191, 181, 175, 0.40);
+  --keto-blob-3: rgba(162, 103, 105, 0.14);
+  --keto-glass-bg: rgba(251, 248, 243, 0.60);
+  --keto-glass-tint: rgba(213, 185, 178, 0.10);
+  --keto-glass-edge: rgba(255, 255, 255, 0.85);
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.25);
+  --keto-glass-line: rgba(88, 44, 77, 0.10);
+  --keto-shadow-sm: 0 1px 2px rgba(88, 44, 77, 0.05), 0 4px 14px rgba(88, 44, 77, 0.06);
+  --keto-shadow-md: 0 2px 6px rgba(88, 44, 77, 0.05), 0 12px 32px rgba(88, 44, 77, 0.10);
+  --keto-shadow-lg: 0 4px 12px rgba(88, 44, 77, 0.06), 0 24px 60px rgba(88, 44, 77, 0.16);
+  --keto-shadow-hero: 0 18px 40px rgba(122, 66, 88, 0.30), 0 4px 12px rgba(88, 44, 77, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  .keto-root[data-palette="earthy"]:not([data-theme="light"]) {
+    --keto-accent: #d5b9b2;
+    --keto-accent-tint: rgba(213, 185, 178, 0.16);
+    --keto-on-accent: #2b1626;
+    --keto-warn: #e0574f;
+    --keto-hero: linear-gradient(135deg, #582c4d 0%, #7a4258 55%, #a26769 125%);
+    --keto-hero-text: #f6efe4;
+    --keto-bg: #000000;
+    --keto-bg-2: #1a1216;
+    --keto-bg-3: #2a1e23;
+    --keto-label: #ece2d0;
+    --keto-label-2: rgba(236, 226, 208, 0.58);
+    --keto-label-3: rgba(236, 226, 208, 0.30);
+    --keto-separator: rgba(236, 226, 208, 0.12);
+    --keto-fill: rgba(213, 185, 178, 0.12);
+    --keto-blob-1: rgba(88, 44, 77, 0.60);
+    --keto-blob-2: rgba(162, 103, 105, 0.22);
+    --keto-blob-3: rgba(191, 181, 175, 0.08);
+    --keto-glass-bg: rgba(40, 28, 34, 0.55);
+    --keto-glass-tint: rgba(162, 103, 105, 0.10);
+    --keto-glass-edge: rgba(255, 255, 255, 0.30);
+    --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
+    --keto-glass-line: rgba(255, 255, 255, 0.08);
+    --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+    --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+    --keto-shadow-hero: 0 18px 40px rgba(162, 103, 105, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.keto-root[data-palette="earthy"][data-theme="dark"] {
+  --keto-accent: #d5b9b2;
+  --keto-accent-tint: rgba(213, 185, 178, 0.16);
+  --keto-on-accent: #2b1626;
+  --keto-warn: #e0574f;
+  --keto-hero: linear-gradient(135deg, #582c4d 0%, #7a4258 55%, #a26769 125%);
+  --keto-hero-text: #f6efe4;
+  --keto-bg: #000000;
+  --keto-bg-2: #1a1216;
+  --keto-bg-3: #2a1e23;
+  --keto-label: #ece2d0;
+  --keto-label-2: rgba(236, 226, 208, 0.58);
+  --keto-label-3: rgba(236, 226, 208, 0.30);
+  --keto-separator: rgba(236, 226, 208, 0.12);
+  --keto-fill: rgba(213, 185, 178, 0.12);
+  --keto-blob-1: rgba(88, 44, 77, 0.60);
+  --keto-blob-2: rgba(162, 103, 105, 0.22);
+  --keto-blob-3: rgba(191, 181, 175, 0.08);
+  --keto-glass-bg: rgba(40, 28, 34, 0.55);
+  --keto-glass-tint: rgba(162, 103, 105, 0.10);
+  --keto-glass-edge: rgba(255, 255, 255, 0.30);
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
+  --keto-glass-line: rgba(255, 255, 255, 0.08);
+  --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+  --keto-shadow-hero: 0 18px 40px rgba(162, 103, 105, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
