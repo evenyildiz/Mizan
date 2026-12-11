@@ -1,0 +1,95 @@
+/* ─────────────────────────────────────────────────────────────
+   Keto tasarım kuralları (renkler, yazı, ölçüler)
+   Tüm ekranlar buradaki değerleri kullanır; bir rengi değiştirmek
+   için sadece burayı değiştirmek yeter.
+   Hepsi .keto-root altında: başka bir uygulamaya taşınınca oradaki
+   stillere karışmaz.
+   ───────────────────────────────────────────────────────────── */
+
+.keto-root {
+  /* Vurgu: Keto'nun imzası */
+  --keto-accent: #003049;
+  --keto-accent-tint: rgba(0, 48, 73, 0.10);
+  --keto-on-accent: #ffffff;
+  --keto-deep: #003049;            /* camın arkasındaki derin okyanus tonu */
+
+  /* iOS sistem arka planları (gruplanmış) */
+  --keto-bg: #f2f2f7;
+  --keto-bg-2: #ffffff;            /* kartlar, liste grupları */
+  --keto-bg-3: #f2f2f7;            /* kart içindeki kutular */
+
+  /* iOS sistem yazı renkleri */
+  --keto-label: #000000;
+  --keto-label-2: rgba(60, 60, 67, 0.60);
+  --keto-label-3: rgba(60, 60, 67, 0.30);
+  --keto-separator: rgba(60, 60, 67, 0.29);
+  --keto-fill: rgba(120, 120, 128, 0.12);
+
+  /* Yazı tipi: Apple'da SF Pro, diğerlerinde en yakını */
+  --keto-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --keto-font-rounded: ui-rounded, "SF Pro Rounded", var(--keto-font);
+
+  /* iOS yazı ölçekleri (boyut / satır yüksekliği) */
+  --keto-large-title: 700 34px/41px var(--keto-font);
+  --keto-title-1: 700 28px/34px var(--keto-font);
+  --keto-title-2: 700 22px/28px var(--keto-font);
+  --keto-title-3: 600 20px/25px var(--keto-font);
+  --keto-headline: 600 17px/22px var(--keto-font);
+  --keto-body: 400 17px/22px var(--keto-font);
+  --keto-callout: 400 16px/21px var(--keto-font);
+  --keto-subhead: 400 15px/20px var(--keto-font);
+  --keto-footnote: 400 13px/18px var(--keto-font);
+  --keto-caption: 400 12px/16px var(--keto-font);
+
+  /* Köşeler: iOS gibi yumuşak */
+  --keto-r-sm: 10px;
+  --keto-r-md: 14px;
+  --keto-r-lg: 22px;
+  --keto-r-xl: 30px;
+  --keto-r-pill: 999px;
+
+  /* Boşluk: bol ve ferah, 4'ün katları */
+  --keto-s1: 4px;
+  --keto-s2: 8px;
+  --keto-s3: 12px;
+  --keto-s4: 16px;
+  --keto-s5: 20px;
+  --keto-s6: 24px;
+  --keto-s8: 32px;
+  --keto-s10: 40px;
+}
+
+/* Koyu tema: telefonun ayarına göre kendiliğinden */
+@media (prefers-color-scheme: dark) {
+  .keto-root:not([data-theme="light"]) {
+    --keto-accent: #5fa8d3;
+    --keto-accent-tint: rgba(95, 168, 211, 0.16);
+    --keto-on-accent: #001826;
+    --keto-bg: #000000;
+    --keto-bg-2: #1c1c1e;
+    --keto-bg-3: #2c2c2e;
+    --keto-label: #ffffff;
+    --keto-label-2: rgba(235, 235, 245, 0.60);
+    --keto-label-3: rgba(235, 235, 245, 0.30);
+    --keto-separator: rgba(84, 84, 88, 0.65);
+    --keto-fill: rgba(120, 120, 128, 0.24);
+  }
+}
+
+/* Elle seçilen koyu tema (tasarım kitindeki önizleme için) */
+.keto-root[data-theme="dark"] {
+  --keto-accent: #5fa8d3;
+  --keto-accent-tint: rgba(95, 168, 211, 0.16);
+  --keto-on-accent: #001826;
+  --keto-bg: #000000;
+  --keto-bg-2: #1c1c1e;
+  --keto-bg-3: #2c2c2e;
+  --keto-label: #ffffff;
+  --keto-label-2: rgba(235, 235, 245, 0.60);
+  --keto-label-3: rgba(235, 235, 245, 0.30);
+  --keto-separator: rgba(84, 84, 88, 0.65);
+  --keto-fill: rgba(120, 120, 128, 0.24);
+  color-scheme: dark;
+}
+.keto-root[data-theme="light"] { color-scheme: light; }

@@ -1,0 +1,190 @@
+// Tasarım kiti: Keto'nun renklerini, yazılarını ve yapı taşlarını tek sayfada gösterir.
+// Gerçek ekranlar yapılınca bu sayfa sadece geliştirme sırasında kullanılacak.
+
+import { useState } from "react";
+import { Icon } from "../design/Icon";
+import { Wordmark, LensMark } from "../design/Logo";
+import { PALETTES, DEFAULT_CATEGORIES } from "../design/palettes";
+import { Button, AddButton, IconButton, Group, Row, Amount } from "../design/parts";
+import "./design-kit.css";
+
+type Theme = "auto" | "light" | "dark";
+
+const SAMPLE_SHARES = [34, 22, 20, 14, 10]; // örnek ay dağılımı (%)
+
+export function DesignKit() {
+  const [theme, setTheme] = useState<Theme>("auto");
+
+  return (
+    <div className="keto-root" data-theme={theme === "auto" ? undefined : theme}>
+      <div className="kit">
+        <header className="kit-head">
+          <h1 className="kit-title">Tasarım kiti</h1>
+          <p className="kit-lead">
+            Keto'nun renkleri, yazıları ve butonları. Seçmen gereken iki yer var:{" "}
+            <b>logo yazısı</b> ve <b>kategori renkleri</b>.
+          </p>
+          <div className="kit-seg" role="radiogroup" aria-label="Tema">
+            {(["auto", "light", "dark"] as Theme[]).map((t) => (
+              <button
+                key={t}
+                role="radio"
+                aria-checked={theme === t}
+                className={theme === t ? "on" : ""}
+                onClick={() => setTheme(t)}
+              >
+                {t === "auto" ? "Otomatik" : t === "light" ? "Açık" : "Koyu"}
+              </button>
+            ))}
+          </div>
+        </header>
+
+        {/* 1. Logo yazısı */}
+        <section className="kit-sec">
+          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Logo yazısı</h2>
+          <div className="kit-two">
+            {[false, true].map((withMark) => (
+              <div key={String(withMark)} className="kit-card kit-logo">
+                <div className="kit-logo-big"><Wordmark size={56} withMark={withMark} /></div>
+                <div className="kit-logo-bar">
+                  <Wordmark size={22} withMark={withMark} />
+                  <IconButton icon="gear" label="Ayarlar" />
+                </div>
+                <p className="kit-cap">
+                  <b>{withMark ? "2 · Mercekli" : "1 · Sade"}</b>{" "}
+                  {withMark
+                    ? "Yanında küçük mercek sembolü. Daha tanınır, ikonla bağ kurar."
+                    : "Sadece yazı. En sakin, Apple'ın kendi uygulamaları gibi."}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. Kategori renkleri */}
+        <section className="kit-sec">
+          <h2 className="kit-h2"><span className="kit-pick">Seç</span> Kategori renkleri</h2>
+          <div className="kit-three">
+            {PALETTES.map((p) => (
+              <div key={p.id} className="kit-card kit-pal">
+                <h3 className="kit-h3">{p.name}</h3>
+                <div className="kit-bar" aria-hidden="true">
+                  {SAMPLE_SHARES.map((s, i) => (
+                    <span key={i} style={{ flex: s, background: p.colors[i] }} />
+                  ))}
+                </div>
+                <ul className="kit-cats">
+                  {DEFAULT_CATEGORIES.map((c, i) => (
+                    <li key={c.name}>
+                      <span className="kit-cat-ic" style={{ background: p.colors[i] }}>
+                        <Icon name={c.icon} size={17} weight={1.8} />
+                      </span>
+                      <span className="kit-cat-name">{c.name}</span>
+                      <span className="kit-cat-pct">%{SAMPLE_SHARES[i]}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="kit-extra">
+                  <span>Yeni kategoriler için:</span>
+                  {p.colors.slice(5).map((c) => (
+                    <i key={c} style={{ background: c }} />
+                  ))}
+                </div>
+                <p className="kit-cap">{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="kit-two kit-wide">
+          {/* 3. Renkler */}
+          <section className="kit-sec">
+            <h2 className="kit-h2">Renkler</h2>
+            <div className="kit-card">
+              <div className="kit-swatches">
+                {[
+                  ["Vurgu", "var(--keto-accent)"],
+                  ["Vurgu (hafif)", "var(--keto-accent-tint)"],
+                  ["Zemin", "var(--keto-bg)"],
+                  ["Kart", "var(--keto-bg-2)"],
+                  ["Yazı", "var(--keto-label)"],
+                  ["İkincil yazı", "var(--keto-label-2)"],
+                ].map(([n, c]) => (
+                  <div key={n} className="kit-sw">
+                    <i style={{ background: c }} />
+                    <span>{n}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="kit-cap">
+                Açık temada vurgu derin lacivert <code>#003049</code>, koyu temada açık hali <code>#5FA8D3</code>.
+              </p>
+            </div>
+          </section>
+
+          {/* 4. Yazılar ve tutarlar */}
+          <section className="kit-sec">
+            <h2 className="kit-h2">Yazılar ve tutarlar</h2>
+            <div className="kit-card kit-type">
+              <span className="kit-cap">Bu ay</span>
+              <Amount value={12480.5} size="xl" />
+              <div className="kit-amounts">
+                {[
+                  ["Kahve", 85],
+                  ["Market", 1243.9],
+                  ["Kira", 18500],
+                ].map(([n, v]) => (
+                  <div key={n as string}>
+                    <span>{n}</span>
+                    <Amount value={v as number} />
+                  </div>
+                ))}
+              </div>
+              <p className="kit-cap">Rakamlar alt alta hizalı duruyor, Cüzdan uygulamasındaki gibi.</p>
+              <div className="kit-scale">
+                <span style={{ font: "var(--keto-large-title)" }}>Büyük başlık</span>
+                <span style={{ font: "var(--keto-title-2)" }}>Başlık</span>
+                <span style={{ font: "var(--keto-headline)" }}>Vurgulu metin</span>
+                <span style={{ font: "var(--keto-body)" }}>Normal metin</span>
+                <span style={{ font: "var(--keto-footnote)", color: "var(--keto-label-2)" }}>Dipnot</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div className="kit-two kit-wide">
+          {/* 5. Butonlar */}
+          <section className="kit-sec">
+            <h2 className="kit-h2">Butonlar</h2>
+            <div className="kit-card kit-btns">
+              <Button>Kaydet</Button>
+              <Button kind="tinted" icon="export">Yedek al</Button>
+              <Button kind="plain">Vazgeç</Button>
+              <div className="kit-btn-row">
+                <AddButton />
+                <IconButton icon="chart" label="Özet" />
+                <IconButton icon="clock" label="Geçmiş" />
+                <IconButton icon="gear" label="Ayarlar" />
+              </div>
+              <p className="kit-cap">Basınca çökme, yaylanma ve cam görünümü bir sonraki adımda eklenecek.</p>
+            </div>
+          </section>
+
+          {/* 6. Liste */}
+          <section className="kit-sec">
+            <h2 className="kit-h2">Gruplanmış liste</h2>
+            <Group title="Ayarlar" footer="Ayarlar uygulamasındaki gibi gruplanmış satırlar.">
+              <Row icon="chart" title="Kategoriler" detail="5" chevron />
+              <Row icon="other" iconColor="#8E9AAF" title="Para birimi" detail="TL" chevron />
+              <Row icon="export" iconColor="#3D8EC9" title="Yedek al" chevron />
+            </Group>
+          </section>
+        </div>
+
+        <footer className="kit-foot">
+          <LensMark size={18} /> keto
+        </footer>
+      </div>
+    </div>
+  );
+}

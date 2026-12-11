@@ -1,0 +1,106 @@
+/* Sadece tasarım kiti sayfasının düzeni */
+.kit {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + var(--keto-s10)) var(--keto-s4) var(--keto-s10);
+}
+.kit-head { margin-bottom: var(--keto-s8); }
+.kit-title { font: var(--keto-large-title); margin: 0; letter-spacing: -0.01em; }
+.kit-lead { margin: var(--keto-s2) 0 var(--keto-s5); color: var(--keto-label-2); font: var(--keto-subhead); }
+.kit-lead b { color: var(--keto-label); font-weight: 600; }
+
+.kit-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--keto-fill);
+}
+.kit-seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--keto-label);
+  font: 500 13px/18px var(--keto-font);
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.kit-seg button.on { background: var(--keto-bg-2); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+.kit-sec { margin-bottom: var(--keto-s8); min-width: 0; }
+.kit-h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--keto-s2);
+  font: var(--keto-title-3);
+  margin: 0 0 var(--keto-s3);
+  padding: 0 var(--keto-s1);
+}
+.kit-pick {
+  font: 600 11px/16px var(--keto-font);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--keto-accent);
+  background: var(--keto-accent-tint);
+  padding: 2px 8px;
+  border-radius: var(--keto-r-pill);
+}
+.kit-h3 { font: var(--keto-headline); margin: 0 0 var(--keto-s3); }
+.kit-card {
+  background: var(--keto-bg-2);
+  border-radius: var(--keto-r-lg);
+  padding: var(--keto-s5);
+  transition: background-color 0.35s ease;
+}
+.kit-cap { margin: var(--keto-s3) 0 0; font: var(--keto-footnote); color: var(--keto-label-2); }
+.kit-cap b { color: var(--keto-label); font-weight: 600; }
+.kit-cap code { font: 500 12px var(--keto-font); color: var(--keto-label); }
+
+.kit-two, .kit-three { display: grid; gap: var(--keto-s4); }
+.kit-wide { gap: 0 var(--keto-s4); }
+@media (min-width: 720px) {
+  .kit-two { grid-template-columns: 1fr 1fr; }
+  .kit-three { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Logo */
+.kit-logo-big { display: grid; place-items: center; height: 140px; }
+.kit-logo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--keto-s2) var(--keto-s2) var(--keto-s2) var(--keto-s4);
+  border-radius: var(--keto-r-md);
+  background: var(--keto-bg-3);
+}
+
+/* Kategori paletleri */
+.kit-bar { display: flex; gap: 3px; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: var(--keto-s4); }
+.kit-cats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--keto-s3); }
+.kit-cats li { display: flex; align-items: center; gap: var(--keto-s3); }
+.kit-cat-ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex: none; }
+.kit-cat-name { flex: 1; font: var(--keto-callout); }
+.kit-cat-pct { font: var(--keto-subhead); color: var(--keto-label-2); font-variant-numeric: tabular-nums; }
+.kit-extra { display: flex; align-items: center; gap: 6px; margin-top: var(--keto-s4); font: var(--keto-caption); color: var(--keto-label-2); }
+.kit-extra span { margin-right: 4px; }
+.kit-extra i { width: 16px; height: 16px; border-radius: 50%; }
+
+/* Renk örnekleri */
+.kit-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--keto-s4) var(--keto-s3); }
+.kit-sw { display: grid; gap: 6px; font: var(--keto-caption); color: var(--keto-label-2); }
+.kit-sw i { height: 44px; border-radius: var(--keto-r-sm); box-shadow: inset 0 0 0 0.5px var(--keto-separator); }
+
+/* Yazılar */
+.kit-type { display: flex; flex-direction: column; }
+.kit-type > .kit-cap:first-child { margin: 0 0 2px; }
+.kit-amounts { margin-top: var(--keto-s4); display: grid; gap: var(--keto-s2); }
+.kit-amounts div { display: flex; justify-content: space-between; font: var(--keto-body); }
+.kit-amounts .keto-amount { text-align: right; }
+.kit-scale { display: grid; gap: var(--keto-s2); margin-top: var(--keto-s5); padding-top: var(--keto-s4); border-top: 0.5px solid var(--keto-separator); }
+
+/* Butonlar */
+.kit-btns { display: flex; flex-direction: column; align-items: stretch; gap: var(--keto-s3); }
+.kit-btn-row { display: flex; align-items: center; gap: var(--keto-s4); margin-top: var(--keto-s2); }
+
+.kit-foot { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--keto-label-3); font: 600 13px var(--keto-font); }

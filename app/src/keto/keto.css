@@ -1,44 +1,146 @@
-/* Keto'nun temel stilleri. Tüm Keto stilleri .keto-root altında kalır,
-   böylece başka bir uygulamaya taşındığında oradaki stillere karışmaz. */
+/* Keto'nun temel stilleri ve yapı taşlarının görünümü.
+   Renk/ölçü değerleri design/tokens.css içinde. */
+@import "./design/tokens.css";
+
 :root { color-scheme: light dark; }
-html, body, #root { height: 100%; margin: 0; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #f2f2f7; }
+@media (prefers-color-scheme: dark) { body { background: #000; } }
 
 .keto-root {
-  --keto-accent: #003049;
-  --keto-bg: #F2F2F7;
-  --keto-label: #000000;
-  --keto-label-2: rgba(60, 60, 67, 0.6);
-
-  min-height: 100%;
-  display: grid;
-  place-content: center;
-  text-align: center;
+  min-height: 100vh;
   background: var(--keto-bg);
   color: var(--keto-label);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font: var(--keto-body);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
+.keto-root *, .keto-root *::before, .keto-root *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  .keto-root {
-    --keto-accent: #5FA8D3;
-    --keto-bg: #000000;
-    --keto-label: #FFFFFF;
-    --keto-label-2: rgba(235, 235, 245, 0.6);
-  }
-}
-
+/* ── Yazı logo ── */
 .keto-wordmark {
-  margin: 0;
-  font-size: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  font-family: var(--keto-font);
   font-weight: 700;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.035em;
+  line-height: 1;
   color: var(--keto-accent);
 }
+.keto-wordmark-mark { flex: none; transform: translateY(0.02em); }
 
-.keto-sub {
-  margin: 8px 0 0;
-  font-size: 15px;
+/* ── Butonlar ── */
+.keto-btn {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--keto-s2);
+  min-height: 50px;
+  padding: 0 var(--keto-s6);
+  border-radius: var(--keto-r-pill);
+  font: var(--keto-headline);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+}
+.keto-btn-filled { background: var(--keto-accent); color: var(--keto-on-accent); }
+.keto-btn-tinted { background: var(--keto-accent-tint); color: var(--keto-accent); }
+.keto-btn-plain { background: transparent; color: var(--keto-accent); padding: 0 var(--keto-s3); }
+.keto-btn:focus-visible, .keto-add:focus-visible, .keto-icon-btn:focus-visible {
+  outline: 3px solid var(--keto-accent-tint);
+  outline-offset: 2px;
+}
+
+.keto-add {
+  appearance: none;
+  border: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--keto-accent);
+  color: var(--keto-on-accent);
+  cursor: pointer;
+}
+
+.keto-icon-btn {
+  appearance: none;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--keto-fill);
+  color: var(--keto-accent);
+  cursor: pointer;
+}
+
+/* ── Gruplanmış liste (Ayarlar gibi) ── */
+.keto-group { margin: 0 0 var(--keto-s8); }
+.keto-group-title {
+  margin: 0 0 var(--keto-s2);
+  padding: 0 var(--keto-s4);
+  font: var(--keto-footnote);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--keto-label-2);
 }
+.keto-group-body {
+  background: var(--keto-bg-2);
+  border-radius: var(--keto-r-lg);
+  overflow: hidden;
+}
+.keto-group-footer {
+  margin: var(--keto-s2) 0 0;
+  padding: 0 var(--keto-s4);
+  font: var(--keto-footnote);
+  color: var(--keto-label-2);
+}
+.keto-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--keto-s3);
+  min-height: 52px;
+  padding: var(--keto-s2) var(--keto-s4);
+}
+.keto-row + .keto-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 60px;
+  border-top: 0.5px solid var(--keto-separator);
+}
+.keto-row-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.keto-row-title { flex: 1; min-width: 0; }
+.keto-row-detail { color: var(--keto-label-2); }
+.keto-row-chevron { color: var(--keto-label-3); flex: none; }
+
+/* ── Para tutarları ── */
+.keto-amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.keto-amount-xl {
+  font-family: var(--keto-font-rounded);
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.keto-amount-cents { font-size: 0.55em; font-weight: 600; opacity: 0.55; letter-spacing: 0; }

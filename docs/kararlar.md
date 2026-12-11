@@ -12,3 +12,12 @@
 - **Klasör düzeni:** Kod `app/` içinde, Keto'nun kendisi `app/src/keto/` içinde toplu duruyor. Stiller de Keto'ya özel adlarla yazılıyor; galaksiye taşırken bu klasörü almak yeterli olacak.
 - **Kayıt geçmişi (git) sadece Keto klasöründe.** Önceden tüm kullanıcı klasörün tek bir kayıt geçmişi gibi görünüyordu; Keto'nun geçmişi ona karışmasın diye ayrı açıldı.
 - **Veriler ileride eşitlemeye hazır olacak.** Şimdilik veri sadece cihazda kalıyor; ama her harcamaya benzersiz bir kimlik ve "son değişiklik zamanı" eklenecek, böylece eşitleme sonradan eklenebilir.
+
+## 2026-12-11: Tasarım kimliği
+
+- **Tüm renk, yazı, köşe ve boşluk değerleri tek dosyada** (`app/src/keto/design/tokens.css`). Bir rengi değiştirmek için sadece orayı değiştirmek yetiyor; açık ve koyu tema telefonun ayarına göre kendiliğinden geçiyor.
+- **Yazı tipi: cihazın kendi yazı tipi.** iPhone'da ve Mac'te SF Pro, Windows'ta ona en yakın olan Segoe UI. Ek bir yazı tipi dosyası indirilmiyor, uygulama hafif kalıyor.
+- **Yazı boyutları iOS'un kendi ölçekleriyle aynı** (büyük başlık 34, normal metin 17 vb.), böylece Apple uygulaması gibi hissettiriyor.
+- **Tutarlarda rakamlar eşit genişlikte**, alt alta hizalı duruyor; büyük tutarda kuruş küçük yazılıyor.
+- **İkonlar Keto için elle, sadece düz çizgi ve dairelerden çizildi.** Dışarıdan ikon paketi eklenmedi.
+- **Logo mercek şekli koddan hesaplanıyor** (iki eşit dairenin kesişimi, 29° yükselen), elle çizilmiş eğri yok.
