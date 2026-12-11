@@ -1,29 +1,65 @@
 /* ─────────────────────────────────────────────────────────────
-   Keto tasarım kuralları (renkler, yazı, ölçüler)
+   Keto tasarım kuralları (renkler, yazı, ölçüler, cam, gölge)
    Tüm ekranlar buradaki değerleri kullanır; bir rengi değiştirmek
    için sadece burayı değiştirmek yeter.
    Hepsi .keto-root altında: başka bir uygulamaya taşınınca oradaki
    stillere karışmaz.
+
+   Palet: "Summer Ocean Breeze"
+     #E63946 çilek kırmızısı · #F1FAEE köpük · #A8DADC buzlu mavi
+     #457B9D çelik mavisi   · #1D3557 gece mavisi
+   Kullanım: açık zemin, lacivert vurgu; "bu ay" kartı laciverten
+   kırmızıya geçer. Kırmızı başka yerde sadece silme/uyarılarda.
    ───────────────────────────────────────────────────────────── */
 
 .keto-root {
+  /* Palet */
+  --keto-red: #e63946;
+  --keto-foam: #f1faee;
+  --keto-frost: #a8dadc;
+  --keto-steel: #457b9d;
+  --keto-midnight: #1d3557;
+
   /* Vurgu: Keto'nun imzası */
-  --keto-accent: #003049;
-  --keto-accent-tint: rgba(0, 48, 73, 0.10);
-  --keto-on-accent: #ffffff;
-  --keto-deep: #003049;            /* camın arkasındaki derin okyanus tonu */
+  --keto-accent: var(--keto-midnight);
+  --keto-accent-tint: rgba(29, 53, 87, 0.10);
+  --keto-on-accent: var(--keto-foam);
+  --keto-warn: var(--keto-red);
 
-  /* iOS sistem arka planları (gruplanmış) */
-  --keto-bg: #f2f2f7;
-  --keto-bg-2: #ffffff;            /* kartlar, liste grupları */
-  --keto-bg-3: #f2f2f7;            /* kart içindeki kutular */
+  /* "Bu ay" kartı: geceden kırmızıya geçiş */
+  --keto-hero: linear-gradient(135deg, #1d3557 0%, #4f3653 55%, #e63946 130%);
+  --keto-hero-text: var(--keto-foam);
 
-  /* iOS sistem yazı renkleri */
-  --keto-label: #000000;
-  --keto-label-2: rgba(60, 60, 67, 0.60);
-  --keto-label-3: rgba(60, 60, 67, 0.30);
-  --keto-separator: rgba(60, 60, 67, 0.29);
-  --keto-fill: rgba(120, 120, 128, 0.12);
+  /* Zeminler */
+  --keto-bg: var(--keto-foam);
+  --keto-bg-2: #f9fdf8;            /* kartlar, liste grupları */
+  --keto-bg-3: #eaf3ea;            /* kart içindeki kutular */
+
+  /* Yazı renkleri */
+  --keto-label: #0d1827;
+  --keto-label-2: rgba(29, 53, 87, 0.58);
+  --keto-label-3: rgba(29, 53, 87, 0.30);
+  --keto-separator: rgba(29, 53, 87, 0.14);
+  --keto-fill: rgba(29, 53, 87, 0.08);
+
+  /* Arkadaki yavaş hareket eden renk lekeleri */
+  --keto-blob-1: rgba(69, 123, 157, 0.30);
+  --keto-blob-2: rgba(168, 218, 220, 0.55);
+  --keto-blob-3: rgba(29, 53, 87, 0.16);
+
+  /* Cam (Liquid Glass) */
+  --keto-glass-bg: rgba(249, 253, 248, 0.58);
+  --keto-glass-tint: rgba(168, 218, 220, 0.10);
+  --keto-glass-blur: blur(22px) saturate(180%);
+  --keto-glass-edge: rgba(255, 255, 255, 0.85);      /* kenardaki ışık */
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.25);
+  --keto-glass-line: rgba(29, 53, 87, 0.10);          /* ince dış çizgi */
+
+  /* Gölgeler: yumuşak ve geniş, asla sert değil */
+  --keto-shadow-sm: 0 1px 2px rgba(29, 53, 87, 0.05), 0 4px 14px rgba(29, 53, 87, 0.06);
+  --keto-shadow-md: 0 2px 6px rgba(29, 53, 87, 0.05), 0 12px 32px rgba(29, 53, 87, 0.10);
+  --keto-shadow-lg: 0 4px 12px rgba(29, 53, 87, 0.06), 0 24px 60px rgba(29, 53, 87, 0.16);
+  --keto-shadow-hero: 0 18px 40px rgba(79, 54, 83, 0.30), 0 4px 12px rgba(29, 53, 87, 0.18);
 
   /* Yazı tipi: Apple'da SF Pro, diğerlerinde en yakını */
   --keto-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
@@ -60,36 +96,60 @@
   --keto-s10: 40px;
 }
 
-/* Koyu tema: telefonun ayarına göre kendiliğinden */
+/* Koyu tema değerleri. İki yerde kullanılıyor: telefonun ayarı koyuysa
+   ve tema elle "koyu" seçilirse. */
 @media (prefers-color-scheme: dark) {
   .keto-root:not([data-theme="light"]) {
-    --keto-accent: #5fa8d3;
-    --keto-accent-tint: rgba(95, 168, 211, 0.16);
-    --keto-on-accent: #001826;
+    --keto-accent: var(--keto-frost);
+    --keto-accent-tint: rgba(168, 218, 220, 0.16);
+    --keto-on-accent: #0f1b2c;
     --keto-bg: #000000;
-    --keto-bg-2: #1c1c1e;
-    --keto-bg-3: #2c2c2e;
-    --keto-label: #ffffff;
-    --keto-label-2: rgba(235, 235, 245, 0.60);
-    --keto-label-3: rgba(235, 235, 245, 0.30);
-    --keto-separator: rgba(84, 84, 88, 0.65);
-    --keto-fill: rgba(120, 120, 128, 0.24);
+    --keto-bg-2: #0b121c;
+    --keto-bg-3: #152030;
+    --keto-label: var(--keto-foam);
+    --keto-label-2: rgba(241, 250, 238, 0.58);
+    --keto-label-3: rgba(241, 250, 238, 0.30);
+    --keto-separator: rgba(241, 250, 238, 0.12);
+    --keto-fill: rgba(168, 218, 220, 0.12);
+    --keto-blob-1: rgba(69, 123, 157, 0.42);
+    --keto-blob-2: rgba(29, 53, 87, 0.75);
+    --keto-blob-3: rgba(230, 57, 70, 0.14);
+    --keto-glass-bg: rgba(20, 30, 46, 0.52);
+    --keto-glass-tint: rgba(69, 123, 157, 0.12);
+    --keto-glass-edge: rgba(255, 255, 255, 0.32);
+    --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
+    --keto-glass-line: rgba(255, 255, 255, 0.08);
+    --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+    --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+    --keto-shadow-hero: 0 18px 40px rgba(230, 57, 70, 0.16), 0 4px 12px rgba(0, 0, 0, 0.4);
   }
 }
 
-/* Elle seçilen koyu tema (tasarım kitindeki önizleme için) */
 .keto-root[data-theme="dark"] {
-  --keto-accent: #5fa8d3;
-  --keto-accent-tint: rgba(95, 168, 211, 0.16);
-  --keto-on-accent: #001826;
+  --keto-accent: var(--keto-frost);
+  --keto-accent-tint: rgba(168, 218, 220, 0.16);
+  --keto-on-accent: #0f1b2c;
   --keto-bg: #000000;
-  --keto-bg-2: #1c1c1e;
-  --keto-bg-3: #2c2c2e;
-  --keto-label: #ffffff;
-  --keto-label-2: rgba(235, 235, 245, 0.60);
-  --keto-label-3: rgba(235, 235, 245, 0.30);
-  --keto-separator: rgba(84, 84, 88, 0.65);
-  --keto-fill: rgba(120, 120, 128, 0.24);
+  --keto-bg-2: #0b121c;
+  --keto-bg-3: #152030;
+  --keto-label: var(--keto-foam);
+  --keto-label-2: rgba(241, 250, 238, 0.58);
+  --keto-label-3: rgba(241, 250, 238, 0.30);
+  --keto-separator: rgba(241, 250, 238, 0.12);
+  --keto-fill: rgba(168, 218, 220, 0.12);
+  --keto-blob-1: rgba(69, 123, 157, 0.42);
+  --keto-blob-2: rgba(29, 53, 87, 0.75);
+  --keto-blob-3: rgba(230, 57, 70, 0.14);
+  --keto-glass-bg: rgba(20, 30, 46, 0.52);
+  --keto-glass-tint: rgba(69, 123, 157, 0.12);
+  --keto-glass-edge: rgba(255, 255, 255, 0.32);
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
+  --keto-glass-line: rgba(255, 255, 255, 0.08);
+  --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+  --keto-shadow-hero: 0 18px 40px rgba(230, 57, 70, 0.16), 0 4px 12px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
 .keto-root[data-theme="light"] { color-scheme: light; }

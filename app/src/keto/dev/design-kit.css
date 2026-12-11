@@ -151,3 +151,8 @@
 }
 
 .kit-pal-seg { margin-bottom: var(--keto-s3); }
+
+.kit { position: relative; z-index: 1; }
+.kit-back { display: inline-block; margin-bottom: var(--keto-s3); color: var(--keto-accent); font: var(--keto-subhead); text-decoration: none; }
+.kit-h2-gap { margin-top: var(--keto-s6); }
+.kit-card { box-shadow: var(--keto-shadow-sm); }

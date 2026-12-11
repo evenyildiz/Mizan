@@ -4,19 +4,123 @@
 
 :root { color-scheme: light dark; }
 html, body, #root { margin: 0; min-height: 100%; }
-body { background: #f2f2f7; }
+body { background: #f1faee; }
 @media (prefers-color-scheme: dark) { body { background: #000; } }
 
 .keto-root {
+  position: relative;
   min-height: 100vh;
   background: var(--keto-bg);
   color: var(--keto-label);
   font: var(--keto-body);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 .keto-root *, .keto-root *::before, .keto-root *::after { box-sizing: border-box; }
+.keto-root button { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+
+/* ── Arka plandaki yavaş renk lekeleri ── */
+.keto-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.keto-blob {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+.keto-blob-1 {
+  top: -35vmax; left: -30vmax;
+  background: radial-gradient(circle, var(--keto-blob-1) 0%, transparent 62%);
+  animation: keto-drift-1 26s ease-in-out infinite alternate;
+}
+.keto-blob-2 {
+  top: 10vh; right: -40vmax;
+  background: radial-gradient(circle, var(--keto-blob-2) 0%, transparent 62%);
+  animation: keto-drift-2 32s ease-in-out infinite alternate;
+}
+.keto-blob-3 {
+  bottom: -45vmax; left: -10vmax;
+  background: radial-gradient(circle, var(--keto-blob-3) 0%, transparent 62%);
+  animation: keto-drift-3 38s ease-in-out infinite alternate;
+}
+@keyframes keto-drift-1 { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
+@keyframes keto-drift-2 { to { transform: translate(-20vmax, 12vmax) scale(0.9); } }
+@keyframes keto-drift-3 { to { transform: translate(16vmax, -18vmax) scale(1.1); } }
+
+/* ── Cam (Liquid Glass) ──
+   Arkası bulanık ve hafif renkli; kenarda ince ışık; altında yumuşak gölge.
+   Dokununca parmağın değdiği yerden hafifçe parlar. */
+.keto-glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(var(--keto-glass-tint), var(--keto-glass-tint)),
+    var(--keto-glass-bg);
+  -webkit-backdrop-filter: var(--keto-glass-blur);
+  backdrop-filter: var(--keto-glass-blur);
+  box-shadow: var(--keto-shadow-md), 0 0 0 0.5px var(--keto-glass-line);
+  transition: background-color 0.4s ease, box-shadow 0.3s ease;
+}
+/* kenardaki ışık yansıması: üst-sol ve alt-sağ köşelerde parlak, ortada kaybolan ince çizgi */
+.keto-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    var(--keto-glass-edge) 0%,
+    var(--keto-glass-edge-2) 30%,
+    transparent 50%,
+    var(--keto-glass-edge-2) 75%,
+    var(--keto-glass-edge) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+/* dokunma parıltısı */
+.keto-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.keto-glass[data-interactive]:active::after { opacity: 1; transition-duration: 0.12s; }
+.keto-glass[data-interactive] { cursor: pointer; }
+
+/* Vurgu renginde cam (ekle butonu gibi) */
+.keto-glass-accent {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
+    var(--keto-accent);
+  color: var(--keto-on-accent);
+  box-shadow: var(--keto-shadow-lg), 0 0 0 0.5px var(--keto-glass-line);
+}
+
+/* Cam desteklenmeyen tarayıcılarda: daha dolu bir zemin, yazı yine okunur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .keto-glass:not(.keto-glass-accent) { background: var(--keto-bg-2); }
+}
 
 /* ── Yazı logo ── */
 .keto-wordmark {
@@ -44,9 +148,9 @@ body { background: #f2f2f7; }
   border-radius: var(--keto-r-pill);
   font: var(--keto-headline);
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
-.keto-btn-filled { background: var(--keto-accent); color: var(--keto-on-accent); }
+.keto-btn-filled { background: var(--keto-accent); color: var(--keto-on-accent); box-shadow: var(--keto-shadow-sm); }
 .keto-btn-tinted { background: var(--keto-accent-tint); color: var(--keto-accent); }
 .keto-btn-plain { background: transparent; color: var(--keto-accent); padding: 0 var(--keto-s3); }
 .keto-btn:focus-visible, .keto-add:focus-visible, .keto-icon-btn:focus-visible {
@@ -62,11 +166,7 @@ body { background: #f2f2f7; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--keto-accent);
-  color: var(--keto-on-accent);
-  cursor: pointer;
 }
-
 .keto-icon-btn {
   appearance: none;
   border: 0;
@@ -75,10 +175,9 @@ body { background: #f2f2f7; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--keto-fill);
   color: var(--keto-accent);
-  cursor: pointer;
 }
+.keto-add > svg, .keto-icon-btn > svg { position: relative; z-index: 2; }
 
 /* ── Gruplanmış liste (Ayarlar gibi) ── */
 .keto-group { margin: 0 0 var(--keto-s8); }
@@ -93,7 +192,9 @@ body { background: #f2f2f7; }
 .keto-group-body {
   background: var(--keto-bg-2);
   border-radius: var(--keto-r-lg);
+  box-shadow: var(--keto-shadow-sm);
   overflow: hidden;
+  transition: background-color 0.4s ease;
 }
 .keto-group-footer {
   margin: var(--keto-s2) 0 0;
@@ -106,7 +207,7 @@ body { background: #f2f2f7; }
   display: flex;
   align-items: center;
   gap: var(--keto-s3);
-  min-height: 52px;
+  min-height: 56px;
   padding: var(--keto-s2) var(--keto-s4);
 }
 .keto-row + .keto-row::before {
@@ -114,9 +215,10 @@ body { background: #f2f2f7; }
   position: absolute;
   top: 0;
   right: 0;
-  left: 60px;
+  left: 58px;
   border-top: 0.5px solid var(--keto-separator);
 }
+.keto-row-emoji { flex: none; width: 30px; font-size: 25px; line-height: 30px; text-align: center; }
 .keto-row-icon {
   flex: none;
   width: 30px;
@@ -126,8 +228,9 @@ body { background: #f2f2f7; }
   place-items: center;
   color: #fff;
 }
-.keto-row-title { flex: 1; min-width: 0; }
-.keto-row-detail { color: var(--keto-label-2); }
+.keto-row-title { flex: 1; min-width: 0; display: grid; }
+.keto-row-title small { font: var(--keto-footnote); color: var(--keto-label-2); }
+.keto-row-detail { color: var(--keto-label); }
 .keto-row-chevron { color: var(--keto-label-3); flex: none; }
 
 /* ── Para tutarları ── */
@@ -143,4 +246,10 @@ body { background: #f2f2f7; }
   font-weight: 700;
   letter-spacing: -0.03em;
 }
-.keto-amount-cents { font-size: 0.55em; font-weight: 600; opacity: 0.55; letter-spacing: 0; }
+.keto-amount-cents { font-size: 0.55em; font-weight: 600; opacity: 0.6; letter-spacing: 0; }
+
+/* "Hareketi azalt" açıksa: arka plan durur, geçişler sadeleşir */
+@media (prefers-reduced-motion: reduce) {
+  .keto-blob { animation: none; }
+  .keto-root, .keto-glass, .keto-glass::after { transition: none; }
+}

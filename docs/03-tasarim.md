@@ -42,9 +42,13 @@ Sakin, rafine, akışkan, derin, kaliteli hissettiren.
   - Koyu temada: `#5FA8D3` aynı tonun açık hali (çünkü #003049 siyah zeminde kaybolur)
   - Koyu temada `#003049` arka planda, camın arkasındaki derin renk tonu olarak kullanılabilir
 - **Arka planlar:** iOS'un sistem renkleri (açıkta açık gri, koyuda tam siyah)
-- **Genel palet (karar: 11 Aralık 2026): "Fiery Ocean"**: `#780000` lav kırmızısı, `#C1121F` bayrak kırmızısı,
-  `#FDF0D5` krem, `#003049` derin lacivert, `#669BBC` gök mavisi. Nasıl yerleşeceği seçilecek.
-- **Kategori renkleri:** lacivertle uyumlu, birbirinden kolay ayırt edilen, sakin tonlar. Claude Code önersin, ben seçeyim.
+- **Genel palet (karar: 11 Aralık 2026): "Summer Ocean Breeze"**: `#E63946` çilek kırmızısı, `#F1FAEE` köpük,
+  `#A8DADC` buzlu mavi, `#457B9D` çelik mavisi, `#1D3557` gece mavisi.
+  - Kullanım: açık temada zemin köpük, vurgu gece mavisi; koyu temada zemin siyah, vurgu buzlu mavi.
+  - "Bu ay" kartı gece mavisinden kırmızıya geçer. Kırmızı başka yerde sadece silme ve uyarılarda.
+    (Bu, aşağıdaki "kırmızı vurgu olmasın" kuralının tek bilinçli istisnası.)
+- **Kategori renkleri:** paletten türetilmiş sakin tonlar: Yemek `#F4A261`, Ulaşım `#457B9D`, Ev `#7FC4C6`,
+  Eğlence `#D98CA0`, Diğer `#8D99AE`; yeni kategoriler için `#E9C46A`, `#6C7FC4`, `#B39CD0`.
 
 ## Cam efekti (Liquid Glass)
 iOS 26'daki yeni cam tasarımını mümkün olduğunca yakından taklit et:
@@ -80,7 +84,7 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
 ## Detaylar
 - **Köşeler:** iOS gibi yumuşak yuvarlak
 - **Boşluk:** bol, ferah
-- **Gölge:** neredeyse hiç; derinliği cam ve katmanlar versin
+- **Gölge:** yumuşak, geniş ve hafif (2. referanstaki gibi); asla sert değil. Derinliği cam ve katmanlar versin
 - **Listeler:** Ayarlar uygulamasındaki gibi gruplanmış satırlar
 - **İkonlar:** ince çizgili, SF Symbols tarzı
 - **Kategori simgeleri:** iOS emojileri, arka plansız (karar: 11 Aralık 2026)

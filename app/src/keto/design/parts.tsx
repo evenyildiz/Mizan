@@ -1,9 +1,12 @@
 // Keto'nun temel yapı taşları: butonlar, gruplanmış liste, tutar yazısı.
-// Not: cam efekti ve yaylanma/dokunma animasyonları bir sonraki adımda
-// bu parçaların üstüne eklenecek.
+// Her basılabilir parça basınca içeri çöker ve bırakınca yaylanarak geri gelir;
+// cam olanlar ise hafifçe büyüyüp parlar.
 
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
 import { Icon, type IconName } from "./Icon";
+import { useGlow } from "./Glass";
+import { glassPress, pressIn, springPress } from "./motion";
 
 type ButtonKind = "filled" | "tinted" | "plain";
 
@@ -19,28 +22,54 @@ export function Button({
   onClick?: () => void;
 }) {
   return (
-    <button type="button" className={`keto-btn keto-btn-${kind}`} onClick={onClick}>
+    <motion.button
+      type="button"
+      className={`keto-btn keto-btn-${kind}`}
+      onClick={onClick}
+      whileTap={pressIn}
+      transition={springPress}
+    >
       {icon && <Icon name={icon} size={19} weight={1.9} />}
       <span>{children}</span>
-    </button>
+    </motion.button>
   );
 }
 
-/** Büyük, yuvarlak "ekle" butonu */
+/** Büyük, yuvarlak "ekle" butonu: vurgu renginde cam */
 export function AddButton({ onClick, label = "Harcama ekle" }: { onClick?: () => void; label?: string }) {
+  const glow = useGlow<HTMLButtonElement>();
   return (
-    <button type="button" className="keto-add" onClick={onClick} aria-label={label}>
+    <motion.button
+      {...glow}
+      type="button"
+      className="keto-add keto-glass keto-glass-accent"
+      data-interactive
+      onClick={onClick}
+      aria-label={label}
+      whileTap={glassPress}
+      transition={springPress}
+    >
       <Icon name="plus" size={30} weight={2} />
-    </button>
+    </motion.button>
   );
 }
 
-/** Sadece ikonlu küçük yuvarlak buton */
+/** Sadece ikonlu küçük yuvarlak cam buton */
 export function IconButton({ icon, label, onClick }: { icon: IconName; label: string; onClick?: () => void }) {
+  const glow = useGlow<HTMLButtonElement>();
   return (
-    <button type="button" className="keto-icon-btn" onClick={onClick} aria-label={label}>
+    <motion.button
+      {...glow}
+      type="button"
+      className="keto-icon-btn keto-glass"
+      data-interactive
+      onClick={onClick}
+      aria-label={label}
+      whileTap={glassPress}
+      transition={springPress}
+    >
       <Icon name={icon} size={21} />
-    </button>
+    </motion.button>
   );
 }
 
@@ -57,32 +86,41 @@ export function Group({ title, footer, children }: { title?: string; footer?: st
 
 export function Row({
   icon,
+  emoji,
   iconColor,
   title,
+  subtitle,
   detail,
   chevron,
 }: {
   icon?: IconName;
+  emoji?: string;
   iconColor?: string;
   title: string;
+  subtitle?: string;
   detail?: ReactNode;
   chevron?: boolean;
 }) {
   return (
-    <div className="keto-row">
-      {icon && (
+    <motion.div className="keto-row" whileTap={{ scale: 0.985 }} transition={springPress}>
+      {emoji && <span className="keto-row-emoji">{emoji}</span>}
+      {icon && !emoji && (
         <span className="keto-row-icon" style={{ background: iconColor ?? "var(--keto-accent)" }}>
           <Icon name={icon} size={18} weight={1.8} />
         </span>
       )}
-      <span className="keto-row-title">{title}</span>
+      <span className="keto-row-title">
+        {title}
+        {subtitle && <small>{subtitle}</small>}
+      </span>
       {detail != null && <span className="keto-row-detail">{detail}</span>}
       {chevron && <Icon name="chevron" size={16} weight={2} className="keto-row-chevron" />}
-    </div>
+    </motion.div>
   );
 }
 
 const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+export const formatTL = (v: number) => tl.format(v);
 
 /** Para tutarı: rakamlar alt alta hizalı. Büyük boyda kuruş küçük yazılır (Cüzdan gibi). */
 export function Amount({ value, size = "md" }: { value: number; size?: "md" | "xl" }) {

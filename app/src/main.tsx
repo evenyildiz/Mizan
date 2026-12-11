@@ -3,8 +3,9 @@
 // "dal" olarak taşınırken o klasörü almak yeterli olacak.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { KetoApp } from "./keto/KetoApp";
+// Önce temel stiller yüklenir, sonra ekranlara özel stiller (sıra önemli)
 import "./keto/keto.css";
+import { KetoApp } from "./keto/KetoApp";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

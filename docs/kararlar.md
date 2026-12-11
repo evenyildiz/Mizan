@@ -21,3 +21,11 @@
 - **Tutarlarda rakamlar eşit genişlikte**, alt alta hizalı duruyor; büyük tutarda kuruş küçük yazılıyor.
 - **İkonlar Keto için elle, sadece düz çizgi ve dairelerden çizildi.** Dışarıdan ikon paketi eklenmedi.
 - **Logo mercek şekli koddan hesaplanıyor** (iki eşit dairenin kesişimi, 29° yükselen), elle çizilmiş eğri yok.
+
+## 2026-12-11: Cam efekti ve animasyonlar
+
+- **Cam efekti tarayıcının kendi bulanıklaştırmasıyla yapılıyor** (ek araç yok). Arkası bulanık ve hafif renkli, kenarda ince ışık, altında yumuşak gölge; dokununca parmağın değdiği yerden parlıyor. Cam desteklenmeyen tarayıcıda daha dolu bir zemine dönüyor, yazı yine okunuyor.
+- **Arka plandaki renk lekeleri sadece renk geçişleriyle çiziliyor**, telefonu yormasın ve pili tüketmesin diye ağır bulanıklık kullanılmıyor.
+- **Tüm hareketler 4 ortak "yay" ayarını kullanıyor** (`app/src/keto/design/motion.ts`), böylece her şey aynı fiziksel hisle hareket ediyor.
+- **"Hareketi azalt" açıksa** arka plan duruyor ve animasyonlar sadeleşiyor.
+- **Deneme ekranı** varsayılan sayfa, tasarım kiti adresin sonuna `#kit` eklenince açılıyor. Gerçek ekranlar gelince ikisi de sadece geliştirme için kalacak.
