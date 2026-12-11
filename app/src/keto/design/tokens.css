@@ -53,6 +53,9 @@
   /* Sıvı cam (kırılmayı destekleyen tarayıcılarda): neredeyse berrak, çok az bulanık */
   --keto-glass-bg-clear: rgba(255, 250, 252, 0.14);
   --keto-liquid-blur: blur(1.5px) saturate(170%) brightness(1.06);
+  --keto-glass-card-bg: rgba(255, 248, 250, 0.50);
+  --keto-glass-card-clear: rgba(255, 250, 252, 0.34);
+  --keto-hero-glass: linear-gradient(135deg, rgba(88, 44, 77, 0.88) 0%, rgba(122, 66, 88, 0.80) 55%, rgba(162, 103, 105, 0.66) 125%);
   --keto-shadow-sm: 0 1px 2px rgba(88, 44, 77, 0.05), 0 4px 14px rgba(88, 44, 77, 0.06);
   --keto-shadow-md: 0 2px 6px rgba(88, 44, 77, 0.05), 0 12px 32px rgba(88, 44, 77, 0.10);
   --keto-shadow-lg: 0 4px 12px rgba(88, 44, 77, 0.06), 0 24px 60px rgba(88, 44, 77, 0.16);
@@ -125,6 +128,8 @@
       inset 0 0 12px rgba(255, 255, 255, 0.06);
     --keto-glass-bg-clear: rgba(30, 16, 28, 0.16);
     --keto-liquid-blur: blur(1.5px) saturate(160%) brightness(0.92);
+    --keto-glass-card-bg: rgba(28, 16, 26, 0.52);
+    --keto-glass-card-clear: rgba(28, 16, 26, 0.38);
     --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
     --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
     --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -161,6 +166,8 @@
     inset 0 0 12px rgba(255, 255, 255, 0.06);
   --keto-glass-bg-clear: rgba(30, 16, 28, 0.16);
   --keto-liquid-blur: blur(1.5px) saturate(160%) brightness(0.92);
+  --keto-glass-card-bg: rgba(28, 16, 26, 0.52);
+  --keto-glass-card-clear: rgba(28, 16, 26, 0.38);
   --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
   --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
   --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);

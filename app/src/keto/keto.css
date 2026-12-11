@@ -100,6 +100,13 @@ body { background: #ffeef2; }
   backdrop-filter: var(--keto-liquid-filter) var(--keto-liquid-blur);
 }
 
+/* Cam kart: içinde çok yazı olduğu için biraz daha dolu, yine de arkası görünür */
+.keto-glass.keto-glass-card {
+  --keto-glass-bg: var(--keto-glass-card-bg);
+  --keto-glass-bg-clear: var(--keto-glass-card-clear);
+  box-shadow: var(--keto-glass-inner), var(--keto-shadow-sm), 0 0 0 0.5px var(--keto-glass-line);
+}
+
 /* dokunma parıltısı */
 .keto-glass::after {
   content: "";

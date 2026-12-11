@@ -40,21 +40,16 @@
   gap: 2px;
   padding: var(--keto-s5);
   border-radius: var(--keto-r-xl);
-  background: var(--keto-hero);
   color: var(--keto-hero-text);
-  box-shadow: var(--keto-shadow-hero);
-  position: relative;
   overflow: hidden;
   cursor: pointer;
 }
-/* kartın üst kenarında ince ışık */
-.lab-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
-  pointer-events: none;
+/* Aralık kartı da cam: renkli geçiş yarı saydam, arkası kenarlarda kırılır */
+.keto-glass.lab-hero {
+  background:
+    linear-gradient(180deg, var(--keto-glass-shine) 0%, rgba(255, 255, 255, 0) 38%),
+    var(--keto-hero-glass);
+  box-shadow: var(--keto-glass-inner), var(--keto-shadow-hero);
 }
 .lab-hero-cap { font: var(--keto-subhead); opacity: 0.75; }
 .lab-hero-sub { font: var(--keto-footnote); opacity: 0.7; margin-top: 2px; }
@@ -67,12 +62,10 @@
 }
 
 .lab-card {
-  background: var(--keto-bg-2);
   border-radius: var(--keto-r-lg);
-  box-shadow: var(--keto-shadow-sm);
   padding: var(--keto-s2) var(--keto-s4);
-  transition: background-color 0.4s ease;
 }
+.lab-list { border-radius: var(--keto-r-lg); overflow: hidden; }
 .lab-cat { display: flex; align-items: center; gap: var(--keto-s3); padding: 10px 0; }
 .lab-cat-main { flex: 1; min-width: 0; display: grid; gap: 7px; }
 .lab-cat-line { display: flex; justify-content: space-between; font: var(--keto-callout); }

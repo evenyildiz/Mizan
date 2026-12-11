@@ -82,7 +82,7 @@ export function GlassLab() {
         </div>
 
         {/* Bu ay kartı */}
-        <motion.section
+        <Glass
           className="lab-hero"
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -103,11 +103,11 @@ export function GlassLab() {
               />
             ))}
           </div>
-        </motion.section>
+        </Glass>
 
         {/* Kategoriler: çubuklar soldan sağa dolar */}
         <h2 className="lab-sec">Kategoriler</h2>
-        <div className="lab-card">
+        <Glass className="lab-card keto-glass-card">
           {DEFAULT_CATEGORIES.map((c, i) => (
             <div key={c.name} className="lab-cat">
               <Emoji char={c.emoji} size={30} className="keto-row-emoji" />
@@ -127,11 +127,11 @@ export function GlassLab() {
               </div>
             </div>
           ))}
-        </div>
+        </Glass>
 
         {/* Son harcamalar: kaydırınca camın altından akar */}
         <h2 className="lab-sec">Son harcamalar</h2>
-        <div className="keto-group-body">
+        <Glass className="lab-list keto-glass-card">
           {SAMPLE.map(([title, cat, amount, day]) => (
             <Row
               key={title}
@@ -141,7 +141,7 @@ export function GlassLab() {
               detail={<Amount value={amount} />}
             />
           ))}
-        </div>
+        </Glass>
 
         <Glass className="lab-note">
           <b>Denenecekler</b>
