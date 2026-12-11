@@ -8,6 +8,8 @@ import { todayISO } from "./format";
 /** Ay anahtarı: "YYYY-AA" (ör. "2026-12") */
 export type MonthKey = string;
 
+export const MONTHS_SHORT = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
 export const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 export const monthOf = (iso: string): MonthKey => iso.slice(0, 7);

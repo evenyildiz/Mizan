@@ -16,7 +16,7 @@
 
 ## Aşama 3: Tamamlama
 - [x] Kategori dağılımı (grafik): çubuk ve halka görünümü, önceki aylar, kategori detayı
-- [ ] Geçmiş ekranı: düzenleme ve silme
+- [x] Geçmiş ekranı: düzenleme ve silme (ay sütunları, gün gün liste, kaydırarak silme, geri al)
 - [ ] Ayarlar: kategori ekleme, para birimi
 - [ ] Yedek al / geri yükle
 

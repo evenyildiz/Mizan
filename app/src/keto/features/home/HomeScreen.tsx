@@ -16,6 +16,9 @@ import { ExpensesProvider, useExpenses } from "../../data/store";
 import { dateLabel, formatKurus, todayISO } from "../../data/format";
 import type { Expense } from "../../data/types";
 import { AddExpenseSheet } from "../add/AddExpenseSheet";
+import { HistoryScreen } from "../history/HistoryScreen";
+import { SwipeRow } from "../../design/SwipeRow";
+import { Toast, type ToastData } from "../../design/Toast";
 import { CategoryChart, ChartToggle, loadChartMode, saveChartMode, type ChartMode } from "./CategoryChart";
 import { CategoryDetail, rowBox, type Box } from "./CategoryDetail";
 import "./home.css";
@@ -57,7 +60,18 @@ export function HomeScreen() {
 }
 
 function Home() {
-  const { expenses, categories, categoryById, storageIssue } = useExpenses();
+  const { expenses, categories, categoryById, storageIssue, removeExpense, restoreExpense } = useExpenses();
+  // Silme hemen olur; birkaç saniye "Geri al" çıkar
+  const [toast, setToast] = useState<ToastData | null>(null);
+  const hideToast = useCallback(() => setToast(null), []);
+  const deleteExpense = (e: Expense) => {
+    removeExpense(e.id);
+    setToast({ id: e.id, text: "Harcama silindi", action: { label: "Geri al", run: () => restoreExpense(e) } });
+  };
+  const openEdit = (e: Expense) => {
+    setEditing(e);
+    setSheet(true);
+  };
   const [chartMode, setChartMode] = useState<ChartMode>(loadChartMode);
   useEffect(() => saveChartMode(chartMode), [chartMode]);
   // açık kategori detayı ve büyüdüğü/küçüleceği yer
@@ -142,7 +156,9 @@ function Home() {
           </div>
         </div>
 
-        {tab !== "ozet" ? (
+        {tab === "gecmis" ? (
+          <HistoryScreen onEdit={openEdit} onDelete={deleteExpense} />
+        ) : tab !== "ozet" ? (
           <ComingSoon key={tab} tab={TABS.find((t) => t.id === tab)!} />
         ) : (
         <>
@@ -226,16 +242,15 @@ function Home() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={springMove}
                 >
-                  <Row
-                    emoji={c.emoji}
-                    title={e.note || c.name}
-                    subtitle={`${e.note ? c.name + " · " : ""}${dateLabel(e.date)}`}
-                    detail={<Amount value={e.amount / 100} />}
-                    onClick={() => {
-                      setEditing(e);
-                      setSheet(true);
-                    }}
-                  />
+                  <SwipeRow onDelete={() => deleteExpense(e)}>
+                    <Row
+                      emoji={c.emoji}
+                      title={e.note || c.name}
+                      subtitle={`${e.note ? c.name + " · " : ""}${dateLabel(e.date)}`}
+                      detail={<Amount value={e.amount / 100} />}
+                      onClick={() => openEdit(e)}
+                    />
+                  </SwipeRow>
                 </motion.div>
               );
             })}
@@ -277,17 +292,18 @@ function Home() {
         box={detailBox}
         summary={month}
         onClose={closeDetail}
-        onEdit={(e) => {
-          setEditing(e);
-          setSheet(true);
-        }}
+        onEdit={openEdit}
+        onDelete={deleteExpense}
       />
+
+      <Toast toast={toast} onDone={hideToast} />
 
       <AddExpenseSheet
         open={sheet}
         editing={editing}
         onClose={() => setSheet(false)}
         onClosed={() => setEditing(null)}
+        onDelete={deleteExpense}
         onSaved={(e) => {
           setJustAdded(e.id);
           setTimeout(() => setJustAdded(null), 1600);

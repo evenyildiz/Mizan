@@ -323,3 +323,56 @@ body { background: #ffeef2; }
   border-radius: 3px;
   background: var(--keto-label-3);
 }
+
+/* ── Sola kaydırarak silme ── */
+.keto-swipe { position: relative; overflow: hidden; }
+.keto-swipe-fg { position: relative; z-index: 1; touch-action: pan-y; }
+.keto-swipe-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--keto-warn);
+  color: #fff;
+}
+.keto-swipe-bg > span { display: grid; flex: none; margin-right: 24px; }
+
+/* ── Alttaki küçük bildirim ── */
+.keto-toast-wrap {
+  position: fixed;
+  z-index: 26;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 92px);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--keto-s4);
+  pointer-events: none;
+}
+.keto-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--keto-s4);
+  min-height: 46px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--keto-r-pill);
+  font: var(--keto-subhead);
+}
+.keto-toast > * { position: relative; z-index: 2; }
+.keto-toast-btn {
+  appearance: none;
+  border: 0;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--keto-r-pill);
+  background: var(--keto-accent-tint);
+  color: var(--keto-accent);
+  font: 600 15px/20px var(--keto-font);
+  cursor: pointer;
+}

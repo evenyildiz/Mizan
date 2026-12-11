@@ -79,3 +79,9 @@
 - **Sıralama Ekran Süresi gibi:** en çok harcanan en üstte, yüzdesiyle; harcama olmayan kategoriler sönük ve en altta. Sıra değişince satırlar kayarak yer değiştiriyor.
 - **Önceki aylar:** ay kartındaki oklarla veya kartı yana kaydırarak. En eski harcamanın ayından geriye ve bu aydan ileriye gidilmiyor. Geçmiş aylarda günlük ortalama ayın tüm günlerine bölünüyor.
 - **Kategori detayı ayrı bir sayfa değil, satırın büyümesi:** satır kırpılarak tam ekrana açılıyor, kapanınca satırın o anki yerine geri küçülüyor. İçindeki harcamaya dokununca aynı düzenleme paneli açılıyor.
+
+## 2026-12-11: Geçmiş ekranı ve silme
+
+- **Geçmiş: üstte ay sütunları, altta seçili ayın listesi** (`app/src/keto/features/history/`). Her ay bir dikey sütun, boyu o ayın toplamı; grafik yana kayıyor ve açılışta bu ayı gösteriyor. En az 6 ay görünüyor ki yeni başlayınca boş durmasın. Liste gün gün gruplu, her günün toplamı yanında.
+- **Sola kaydırınca hemen silme, onay sorusu yok.** Yanlışlıkla silmeye karşı 5 saniye "Geri al" çıkıyor; geri alınan harcama kimliği ve tarihleriyle olduğu gibi geri geliyor. Kaydırarak silme Geçmiş'te, ana ekrandaki son harcamalarda ve kategori detayında aynı parçayla çalışıyor (`design/SwipeRow.tsx`).
+- **Düzenleme panelinde "Harcamayı sil" düğmesi** de var; o da aynı şekilde hemen siler ve "Geri al" gösterir.

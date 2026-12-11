@@ -40,6 +40,7 @@ export function AddExpenseSheet({
   onClose,
   onClosed,
   onSaved,
+  onDelete,
 }: {
   open: boolean;
   /** Verilirse panel bu harcamayı düzenler */
@@ -47,6 +48,8 @@ export function AddExpenseSheet({
   onClose: () => void;
   onClosed?: () => void;
   onSaved?: (e: Expense) => void;
+  /** düzenlenen harcamayı sil (hemen silinir, "Geri al" ile geri gelir) */
+  onDelete?: (e: Expense) => void;
 }) {
   const { categories, addExpense, updateExpense, addCategory } = useExpenses();
   const [text, setText] = useState("");
@@ -303,6 +306,22 @@ export function AddExpenseSheet({
                 </Glass>
               ))}
             </div>
+
+            {isEdit && onDelete && (
+              <motion.button
+                type="button"
+                className="add-delete"
+                whileTap={{ scale: 0.95 }}
+                transition={springPress}
+                onClick={() => {
+                  onDelete(editing!);
+                  onClose();
+                }}
+              >
+                <Icon name="trash" size={18} weight={1.9} />
+                Harcamayı sil
+              </motion.button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

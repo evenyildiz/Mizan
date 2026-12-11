@@ -60,3 +60,17 @@ export function newId() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
   return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 }
+
+const dayLong = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+
+/** Gün başlığı: "Bugün", "Dün" veya "8 Aralık Pazartesi" */
+export function dayHeading(iso: string, today = todayISO()) {
+  const short = dateLabel(iso, today);
+  if (short === "Bugün" || short === "Dün") return short;
+  const [y, m, d] = iso.split("-").map(Number);
+  return dayLong.format(new Date(y, m - 1, d));
+}
+
+const whole = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+/** Kısa tutar (kuruşsuz): "₺1.930" */
+export const formatKurusShort = (kurus: number) => "₺" + whole.format(Math.round(kurus / 100));

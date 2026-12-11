@@ -1,0 +1,76 @@
+/* Geçmiş ekranı */
+.hist-title { font: var(--keto-large-title); margin: 0 var(--keto-s1) var(--keto-s4); }
+
+/* Aylar: yan yana dikey sütunlar, yana kayar */
+.hist-chart { border-radius: var(--keto-r-lg); overflow: hidden; }
+.hist-cols {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: var(--keto-s3) var(--keto-s3) var(--keto-s2);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* kenarlarda yumuşakça kaybolsun */
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  mask: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+.hist-cols::-webkit-scrollbar { display: none; }
+.hist-col {
+  appearance: none;
+  border: 0;
+  background: none;
+  flex: 1 0 46px;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 0;
+  scroll-snap-align: center;
+  color: var(--keto-label-2);
+  cursor: pointer;
+}
+.hist-col-amt {
+  height: 16px;
+  font: 600 12px/16px var(--keto-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--keto-accent);
+  white-space: nowrap;
+}
+.hist-col-track { display: flex; align-items: flex-end; width: 26px; }
+.hist-col-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  transform-origin: 50% 100%;
+  background: var(--keto-label-3);
+  transition: background-color 0.35s ease;
+}
+.hist-col.on .hist-col-track i { background: var(--keto-accent); }
+.hist-col-label { font: 500 13px/16px var(--keto-font); }
+.hist-col.on .hist-col-label { color: var(--keto-accent); font-weight: 700; }
+.hist-col-year { font: var(--keto-caption); color: var(--keto-label-3); margin-top: -4px; white-space: pre; }
+
+/* Seçili ayın özeti */
+.hist-month {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--keto-s3);
+  margin: var(--keto-s6) var(--keto-s1) var(--keto-s2);
+}
+.hist-month > div { display: grid; }
+.hist-month-name { font: var(--keto-title-2); }
+.hist-month-sub { font: var(--keto-footnote); color: var(--keto-label-2); }
+.hist-month .keto-amount-xl { font-size: 30px; line-height: 36px; }
+
+/* Gün grupları */
+.hist-day { overflow: hidden; }
+.hist-day-head {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--keto-s5) var(--keto-s4) var(--keto-s2);
+  font: 600 13px/18px var(--keto-font);
+  color: var(--keto-label-2);
+}

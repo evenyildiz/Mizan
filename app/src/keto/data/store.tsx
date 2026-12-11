@@ -14,6 +14,7 @@ type Action =
   | { type: "add"; expense: Expense }
   | { type: "update"; id: string; changes: Partial<NewExpense> }
   | { type: "remove"; id: string }
+  | { type: "restore"; expense: Expense }
   | { type: "addCategory"; category: Category }
   /** başka bir sekmede değişiklik olunca */
   | { type: "replace"; state: State };
@@ -29,6 +30,10 @@ function reducer(state: State, action: Action): State {
           e.id === action.id ? { ...e, ...action.changes, updatedAt: new Date().toISOString() } : e,
         ),
       };
+    case "restore":
+      // zaten varsa (ör. iki kez "Geri al") tekrar ekleme
+      if (state.expenses.some((e) => e.id === action.expense.id)) return state;
+      return { ...state, expenses: [action.expense, ...state.expenses] };
     case "remove":
       return { ...state, expenses: state.expenses.filter((e) => e.id !== action.id) };
     case "addCategory":
@@ -46,6 +51,8 @@ type Store = State & {
   addExpense: (input: NewExpense) => Expense;
   updateExpense: (id: string, changes: Partial<NewExpense>) => void;
   removeExpense: (id: string) => void;
+  /** silineni olduğu gibi geri koyar ("Geri al") */
+  restoreExpense: (expense: Expense) => void;
   categoryById: (id: string) => Category;
   addCategory: (input: { name: string; emoji: string }) => Category;
 };
@@ -109,6 +116,7 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
       },
       updateExpense: (id, changes) => dispatch({ type: "update", id, changes }),
       removeExpense: (id) => dispatch({ type: "remove", id }),
+      restoreExpense: (expense) => dispatch({ type: "restore", expense }),
       categoryById: (id) => state.categories.find((c) => c.id === id) ?? fallback,
       addCategory({ name, emoji }) {
         // renk: paletten henüz kullanılmamış ilk renk (hepsi kullanıldıysa sırayla)

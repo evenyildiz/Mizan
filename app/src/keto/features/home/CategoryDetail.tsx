@@ -7,6 +7,7 @@ import { AnimatePresence, animate, motion, useMotionValue, usePresence, useTrans
 import { Glass } from "../../design/Glass";
 import { Emoji } from "../../design/Emoji";
 import { Amount, IconButton, Row } from "../../design/parts";
+import { SwipeRow } from "../../design/SwipeRow";
 import { RollingAmount, RollingText } from "../../design/Rolling";
 import { springMove, springSheet } from "../../design/motion";
 import { dateLabel } from "../../data/format";
@@ -39,6 +40,7 @@ export function CategoryDetail({
   summary,
   onClose,
   onEdit,
+  onDelete,
 }: {
   categoryId: string | null;
   /** açılış/kapanış dikdörtgeni */
@@ -46,11 +48,12 @@ export function CategoryDetail({
   summary: MonthSummary;
   onClose: () => void;
   onEdit: (e: Expense) => void;
+  onDelete: (e: Expense) => void;
 }) {
   return (
     <AnimatePresence>
       {categoryId && (
-        <Panel key={categoryId} categoryId={categoryId} box={box} summary={summary} onClose={onClose} onEdit={onEdit} />
+        <Panel key={categoryId} categoryId={categoryId} box={box} summary={summary} onClose={onClose} onEdit={onEdit} onDelete={onDelete} />
       )}
     </AnimatePresence>
   );
@@ -62,12 +65,14 @@ function Panel({
   summary,
   onClose,
   onEdit,
+  onDelete,
 }: {
   categoryId: string;
   box: Box;
   summary: MonthSummary;
   onClose: () => void;
   onEdit: (e: Expense) => void;
+  onDelete: (e: Expense) => void;
 }) {
   const share = summary.shares.find((s) => s.category.id === categoryId);
 
@@ -144,13 +149,15 @@ function Panel({
                 exit={{ height: 0, opacity: 0 }}
                 transition={springMove}
               >
-                <Row
-                  emoji={category.emoji}
-                  title={e.note || category.name}
-                  subtitle={dateLabel(e.date)}
-                  detail={<Amount value={e.amount / 100} />}
-                  onClick={() => onEdit(e)}
-                />
+                <SwipeRow onDelete={() => onDelete(e)}>
+                  <Row
+                    emoji={category.emoji}
+                    title={e.note || category.name}
+                    subtitle={dateLabel(e.date)}
+                    detail={<Amount value={e.amount / 100} />}
+                    onClick={() => onEdit(e)}
+                  />
+                </SwipeRow>
               </motion.div>
             ))}
           </AnimatePresence>
