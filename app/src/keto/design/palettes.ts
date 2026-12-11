@@ -1,26 +1,27 @@
 // Kategoriler ve renkleri.
-// Renkler "mizan" kimliğine uygun, mat ve toprak tonları.
+// Hazır kategori renkleri (karar: 12 Aralık 2026, senin seçtiğin palet):
+// Grey Olive, Soft Blush, Watermelon, Dusty Grape, Pastel Petal.
 // İlk 5 renk hazır kategoriler için, kalan 3 renk yeni eklenecek kategoriler için.
 
 export const CATEGORY_COLORS = [
-  "#B86B52", // Yemek: kiremit
-  "#56738E", // Ulaşım: çelik mavisi
-  "#5E8371", // Ev: adaçayı
-  "#A5527C", // Eğlence: gül kurusu
-  "#857780", // Diğer: kül leylak
+  "#E83151", // Yemek: karpuz (Watermelon)
+  "#585191", // Ulaşım: tozlu üzüm (Dusty Grape)
+  "#969985", // Ev: gri zeytin (Grey Olive)
+  "#E3BAC6", // Eğlence: pastel yaprak (Pastel Petal)
+  "#FDE8E9", // Diğer: yumuşak allık (Soft Blush)
   "#C48B45", // yeni: pirinç turuncusu
-  "#6E5A8A", // yeni: mor
-  "#7E8B5A", // yeni: zeytin
+  "#5E8371", // yeni: adaçayı
+  "#56738E", // yeni: çelik mavisi
 ];
 
-/** Eski ("Blush") hazır kategori renkleri: kayıtlı bir kategori hâlâ bu rengi
- *  taşıyorsa yeni kimlikteki karşılığına geçirilir (elle seçilen renklere dokunulmaz). */
-export const OLD_DEFAULT_COLORS: Record<string, string> = {
-  yemek: "#F2A66B",
-  ulasim: "#7C8DCB",
-  ev: "#C98BB9",
-  eglence: "#E3B04B",
-  diger: "#A99AA5",
+/** Önceki sürümlerin hazır renkleri: kayıtlı bir hazır kategori hâlâ bunlardan birini
+ *  taşıyorsa yeni rengine geçirilir (elle seçilen renklere dokunulmaz). */
+export const OLD_DEFAULT_COLORS: Record<string, string[]> = {
+  yemek: ["#F2A66B", "#B86B52"],
+  ulasim: ["#7C8DCB", "#56738E"],
+  ev: ["#C98BB9", "#5E8371"],
+  eglence: ["#E3B04B", "#A5527C"],
+  diger: ["#A99AA5", "#857780"],
 };
 
 /** Yeni kategoride seçilebilecek renkler: yukarıdakiler + birkaç sakin ton daha.

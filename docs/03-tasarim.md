@@ -48,8 +48,9 @@ Sakin, rafine, akışkan, derin, kaliteli hissettiren.
   vurgu pirinç `#D9B382`.
 - **Özet kartı:** her iki temada mürdüm geçişi (`#643B54` → `#4A253D` → `#3B1B30`), çerçevesi pirinç,
   alttaki çubuk pirinç (`#D9B382` → `#E7CCA6`); kategorilerin payları pirincin koyudan açığa tonlarıyla.
-- **Kategori renkleri (mat, toprak tonları):** Yemek `#B86B52`, Ulaşım `#56738E`, Ev `#5E8371`,
-  Eğlence `#A5527C`, Diğer `#857780`; yeni kategoriler için `#C48B45`, `#6E5A8A`, `#7E8B5A`.
+- **Kategori renkleri (karar: 12 Aralık 2026, senin paletin):** Yemek `#E83151` Watermelon, Ulaşım `#585191`
+  Dusty Grape, Ev `#969985` Grey Olive, Eğlence `#E3BAC6` Pastel Petal, Diğer `#FDE8E9` Soft Blush;
+  yeni kategoriler için `#C48B45`, `#5E8371`, `#56738E`.
 - **Durum renkleri:** bütçe içi `#4E7D67`, uyarı `#C48B45`, aşım ve silme `#B24A5B`.
 
 ## Cam efekti (Liquid Glass)
@@ -94,17 +95,15 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
   "Fluent Emoji" setinden resimler (Apple emojilerine en yakın, kullanımı serbest). (karar: 11 Aralık 2026)
 
 ## Logo
-**İşaret: "Kemer & Nokta"** (karar: 12 Aralık 2026; önceki "Mercek"in yerine). Mürdüm, yuvarlak köşeli kare
-içinde iki kemer (m harfi) ve üstünde pirinç, eğik kare bir ölçü noktası; ince pirinç çerçeve. Terazi yok.
-- Başlıkta sol üstte işaret, yanında Fraunces ile "mizan", hemen altında "Hesabın hülasası." (11.5px, ikincil renk).
-- Tarayıcı sekmesi ikonu: Kemer & Nokta (`app/public/favicon.svg`).
-- **Telefon ana ekranı ikonu:** camsı yuvarlak "logo-cam" (mürdüm gövde, pirinç halka, beyaz rûmî yaprak,
-  pirinç ölçü noktası), sedef zemin üzerinde (`app/public/icon.svg`; senin seçimin).
-- Asıl dosyalar masaüstündeki `Mizan Kimlik` klasöründe.
+**İşaret: camsı yuvarlak "logo-cam"** (karar: 12 Aralık 2026): mürdüm gövde, altından gül kurusuna geçen çerçeve,
+pirinç halka, beyaz rûmî yaprak, altında pirinç ölçü noktası. Asıl dosya masaüstündeki `Mizan Kimlik/logo-cam.svg`.
+- Her yerde aynı işaret: başlık (yanında Fraunces ile "mizan", altında "Hesabın hülasası."), tarayıcı sekmesi,
+  telefon ana ekranı ikonu (sedef zemin üzerinde).
+- ("Kemer & Nokta" denendi, yerine bu seçildi.)
 
-**Açılış animasyonu:** klasörde hazır video var (`acilis-camsi.mp4` / `acilis-camsi-seffaf.webm`, 4,6 saniye).
-Henüz uygulamaya eklenmedi; nasıl ekleneceğine birlikte karar verilecek. Eski kural geçerli: açılış kısa olmalı,
-beni bekletmemeli.
+**Açılış animasyonu:** `acilis-camsi.mp4` (logonun belirdiği video). Her açılışta bir kez, biraz hızlandırılmış
+(~3,5 sn), ekrana dokununca veya "Geç" ile atlanır, en geç 6 sn'de kapanır. "Hareketi azalt" açıksa ya da
+internet yokken gösterilmez.
 
 ## Referanslar
 - 1.referansın arkadaki noktalı yuvarlak cismi sevdim ve genel ahengi

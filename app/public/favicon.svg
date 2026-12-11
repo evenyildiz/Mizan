@@ -1,6 +1,74 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="1.5" y="1.5" width="29" height="29" rx="9.5" fill="#4A253D" stroke="#D9B382" stroke-opacity="0.4" stroke-width="1"/>
-  <rect x="14.6" y="7.2" width="2.8" height="2.8" rx="0.4" transform="rotate(45 16 8.6)" fill="#D9B382"/>
-  <path d="M9 21.8V15C9 12.6 10.6 11.2 12.5 11.2C14.4 11.2 16 12.6 16 15V21.8" stroke="#FDF4F8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 15C16 12.6 17.6 11.2 19.5 11.2C21.4 11.2 23 12.6 23 15V21.8" stroke="#FDF4F8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="256" height="256" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="cb" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#6E3B5C"/>
+      <stop offset="0.6" stop-color="#4A253D"/>
+      <stop offset="1" stop-color="#2E1426"/>
+    </radialGradient>
+    <!-- Kenar: altından gül kurusuna geçen çerçeve -->
+    <linearGradient id="crim" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#E6C394"/>
+      <stop offset="0.5" stop-color="#B07A6E"/>
+      <stop offset="1" stop-color="#6E3558"/>
+    </linearGradient>
+    <linearGradient id="cleaf" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EBD3E0"/>
+    </linearGradient>
+    <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3D7A8"/>
+      <stop offset="1" stop-color="#B98B52"/>
+    </linearGradient>
+    <filter id="cdrop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="1.3" stdDeviation="1.2" flood-color="#2A1222" flood-opacity="0.4"/>
+    </filter>
+    <filter id="cinner" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dy="-1.1" in="SourceAlpha" result="o"/>
+      <feGaussianBlur in="o" stdDeviation="1.1" result="b"/>
+      <feComposite in="SourceAlpha" in2="b" operator="out" result="e"/>
+      <feFlood flood-color="#1A0814" flood-opacity="0.55"/>
+      <feComposite in2="e" operator="in" result="s"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge>
+    </filter>
+    <filter id="cblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="cblur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.35"/></filter>
+    <filter id="csoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.5" flood-color="#1A0814" flood-opacity="0.5"/>
+    </filter>
+    <clipPath id="cc"><circle cx="16" cy="16" r="12.4"/></clipPath>
+  </defs>
+
+  <!-- Gövde -->
+  <g filter="url(#cdrop)">
+    <circle cx="16" cy="16" r="13" fill="url(#cb)" filter="url(#cinner)"/>
+  </g>
+
+  <g clip-path="url(#cc)">
+    <!-- Yumuşak, dağınık üst ışık (sert bant yerine) -->
+    <ellipse cx="12.6" cy="8.6" rx="6.4" ry="3.6" transform="rotate(-28 12.6 8.6)"
+             fill="#FFFFFF" opacity="0.22" filter="url(#cblur)"/>
+    <!-- Sol üst kenarda ince kavisli yansıma -->
+    <path d="M6.2 13.2A10.4 10.4 0 0 1 13.4 5.9" stroke="#FFFFFF" stroke-width="0.7"
+          stroke-linecap="round" opacity="0.45" filter="url(#cblur2)"/>
+    <!-- Sağ altta altın yansıma (camın içinden dönen ışık) -->
+    <path d="M25.6 19.4A10.4 10.4 0 0 1 19.6 25.8" stroke="#E6C394" stroke-width="0.8"
+          stroke-linecap="round" opacity="0.4" filter="url(#cblur2)"/>
+  </g>
+
+  <!-- Çerçeve -->
+  <circle cx="16" cy="16" r="12.6" stroke="url(#crim)" stroke-width="0.9"/>
+
+  <!-- Altın halka -->
+  <circle cx="16" cy="16" r="10.4" stroke="url(#cgold)" stroke-width="1.1" stroke-opacity="0.8"/>
+
+  <!-- Rûmî yaprak -->
+  <g filter="url(#csoft)">
+    <path d="M16 8.2C19.3 11.6 19.9 15.6 16 19.2C12.1 15.6 12.7 11.6 16 8.2Z" fill="url(#cleaf)"/>
+    <path d="M15.2 11C14.3 12.4 14.2 14 14.9 15.4" stroke="#FFFFFF" stroke-width="0.55"
+          stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- Ölçü noktası -->
+  <rect x="14.9" y="21.1" width="2.2" height="2.2" rx="0.4" transform="rotate(45 16 22.2)"
+        fill="url(#cgold)" filter="url(#csoft)"/>
 </svg>

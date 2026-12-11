@@ -72,7 +72,7 @@ export function loadData(): LoadResult {
     const categories = parsed.categories.filter(validCategory).map((c) => {
       const old = OLD_DEFAULT_COLORS[c.id];
       const i = DEFAULT_CATEGORIES.findIndex((d) => d.id === c.id);
-      return old && i >= 0 && c.color.toLowerCase() === old.toLowerCase()
+      return old && i >= 0 && old.some((o) => o.toLowerCase() === c.color.toLowerCase())
         ? { ...c, color: DEFAULT_CATEGORIES[i].color }
         : c;
     });

@@ -123,4 +123,7 @@
 - **Hazır kategorilerin eski renkleri** açılışta yeni kimliğin renklerine geçiyor; elle seçtiğin renklere dokunulmuyor.
 - **Yedek dosyasının adı** artık `mizan-yedek-YYYY-AA-GG.csv`; eski `keto-yedek` dosyaları da aynen geri yüklenebiliyor (dosyanın adına değil içine bakılıyor).
 - **Alt boşluk:** sayfanın altına telefonun alt çentiği + 124px boşluk eklendi, menü son kartın üstüne binmiyor.
+- **Logo `logo-cam.svg` oldu** (başlıkta Kemer & Nokta yanlışlıkla kullanılmıştı); resim olarak yükleniyor, ikonla aynı dosya.
+- **Hazır kategori renkleri senin paletin** (Watermelon, Dusty Grape, Grey Olive, Pastel Petal, Soft Blush). Önceki iki sürümün hazır renklerini taşıyan kategoriler kendiliğinden yeni renge geçiyor.
+- **Açılış videosu: tek video (`acilis.mp4`), ekranı dolduracak şekilde.** Saydam `.webm` iPhone'da saydam oynamadığı için kullanmadım; 83 MB'lık `.mov` çok büyük. Video internetsiz çalışma kopyasına alınmıyor (iPhone videoyu parça parça istiyor, kopyadan oynatmak sorun çıkarabilir); internet yoksa açılış ekranı atlanıp uygulama hemen açılıyor.
 

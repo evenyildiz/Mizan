@@ -36,6 +36,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  // Açılış videosu parça parça istenir (iPhone); ona karışma, tarayıcı kendisi alsın.
+  // İnternet yoksa video açılmaz, açılış ekranı da hemen kapanır.
+  if (req.headers.has("range") || new URL(req.url).pathname.endsWith(".mp4")) return;
 
   // Sayfanın kendisi: önce internetten dene (güncel olsun), olmazsa kayıtlı kopya
   if (req.mode === "navigate") {
@@ -58,7 +61,7 @@ self.addEventListener("fetch", (event) => {
       (hit) =>
         hit ||
         fetch(req).then((res) => {
-          if (res.ok) {
+          if (res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }
