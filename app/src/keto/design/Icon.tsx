@@ -3,7 +3,8 @@
 
 export type IconName =
   | "plus" | "food" | "transport" | "home" | "fun" | "other"
-  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close" | "bars" | "ring" | "back" | "stack" | "import";
+  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close" | "bars" | "ring" | "back" | "stack" | "import"
+  | "info" | "lock" | "offline" | "phone" | "shield";
 
 import type { ReactElement } from "react";
 
@@ -109,6 +110,35 @@ const PATHS: Record<IconName, ReactElement> = {
     <>
       <path d="M12 3.5V15M7.5 8 12 3.5 16.5 8" />
       <path d="M7 11H5.5v9h13v-9H17" />
+    </>
+  ),  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5.5M12 7.6v.1" />
+    </>
+  ),
+  lock: (
+    <>
+      <path d="M6 10.5h12v9H6z" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </>
+  ),
+  offline: (
+    <>
+      <path d="M4 4l16 16" />
+      <path d="M8.5 8.6A7.5 7.5 0 0 0 4.2 10.7M15.6 10.2a7.5 7.5 0 0 1 4.2 2.1M7.3 13.9a5 5 0 0 1 4-1.4M12 18h.01" />
+    </>
+  ),
+  phone: (
+    <>
+      <path d="M7.5 3.5h9v17h-9z" />
+      <path d="M11 17.5h2" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3.5 19 6v5.5c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V6z" />
+      <path d="m9 12 2 2 4-4" />
     </>
   ),
 };

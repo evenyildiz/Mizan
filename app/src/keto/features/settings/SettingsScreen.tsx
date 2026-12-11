@@ -3,6 +3,7 @@
 //    Harcaması olan kategori silinemez.
 //  - Para birimi: tek para birimi; değişince tüm tutarlar yeni simgeyle gösterilir.
 //  - Görünüm: tema (otomatik / açık / koyu).
+//  - Hakkında: "mizan nedir, nasıl çalışır?" sayfası ve paylaş.
 
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,6 +18,7 @@ import { CURRENCIES } from "../../data/format";
 import type { Category } from "../../data/types";
 import { CategoryForm, EMOJI_CHOICES } from "../categories/CategoryForm";
 import { BackupRows } from "./Backup";
+import { AboutPage, shareApp } from "./AboutPage";
 import "./settings.css";
 
 export type Theme = "auto" | "light" | "dark";
@@ -39,6 +41,7 @@ export function SettingsScreen({
   // açık panel: düzenlenen kategori ya da "yeni"
   const [sheet, setSheet] = useState<{ mode: "new" } | { mode: "edit"; category: Category } | null>(null);
   const [open, setOpen] = useState(false);
+  const [about, setAbout] = useState(false);
   const show = (s: NonNullable<typeof sheet>) => {
     setSheet(s);
     setOpen(true);
@@ -109,6 +112,13 @@ export function SettingsScreen({
           />
         ))}
       </Section>
+
+      <Section title="Hakkında" footer="Çevrene mizan'ı anlatmak için bu sayfayı gösterebilir ya da adresi paylaşabilirsin.">
+        <Row icon="info" title="mizan nedir, nasıl çalışır?" chevron onClick={() => setAbout(true)} />
+        <Row icon="export" title="mizan'ı paylaş" onClick={() => shareApp(onToast)} />
+      </Section>
+
+      <AboutPage open={about} onClose={() => setAbout(false)} onToast={onToast} />
 
       <CategorySheet
         open={open}
