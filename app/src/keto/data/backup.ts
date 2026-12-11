@@ -82,7 +82,7 @@ export function toBackupCsv({ expenses, categories, settings }: BackupData): str
 
 export function backupFileName(d = new Date()) {
   const p = (n: number) => String(n).padStart(2, "0");
-  return `keto-yedek-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.csv`;
+  return `mizan-yedek-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.csv`;
 }
 
 // ── Okuma ──
@@ -161,7 +161,7 @@ export function parseBackup(text: string, fallbackColor: (i: number) => string):
   const head = rows[0].map((h) => h.trim().toLocaleLowerCase("tr"));
   const idx = (c: Col) => head.indexOf(c.toLocaleLowerCase("tr"));
   if (idx("Tür") < 0 || idx("Tutar") < 0 || idx("Kategori") < 0) {
-    return { ok: false, reason: "Bu dosya bir Keto yedeği gibi görünmüyor." };
+    return { ok: false, reason: "Bu dosya bir mizan yedeği gibi görünmüyor." };
   }
   const get = (r: string[], c: Col) => {
     const i = idx(c);

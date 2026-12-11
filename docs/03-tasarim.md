@@ -1,4 +1,7 @@
-# Keto tasarım kimliği
+# mizan tasarım kimliği
+
+> 12 Aralık 2026: Keto, **mizan** markasına dönüştü (slogan: "Hesabın hülasası."). Aşağıdaki
+> "Renkler", "Yazı tipleri" ve "Logo" bölümleri yeni kimliğe göre. Diğer bölümler (cam, hareket, düzen) aynen geçerli.
 
 > Bu dosyadaki kurallar TÜM ekranlarda geçerli.
 > [köşeli parantez] olan yerleri istersen doldur, boş bırakırsan Claude Code sana seçenek sunar.
@@ -36,17 +39,18 @@ Sakin, rafine, akışkan, derin, kaliteli hissettiren.
 - Kırmızı ve yeşil vurgular (bunları ileride uyarılar için saklıyoruz)
 
 ## Renkler
+**Kimlik: "Sedef & Lâl Mürdümü" + Mat Pirinç vurgu** (karar: 12 Aralık 2026; önceki "Blush" paletinin yerine)
 - **Tema:** açık ve koyu, telefonun ayarına göre otomatik değişsin
-- **Vurgu rengi (Keto'nun imzası):** açık temada `#582C4D` böğürtlen, koyu temada `#FFC8FB` orkide
-  (ilk plandaki lacivert `#003049` / `#5FA8D3` yerine; karar: 11 Aralık 2026)
-- **Arka planlar:** açıkta lavanta pembesi `#FFEEF2`, koyuda tam siyah
-- **Genel palet (karar: 11 Aralık 2026): "Blush"**: `#FFEEF2` lavanta pembesi, `#FFE4F3` tül pembe,
-  `#FFC8FB` orkide, `#A26769` isli gül, `#582C4D` böğürtlen.
-  - Kullanım: açık temada zemin lavanta pembesi, vurgu böğürtlen; koyu temada zemin siyah, vurgu orkide.
-  - "Bu ay" kartı böğürtlenden isli güle geçer. Palette kırmızı yok; silme ve uyarılarda palete uyan
-    bir kırmızı kullanılır.
-- **Kategori renkleri:** Blush'la uyumlu sakin tonlar: Yemek `#F2A66B`, Ulaşım `#7C8DCB`, Ev `#C98BB9`,
-  Eğlence `#E3B04B`, Diğer `#A99AA5`; yeni kategoriler için `#8BB8C9`, `#B4708F`, `#D99B7B`.
+- **Açık tema:** zemin `#FDF4F8` → `#F4E3ED` geçişi. Ana marka rengi lâl mürdümü `#4A253D`
+  (koyusu `#3B1B30`, yumuşağı `#643B54`). Vurgu mat pirinç `#D9B382` (açık varak `#E7CCA6`).
+  Ana metin `#381B2E`, ikincil metin `#7A6572`, pasif yazı ve kuruşlar `#A895A0`, ince ayırıcı mürdümün %8'i.
+- **Koyu tema ("Gece Mürdümü"):** zemin `#1C0F17` → `#281521`, ana metin `#F8EDF3`, ikincil `#B59EAC`,
+  vurgu pirinç `#D9B382`.
+- **Özet kartı:** her iki temada mürdüm geçişi (`#643B54` → `#4A253D` → `#3B1B30`), çerçevesi pirinç,
+  alttaki çubuk pirinç (`#D9B382` → `#E7CCA6`); kategorilerin payları pirincin koyudan açığa tonlarıyla.
+- **Kategori renkleri (mat, toprak tonları):** Yemek `#B86B52`, Ulaşım `#56738E`, Ev `#5E8371`,
+  Eğlence `#A5527C`, Diğer `#857780`; yeni kategoriler için `#C48B45`, `#6E5A8A`, `#7E8B5A`.
+- **Durum renkleri:** bütçe içi `#4E7D67`, uyarı `#C48B45`, aşım ve silme `#B24A5B`.
 
 ## Cam efekti (Liquid Glass)
 iOS 26'daki yeni cam tasarımını mümkün olduğunca yakından taklit et:
@@ -75,9 +79,10 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
 - **Erişilebilirlik:** Telefonda "Hareketi azalt" ayarı açıksa animasyonlar sadeleşsin.
 
 ## Yazı tipleri
-- Apple cihazlarda sistemin kendi yazı tipi (SF Pro), diğer cihazlarda ona en yakın olan.
-- iOS'taki gibi büyük, kalın sayfa başlıkları. Kaydırınca küçülüp üst cama yerleşsin.
-- Para tutarları büyük ve net, Cüzdan uygulamasındaki gibi. Rakamlar alt alta hizalı dursun.
+- **Logo ("mizan"):** Fraunces, kalınlık 600, harf arası biraz sıkı (-0.025em).
+- **Arayüz ve rakamlar:** Plus Jakarta Sans. Rakamlar her yerde alt alta hizalı (eşit genişlikte).
+- İki yazı tipi de uygulamanın içinde duruyor; internetsiz çalışır, hiçbir yere bağlanmaz.
+- Para tutarları büyük ve net, Cüzdan uygulamasındaki gibi.
 
 ## Detaylar
 - **Köşeler:** iOS gibi yumuşak yuvarlak
@@ -89,34 +94,17 @@ Apple'daki gibi her hareket fiziksel ve doğal hissettirsin:
   "Fluent Emoji" setinden resimler (Apple emojilerine en yakın, kullanımı serbest). (karar: 11 Aralık 2026)
 
 ## Logo
-Seçilen yön: **"Mercek"**, yani orkanın gözünün arkasındaki beyaz lekenin geometrik hali.
-Hazır deneme: `referanslar/logo-mercek.html` (tarayıcıda aç). Son hali bunun inceltilmiş versiyonu olacak.
+**İşaret: "Kemer & Nokta"** (karar: 12 Aralık 2026; önceki "Mercek"in yerine). Mürdüm, yuvarlak köşeli kare
+içinde iki kemer (m harfi) ve üstünde pirinç, eğik kare bir ölçü noktası; ince pirinç çerçeve. Terazi yok.
+- Başlıkta sol üstte işaret, yanında Fraunces ile "mizan", hemen altında "Hesabın hülasası." (11.5px, ikincil renk).
+- Tarayıcı sekmesi ikonu: Kemer & Nokta (`app/public/favicon.svg`).
+- **Telefon ana ekranı ikonu:** camsı yuvarlak "logo-cam" (mürdüm gövde, pirinç halka, beyaz rûmî yaprak,
+  pirinç ölçü noktası), sedef zemin üzerinde (`app/public/icon.svg`; senin seçimin).
+- Asıl dosyalar masaüstündeki `Mizan Kimlik` klasöründe.
 
-**Şeklin kuralı (en önemlisi):**
-- Mercek, aynı yarıçaptaki **iki dairenin kesişiminden** oluşuyor. Elle çizilmiş eğri yok.
-  Sol alttan sağ üste doğru hafifçe yükselir (yaklaşık 30 derece).
-- Rastgele, organik, "yapay zeka çizimi gibi" duran hiçbir eğri kullanma. Her çizgi
-  geometriden gelmeli: tam daireler, daire parçaları, düz çizgiler.
-
-**Uygulama ikonu (iOS 26 cam tarzı):**
-- Zemin düz renk değil, derinlikli: sol üstte açık mavi ışık (#0E5A84 civarı), ortada #003049,
-  altta neredeyse siyah lacivert.
-- Mercek yarı saydam, buzlu cam gibi: üstte neredeyse beyaz, aşağı doğru hafif mavimsi ve saydam.
-- Merceğin kenarında ince bir ışık yansıması, altında sembolü öne çıkaran yumuşak bir gölge var.
-- İkonun kenarında çok ince, açık bir çerçeve çizgisi.
-- Eski iOS'taki gibi ikonun üstüne parlak yansıma YOK. Parlaklık sadece kenarlarda.
-- Ana ekran boyutunda (yaklaşık 60 piksel) net okunmalı.
-
-**Yazı logo (uygulamanın içi):**
-- Küçük harflerle, sistem yazı tipinde (SF Pro), kalın "keto".
-- Yanında küçük mercek sembolü **olacak** (karar: 11 Aralık 2026).
-- Açılış ekranında ve ana sayfanın başlığında kullanılır.
-
-**Logo animasyonu:** Uygulama açılırken iki daire yayı birbirine doğru kayar, kesiştikleri yerde
-cam mercek belirir ve hafifçe parlar. Kısa olmalı (1 saniyeden az), beni bekletmemeli.
-
-> Claude Code: denemedeki ikonu temel al, oranları ve cam detaylarını inceltip
-> 2-3 küçük varyasyon göster, ben seçeyim.
+**Açılış animasyonu:** klasörde hazır video var (`acilis-camsi.mp4` / `acilis-camsi-seffaf.webm`, 4,6 saniye).
+Henüz uygulamaya eklenmedi; nasıl ekleneceğine birlikte karar verilecek. Eski kural geçerli: açılış kısa olmalı,
+beni bekletmemeli.
 
 ## Referanslar
 - 1.referansın arkadaki noktalı yuvarlak cismi sevdim ve genel ahengi

@@ -1,4 +1,4 @@
-// Tasarım kiti: Keto'nun seçilmiş renklerini, yazılarını ve yapı taşlarını tek sayfada gösterir.
+// Tasarım kiti: mizan'ın seçilmiş renklerini, yazılarını ve yapı taşlarını tek sayfada gösterir.
 // Sadece geliştirme sırasında kullanılır.
 
 import { useState } from "react";
@@ -23,7 +23,7 @@ export function DesignKit() {
         <header className="kit-head">
           <a href="#" className="kit-back">← Ana ekrana dön</a>
           <h1 className="kit-title">Tasarım kiti</h1>
-          <p className="kit-lead">Keto'nun seçilmiş renkleri, yazıları ve yapı taşları.</p>
+          <p className="kit-lead">mizan'ın seçilmiş renkleri, yazıları ve yapı taşları.</p>
           <div className="kit-seg" role="radiogroup" aria-label="Tema">
             {(["auto", "light", "dark"] as Theme[]).map((t) => (
               <button
@@ -43,7 +43,7 @@ export function DesignKit() {
           <section className="kit-sec">
             <h2 className="kit-h2">Logo yazısı</h2>
             <div className="kit-card kit-logo">
-              <div className="kit-logo-big"><Wordmark size={56} withMark /></div>
+              <div className="kit-logo-big"><Wordmark size={56} withMark withSlogan /></div>
             </div>
           </section>
 

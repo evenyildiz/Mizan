@@ -48,7 +48,7 @@ async function deliver(file: File): Promise<boolean> {
   const touch = matchMedia("(pointer: coarse)").matches;
   if (touch && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "Keto yedeği" });
+      await navigator.share({ files: [file], title: "mizan yedeği" });
       return true;
     } catch (e) {
       if ((e as Error)?.name === "AbortError") return false;
@@ -108,7 +108,7 @@ export function BackupRows({ onToast }: { onToast: (t: ToastData) => void }) {
   return (
     <>
       <Row icon="export" title="Yedek al" subtitle={sinceLabel(last)} onClick={backup} />
-      <Row icon="import" title="Yedekten geri yükle" subtitle="Bir Keto yedek dosyası seç" onClick={() => fileInput.current?.click()} />
+      <Row icon="import" title="Yedekten geri yükle" subtitle="Bir mizan yedek dosyası seç" onClick={() => fileInput.current?.click()} />
       <input
         ref={fileInput}
         type="file"

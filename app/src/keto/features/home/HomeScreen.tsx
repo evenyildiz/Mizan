@@ -145,7 +145,7 @@ function Home() {
       >
         <div className="home-head">
           <motion.div style={{ opacity: bigOpacity, scale: bigScale, originX: 0 }}>
-            <Wordmark size={34} withMark />
+            <Wordmark size={28} withMark withSlogan />
           </motion.div>
           <div className="home-theme">
             <IconButton
@@ -204,7 +204,7 @@ function Home() {
               <motion.span
                 key={s.category.id}
                 layout="position"
-                style={{ background: s.category.color }}
+                style={{ opacity: Math.max(0.3, 1 - i * 0.17) }}
                 initial={{ flexGrow: 0.0001 }}
                 animate={{ flexGrow: Math.max(0.0001, s.amount), marginRight: s.amount ? 0 : -3 }}
                 transition={{ ...springFill, delay: 0.15 + i * 0.05 }}

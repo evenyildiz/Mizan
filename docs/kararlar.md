@@ -115,3 +115,12 @@
 - **Adresler göreli** (`base: "./"`), Keto hangi adreste yayınlanırsa (ör. `kullanici.github.io/keto/`) orada çalışıyor.
 - **Yayın yeri: GitHub Pages** (senin seçimin), ücretsiz. `main`'e her gönderimde uygulama GitHub'da yapılıp yayınlanıyor (`.github/workflows/yayinla.yml`). Adımlar `docs/yayinlama.md` içinde.
 - **Dikkat:** GitHub Pages ücretsiz sürümde açık depo istiyor; açık olan kod, belgeler ve kayıt geçmişi. Kayıt geçmişinde kayıtları yapanın e-posta adresi de görünür.
+
+## mizan kimliğine geçiş (12 Aralık 2026)
+- **Görünüş tek yerden değişti:** renkler, cam, gölge ve yazı tipleri `design/tokens.css` içinde yeniden yazıldı; ekranların kendisine neredeyse dokunulmadı.
+- **Yazı tipleri uygulamanın içinde** (`design/fonts/`, Fraunces ve Plus Jakarta Sans, sadece Latin ve Türkçe harfler, toplam ~115 KB). Google'dan anlık yüklemek yerine bunu seçtim (senin seçimin): internetsiz de çalışır, açılışta hiçbir yere bağlanılmaz. İkisi de serbest lisanslı (SIL Open Font License).
+- **Verilerin yeri ve adı değişmedi:** kayıtlar hâlâ `keto:data` adıyla duruyor; adı değiştirmek eski kayıtları "kaybetmek" demek olurdu. Kod klasörü de `src/keto/` olarak kaldı (görünmüyor, taşınabilirliği bozmuyor).
+- **Hazır kategorilerin eski renkleri** açılışta yeni kimliğin renklerine geçiyor; elle seçtiğin renklere dokunulmuyor.
+- **Yedek dosyasının adı** artık `mizan-yedek-YYYY-AA-GG.csv`; eski `keto-yedek` dosyaları da aynen geri yüklenebiliyor (dosyanın adına değil içine bakılıyor).
+- **Alt boşluk:** sayfanın altına telefonun alt çentiği + 124px boşluk eklendi, menü son kartın üstüne binmiyor.
+

@@ -1,18 +1,33 @@
 {
-  "name": "Keto",
-  "short_name": "keto",
-  "description": "Harcamalarını birkaç saniyede gir, paranın nereye gittiğini bir bakışta gör.",
+  "name": "mizan — Hesabın hülasası.",
+  "short_name": "mizan",
+  "description": "Hesabın hülasası. Harcamalarını birkaç saniyede gir, paranın nereye gittiğini bir bakışta gör.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFEEF2",
-  "theme_color": "#FFEEF2",
+  "background_color": "#FDF4F8",
+  "theme_color": "#FDF4F8",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

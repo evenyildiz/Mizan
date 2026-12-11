@@ -7,6 +7,7 @@
 // - Tarayıcıdan "bu verileri silme" izni istenir (destekleyen tarayıcılarda).
 
 import type { Category, Expense, Settings } from "./types";
+import { DEFAULT_CATEGORIES, OLD_DEFAULT_COLORS } from "../design/palettes";
 
 /** Galaksi uygulamasına taşınınca karışmasın diye "keto:" ile başlar */
 export const STORAGE_KEY = "keto:data";
@@ -67,7 +68,14 @@ export function loadData(): LoadResult {
       createdAt: e.createdAt || now,
       updatedAt: e.updatedAt || now,
     }));
-    const categories = parsed.categories.filter(validCategory);
+    // eski hazır renkleri taşıyan kategoriler yeni kimliğin renklerine geçer
+    const categories = parsed.categories.filter(validCategory).map((c) => {
+      const old = OLD_DEFAULT_COLORS[c.id];
+      const i = DEFAULT_CATEGORIES.findIndex((d) => d.id === c.id);
+      return old && i >= 0 && c.color.toLowerCase() === old.toLowerCase()
+        ? { ...c, color: DEFAULT_CATEGORIES[i].color }
+        : c;
+    });
     if (categories.length === 0) throw new Error("kategori yok");
     return { status: "ok", data: { version: CURRENT_VERSION, expenses, categories, settings: readSettings(parsed.settings) } };
   } catch {

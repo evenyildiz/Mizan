@@ -2,17 +2,54 @@
    Renk/ölçü değerleri design/tokens.css içinde. */
 @import "./design/tokens.css";
 
+/* Yazı tipleri uygulamanın içinde: internetsiz de çalışır, hiçbir yere bağlanmaz.
+   Sadece Latin + Türkçe harfler (ğ, ş, ı, İ, ₺ dahil). */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./design/fonts/fraunces-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./design/fonts/fraunces-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./design/fonts/jakarta-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./design/fonts/jakarta-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root { color-scheme: light dark; }
 html, body, #root { margin: 0; min-height: 100%; }
-body { background: #ffeef2; }
-@media (prefers-color-scheme: dark) { body { background: #000; } }
+body { background: #fdf4f8; }
+@media (prefers-color-scheme: dark) { body { background: #1c0f17; } }
 
 .keto-root {
   position: relative;
   min-height: 100vh;
-  background: var(--keto-bg);
+  background: var(--keto-bg-grad) fixed, var(--keto-bg);
   color: var(--keto-label);
   font: var(--keto-body);
+  /* rakamlar alt alta hizalı dursun */
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.4s ease, color 0.4s ease;
@@ -76,13 +113,13 @@ body { background: #ffeef2; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 1px;
   background: linear-gradient(
     135deg,
     var(--keto-glass-edge) 0%,
     var(--keto-glass-edge-2) 22%,
-    transparent 45%,
-    transparent 58%,
+    var(--keto-glass-edge-mid) 45%,
+    var(--keto-glass-edge-mid) 58%,
     var(--keto-glass-edge-2) 80%,
     var(--keto-glass-edge) 100%
   );
@@ -141,18 +178,27 @@ body { background: #ffeef2; }
   .keto-glass:not(.keto-glass-accent) { background: var(--keto-bg-2); }
 }
 
-/* ── Yazı logo ── */
+/* ── Logo: kemer işareti + "mizan" + slogan ── */
 .keto-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.16em;
-  font-family: var(--keto-font);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  gap: 10px;
   line-height: 1;
-  color: var(--keto-accent);
 }
-.keto-wordmark-mark { flex: none; transform: translateY(0.02em); }
+.keto-wordmark-mark { flex: none; display: block; }
+.keto-wordmark-text { display: grid; gap: 3px; }
+.keto-wordmark-name {
+  font-family: var(--keto-font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--keto-label);
+}
+.keto-wordmark-slogan {
+  font: 500 11.5px/14px var(--keto-font);
+  color: var(--keto-label-2);
+  letter-spacing: 0.005em;
+}
 
 /* ── Butonlar ── */
 .keto-btn {
@@ -275,7 +321,8 @@ body { background: #ffeef2; }
   font-weight: 700;
   letter-spacing: -0.03em;
 }
-.keto-amount-cents { font-size: 0.55em; font-weight: 600; opacity: 0.6; letter-spacing: 0; }
+.keto-amount-cents { font-size: 0.55em; font-weight: 600; color: var(--keto-label-3); letter-spacing: 0; }
+.home-hero .keto-amount-cents { color: inherit; opacity: 0.55; }
 
 /* "Hareketi azalt" açıksa: arka plan durur, geçişler sadeleşir */
 @media (prefers-reduced-motion: reduce) {
@@ -292,7 +339,7 @@ body { background: #ffeef2; }
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: rgba(20, 6, 18, 0.30);
+  background: rgba(28, 15, 23, 0.32);
 }
 .keto-sheet {
   position: fixed;

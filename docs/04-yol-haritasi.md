@@ -22,6 +22,8 @@
 
 ## Aşama 4: Cilalama
 - [ ] Telefonda ana ekrana eklenebilme (hazır: ikon, internetsiz çalışma, otomatik yayın; GitHub deposu ve iPhone'a ekleme kaldı, bkz. `yayinlama.md`)
+- [x] Marka kimliği: Keto → mizan (renkler, yazı tipleri, logo, ikon)
+- [ ] Açılış animasyonu (mizan videosu; nasıl ekleneceği konuşulacak)
 - [ ] Küçük animasyonlar ve son rötuşlar
 - [ ] Bir hafta kendim kullanıp eksikleri buraya yazmak
 
