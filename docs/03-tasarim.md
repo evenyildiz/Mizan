@@ -37,18 +37,16 @@ Sakin, rafine, akışkan, derin, kaliteli hissettiren.
 
 ## Renkler
 - **Tema:** açık ve koyu, telefonun ayarına göre otomatik değişsin
-- **Vurgu rengi (Keto'nun imzası):**
-  - Açık temada: `#003049` derin lacivert
-  - Koyu temada: `#5FA8D3` aynı tonun açık hali (çünkü #003049 siyah zeminde kaybolur)
-  - Koyu temada `#003049` arka planda, camın arkasındaki derin renk tonu olarak kullanılabilir
-- **Arka planlar:** iOS'un sistem renkleri (açıkta açık gri, koyuda tam siyah)
-- **Genel palet (karar: 11 Aralık 2026): "Summer Ocean Breeze"**: `#E63946` çilek kırmızısı, `#F1FAEE` köpük,
-  `#A8DADC` buzlu mavi, `#457B9D` çelik mavisi, `#1D3557` gece mavisi.
-  - Kullanım: açık temada zemin köpük, vurgu gece mavisi; koyu temada zemin siyah, vurgu buzlu mavi.
-  - "Bu ay" kartı gece mavisinden kırmızıya geçer. Kırmızı başka yerde sadece silme ve uyarılarda.
-    (Bu, aşağıdaki "kırmızı vurgu olmasın" kuralının tek bilinçli istisnası.)
-- **Kategori renkleri:** paletten türetilmiş sakin tonlar: Yemek `#F4A261`, Ulaşım `#457B9D`, Ev `#7FC4C6`,
-  Eğlence `#D98CA0`, Diğer `#8D99AE`; yeni kategoriler için `#E9C46A`, `#6C7FC4`, `#B39CD0`.
+- **Vurgu rengi (Keto'nun imzası):** açık temada `#582C4D` böğürtlen, koyu temada `#FFC8FB` orkide
+  (ilk plandaki lacivert `#003049` / `#5FA8D3` yerine; karar: 11 Aralık 2026)
+- **Arka planlar:** açıkta lavanta pembesi `#FFEEF2`, koyuda tam siyah
+- **Genel palet (karar: 11 Aralık 2026): "Blush"**: `#FFEEF2` lavanta pembesi, `#FFE4F3` tül pembe,
+  `#FFC8FB` orkide, `#A26769` isli gül, `#582C4D` böğürtlen.
+  - Kullanım: açık temada zemin lavanta pembesi, vurgu böğürtlen; koyu temada zemin siyah, vurgu orkide.
+  - "Bu ay" kartı böğürtlenden isli güle geçer. Palette kırmızı yok; silme ve uyarılarda palete uyan
+    bir kırmızı kullanılır.
+- **Kategori renkleri:** Blush'la uyumlu sakin tonlar: Yemek `#F2A66B`, Ulaşım `#7C8DCB`, Ev `#C98BB9`,
+  Eğlence `#E3B04B`, Diğer `#A99AA5`; yeni kategoriler için `#8BB8C9`, `#B4708F`, `#D99B7B`.
 
 ## Cam efekti (Liquid Glass)
 iOS 26'daki yeni cam tasarımını mümkün olduğunca yakından taklit et:

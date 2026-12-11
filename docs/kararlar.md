@@ -34,3 +34,8 @@
 
 - **Emojiler resim olarak gösteriliyor: Microsoft "Fluent Emoji" 3 boyutlu set** (MIT lisansı, `app/src/keto/assets/emoji/LICENSE.txt`). Apple'ın emoji çizimleri Apple'a ait ve başka uygulamada kullanılamadığı için, görünüşü onlara en yakın ve kullanımı serbest olan bu set seçildi; böylece iPhone'da da bilgisayarda da aynı görünüyor.
 - Sadece kullanılan emojilerin resimleri ekli (her biri ~40 KB). Resmi olmayan bir emoji gelirse cihazın kendi emojisi gösteriliyor. Yeni kategori eklerken seçilecek emojiler ileride bu setten eklenecek.
+
+## 2026-12-11: Kalıcı palet "Blush"
+
+- **Beş palet denendi** (Summer Ocean Breeze, Vivid Nightfall, Contrast Pop, Earthy Tones, Blush); **Blush seçildi**. Değerleri `tokens.css`'e taşındı, diğer deneme dosyaları ve palet düğmesi silindi (gerekirse kayıt geçmişinden geri getirilebilir).
+- Kategori renkleri Blush'a göre yeniden seçildi: birbirinden kolay ayrılan, pembe-mor zeminle uyumlu sakin tonlar; kırmızı ve yeşil yok.

@@ -48,15 +48,15 @@ export function DesignKit() {
           </section>
 
           <section className="kit-sec">
-            <h2 className="kit-h2">Palet · Summer Ocean Breeze</h2>
+            <h2 className="kit-h2">Palet · Blush</h2>
             <div className="kit-card">
               <div className="kit-swatches">
                 {[
-                  ["Çilek kırmızısı", "#E63946"],
-                  ["Köpük", "#F1FAEE"],
-                  ["Buzlu mavi", "#A8DADC"],
-                  ["Çelik mavisi", "#457B9D"],
-                  ["Gece mavisi", "#1D3557"],
+                  ["Lavanta pembesi", "#FFEEF2"],
+                  ["Tül pembe", "#FFE4F3"],
+                  ["Orkide", "#FFC8FB"],
+                  ["İsli gül", "#A26769"],
+                  ["Böğürtlen", "#582C4D"],
                   ["'Bu ay' kartı", "var(--keto-hero)"],
                 ].map(([n, c]) => (
                   <div key={n} className="kit-sw">
@@ -65,7 +65,7 @@ export function DesignKit() {
                   </div>
                 ))}
               </div>
-              <p className="kit-cap">Kırmızı sadece "bu ay" kartının geçişinde ve silme/uyarılarda.</p>
+              <p className="kit-cap">"Bu ay" kartı böğürtlenden isli güle geçer. Silme ve uyarılarda palete uyan bir kırmızı kullanılır.</p>
             </div>
           </section>
         </div>
@@ -141,8 +141,8 @@ export function DesignKit() {
             <h2 className="kit-h2 kit-h2-gap">Gruplanmış liste</h2>
             <Group title="Ayarlar">
               <Row icon="chart" title="Kategoriler" detail="5" chevron />
-              <Row icon="other" iconColor="#8D99AE" title="Para birimi" detail="TL" chevron />
-              <Row icon="export" iconColor="#457B9D" title="Yedek al" chevron />
+              <Row icon="other" iconColor="#A99AA5" title="Para birimi" detail="TL" chevron />
+              <Row icon="export" iconColor="#7C8DCB" title="Yedek al" chevron />
             </Group>
           </section>
         </div>
