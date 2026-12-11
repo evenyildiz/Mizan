@@ -172,3 +172,8 @@
   box-shadow: var(--keto-shadow-sm), 0 0 0 0.5px var(--keto-glass-line);
 }
 
+
+/* Listeye yeni giren harcama kısa bir an vurgulanır */
+.lab-row-wrap { overflow: hidden; position: relative; z-index: 2; }
+.lab-row-wrap .keto-row { transition: background-color 0.8s ease; }
+.lab-row-wrap.is-new .keto-row { background: var(--keto-accent-tint); transition: none; }

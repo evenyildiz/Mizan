@@ -44,3 +44,10 @@
 
 - **Cam artık kenarlarda arkadaki görüntüyü kırıyor** (Apple'ın Liquid Glass'ındaki mercek etkisi). Her cam parçası için şekline göre bir "bükme haritası" çiziliyor, tarayıcının kendi filtresi arkadaki görüntüyü bu haritaya göre büküyor. Ek araç yok (`app/src/keto/design/liquidGlass.ts`).
 - **Sınır:** Bu kırılmayı şu an sadece Chrome/Edge tabanlı tarayıcılar destekliyor. iPhone'daki Safari desteklemiyor; orada otomatik olarak berrak/buzlu cam + kenar ışığı gösteriliyor. iPhone'da gerçek kırılma için ileride Keto'yu "yerel iPhone uygulaması"na çevirmek gerekir.
+
+## 2026-12-11: Gider ekleme ekranı
+
+- **Akış: tutar → kategoriye dokun → kaydedildi.** Ayrı bir "Kaydet" butonu yok; en sık iş en az dokunuşla bitsin diye. Tarih varsayılan olarak bugün, istenirse tarih ve not eklenir.
+- **Tutarlar kuruş cinsinden tam sayı olarak tutuluyor** (245,50 TL = 24550). Böylece toplamalarda küsurat hatası olmaz.
+- **Her harcamanın benzersiz kimliği ve oluşturulma/değişme zamanı var.** İleride eşitleme ve galaksi uygulamasına taşıma kolay olsun diye.
+- **Veri işleri tek bir yerde** (`app/src/keto/data/`). Ekranlar veriye sadece buradan ulaşıyor; kalıcı kaydetme eklenince ekranlara dokunmak gerekmeyecek. Şimdilik veriler uygulama kapanınca siliniyor (sıradaki adım).

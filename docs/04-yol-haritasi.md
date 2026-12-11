@@ -10,7 +10,7 @@
       Önce küçük bir deneme ekranında bana gösterilir, ben beğenince devam edilir.
 
 ## Aşama 2: Çalışan ilk sürüm
-- [ ] Gider ekleme ekranı
+- [x] Gider ekleme ekranı
 - [ ] Ana ekran: ayın toplamı ve son harcamalar
 - [ ] Veriler kalıcı olarak kaydediliyor (uygulamayı kapatıp açınca duruyor)
 

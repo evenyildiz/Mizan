@@ -16,10 +16,10 @@ export const CATEGORY_COLORS = [
 
 // Kategori simgeleri: emojiler, arka plansız. Her cihazda aynı görünsün diye
 // resim olarak gösterilir (bkz. Emoji.tsx).
-export const DEFAULT_CATEGORIES: { name: string; emoji: string; color: string }[] = [
-  { name: "Yemek", emoji: "🍽️", color: CATEGORY_COLORS[0] },
-  { name: "Ulaşım", emoji: "🚌", color: CATEGORY_COLORS[1] },
-  { name: "Ev", emoji: "🏠", color: CATEGORY_COLORS[2] },
-  { name: "Eğlence", emoji: "🎉", color: CATEGORY_COLORS[3] },
-  { name: "Diğer", emoji: "📦", color: CATEGORY_COLORS[4] },
+export const DEFAULT_CATEGORIES: { id: string; name: string; emoji: string; color: string }[] = [
+  { id: "yemek", name: "Yemek", emoji: "🍽️", color: CATEGORY_COLORS[0] },
+  { id: "ulasim", name: "Ulaşım", emoji: "🚌", color: CATEGORY_COLORS[1] },
+  { id: "ev", name: "Ev", emoji: "🏠", color: CATEGORY_COLORS[2] },
+  { id: "eglence", name: "Eğlence", emoji: "🎉", color: CATEGORY_COLORS[3] },
+  { id: "diger", name: "Diğer", emoji: "📦", color: CATEGORY_COLORS[4] },
 ];

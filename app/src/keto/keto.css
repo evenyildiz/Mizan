@@ -282,3 +282,44 @@ body { background: #ffeef2; }
   .keto-blob { animation: none; }
   .keto-root, .keto-glass, .keto-glass::after { transition: none; }
 }
+
+/* ── Kayan rakamlar ── */
+.keto-rolling { display: inline-flex; white-space: pre; }
+.keto-rolling-ch { display: inline-block; }
+
+/* ── Açılan panel (sheet) ── */
+.keto-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(20, 6, 18, 0.30);
+}
+.keto-sheet {
+  position: fixed;
+  z-index: 31;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px var(--keto-s5) calc(env(safe-area-inset-bottom) + 20px);
+  border-radius: 34px 34px 0 0;
+  touch-action: none;
+  --keto-glass-bg: color-mix(in srgb, var(--keto-bg-2) 62%, transparent);
+}
+/* Panelde çok yazı ve tuş var: kenarları yine ışığı kırar ama arkası iyice buzlu */
+.keto-sheet.keto-glass,
+.keto-sheet.keto-glass.keto-liquid { --keto-glass-bg: color-mix(in srgb, var(--keto-bg-2) 72%, transparent); }
+.keto-sheet.keto-glass.keto-liquid {
+  -webkit-backdrop-filter: var(--keto-liquid-filter) blur(26px) saturate(180%);
+  backdrop-filter: var(--keto-liquid-filter) blur(26px) saturate(180%);
+}
+.keto-sheet > * { position: relative; z-index: 2; }
+.keto-grabber {
+  display: block;
+  width: 38px;
+  height: 5px;
+  margin: 0 auto var(--keto-s3);
+  border-radius: 3px;
+  background: var(--keto-label-3);
+}

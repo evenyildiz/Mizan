@@ -2,15 +2,19 @@
 // Gerçek ana ekran değil: cam efektini, gölgeleri, yaylanmayı ve
 // dokunma tepkisini denemen için hazırlandı. Veriler örnek.
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Backdrop, Glass } from "../design/Glass";
 import { Icon, type IconName } from "../design/Icon";
 import { Wordmark } from "../design/Logo";
 import { Emoji } from "../design/Emoji";
-import { DEFAULT_CATEGORIES } from "../design/palettes";
-import { AddButton, Amount, IconButton, Row, formatTL } from "../design/parts";
+import { AddButton, Amount, IconButton, Row } from "../design/parts";
+import { RollingAmount, RollingText } from "../design/Rolling";
 import { springFill, springMove, springPress, springSheet } from "../design/motion";
+import { ExpensesProvider, useExpenses } from "../data/store";
+import { dateLabel, formatKurus, todayISO } from "../data/format";
+import type { Expense } from "../data/types";
+import { AddExpenseSheet } from "../features/add/AddExpenseSheet";
 import "./lab.css";
 
 type Theme = "auto" | "light" | "dark";
@@ -18,21 +22,30 @@ const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "
 const THEME_ICON: Record<Theme, IconName> = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", dark: "Koyu" };
 
-const SHARES = [34, 22, 20, 14, 10];
-const TOTAL = 12480.5;
+// Örnek harcamalar (gün: bugünden kaç gün önce). Kalıcı kayıt gelince kalkacak.
+const SAMPLE: [string, string, number, number][] = [
+  ["Öğle yemeği", "yemek", 245, 0],
+  ["Metro kartı", "ulasim", 100, 0],
+  ["Sinema", "eglence", 320, 1],
+  ["Market", "yemek", 1243.9, 1],
+  ["Elektrik faturası", "ev", 865.4, 3],
+  ["Taksi", "ulasim", 210, 4],
+  ["Kahve", "yemek", 85, 4],
+  ["Konser bileti", "eglence", 950, 6],
+  ["Kira", "ev", 8500, 9],
+  ["Kırtasiye", "diger", 140, 9],
+];
 
-const SAMPLE = [
-  ["Öğle yemeği", 0, 245, "Bugün"],
-  ["Metro kartı", 1, 100, "Bugün"],
-  ["Sinema", 3, 320, "Dün"],
-  ["Market", 0, 1243.9, "Dün"],
-  ["Elektrik faturası", 2, 865.4, "8 Ara"],
-  ["Taksi", 1, 210, "7 Ara"],
-  ["Kahve", 0, 85, "7 Ara"],
-  ["Konser bileti", 3, 950, "5 Ara"],
-  ["Kira", 2, 18500, "1 Ara"],
-  ["Kırtasiye", 4, 140, "1 Ara"],
-] as const;
+function sampleExpenses(): Expense[] {
+  const now = new Date();
+  return SAMPLE.map(([note, categoryId, tl, ago], i) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ago);
+    const t = new Date(d.getTime() + (12 - i) * 60000).toISOString();
+    return { id: `ornek-${i}`, amount: Math.round(tl * 100), currency: "TRY", categoryId, date: todayISO(d), note, createdAt: t, updatedAt: t };
+  });
+}
+
+const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 const TABS: { id: string; label: string; icon: IconName }[] = [
   { id: "ozet", label: "Özet", icon: "chart" },
@@ -41,6 +54,16 @@ const TABS: { id: string; label: string; icon: IconName }[] = [
 ];
 
 export function GlassLab() {
+  return (
+    <ExpensesProvider initial={sampleExpenses()}>
+      <Lab />
+    </ExpensesProvider>
+  );
+}
+
+function Lab() {
+  const { expenses, categories, categoryById } = useExpenses();
+  const [justAdded, setJustAdded] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>("auto");
   const [tab, setTab] = useState("ozet");
   const [sheet, setSheet] = useState(false);
@@ -50,6 +73,25 @@ export function GlassLab() {
   const bigOpacity = useTransform(scrollY, [0, 50], [1, 0]);
   const bigScale = useTransform(scrollY, [-80, 0, 60], [1.08, 1, 0.92]);
   const barOpacity = useTransform(scrollY, [30, 70], [0, 1]);
+
+  // Bu ayın özeti: toplam, harcama sayısı, kategorilere göre dağılım
+  const month = useMemo(() => {
+    const today = todayISO();
+    const prefix = today.slice(0, 7);
+    const list = expenses.filter((e) => e.date.startsWith(prefix));
+    const total = list.reduce((s, e) => s + e.amount, 0);
+    const byCat = categories.map((c) => list.filter((e) => e.categoryId === c.id).reduce((s, e) => s + e.amount, 0));
+    const day = Number(today.slice(8, 10));
+    return { name: MONTHS[Number(today.slice(5, 7)) - 1], total, count: list.length, byCat, max: Math.max(1, ...byCat), avg: Math.round(total / day) };
+  }, [expenses, categories]);
+
+  const recent = useMemo(
+    () =>
+      [...expenses]
+        .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
+        .slice(0, 10),
+    [expenses],
+  );
 
   return (
     <div
@@ -89,16 +131,18 @@ export function GlassLab() {
           transition={springMove}
           whileTap={{ scale: 0.98 }}
         >
-          <span className="lab-hero-cap">Aralık · bu ay</span>
-          <Amount value={TOTAL} size="xl" />
-          <span className="lab-hero-sub">18 harcama · günde ortalama {formatTL(TOTAL / 11)}</span>
+          <span className="lab-hero-cap">{month.name} · bu ay</span>
+          <RollingAmount kurus={month.total} />
+          <span className="lab-hero-sub">
+            <RollingText text={`${month.count} harcama · günde ortalama ${formatKurus(month.avg)}`} />
+          </span>
           <div className="lab-hero-bar">
-            {SHARES.map((s, i) => (
+            {categories.map((c, i) => (
               <motion.span
-                key={i}
-                style={{ background: DEFAULT_CATEGORIES[i].color }}
+                key={c.id}
+                style={{ background: c.color }}
                 initial={{ flexGrow: 0.0001 }}
-                animate={{ flexGrow: s }}
+                animate={{ flexGrow: Math.max(0.0001, month.byCat[i]) }}
                 transition={{ ...springFill, delay: 0.15 + i * 0.05 }}
               />
             ))}
@@ -108,19 +152,19 @@ export function GlassLab() {
         {/* Kategoriler: çubuklar soldan sağa dolar */}
         <h2 className="lab-sec">Kategoriler</h2>
         <Glass className="lab-card keto-glass-card">
-          {DEFAULT_CATEGORIES.map((c, i) => (
-            <div key={c.name} className="lab-cat">
+          {categories.map((c, i) => (
+            <div key={c.id} className="lab-cat">
               <Emoji char={c.emoji} size={30} className="keto-row-emoji" />
               <div className="lab-cat-main">
                 <div className="lab-cat-line">
                   <span>{c.name}</span>
-                  <Amount value={(TOTAL * SHARES[i]) / 100} />
+                  <Amount value={month.byCat[i] / 100} />
                 </div>
                 <div className="lab-cat-track">
                   <motion.i
                     style={{ background: c.color }}
                     initial={{ scaleX: 0 }}
-                    animate={{ scaleX: SHARES[i] / SHARES[0] }}
+                    animate={{ scaleX: month.byCat[i] / month.max }}
                     transition={{ ...springFill, delay: 0.25 + i * 0.06 }}
                   />
                 </div>
@@ -132,15 +176,29 @@ export function GlassLab() {
         {/* Son harcamalar: kaydırınca camın altından akar */}
         <h2 className="lab-sec">Son harcamalar</h2>
         <Glass className="lab-list keto-glass-card">
-          {SAMPLE.map(([title, cat, amount, day]) => (
-            <Row
-              key={title}
-              emoji={DEFAULT_CATEGORIES[cat].emoji}
-              title={title}
-              subtitle={`${DEFAULT_CATEGORIES[cat].name} · ${day}`}
-              detail={<Amount value={amount} />}
-            />
-          ))}
+          <AnimatePresence initial={false}>
+            {recent.map((e) => {
+              const c = categoryById(e.categoryId);
+              return (
+                <motion.div
+                  key={e.id}
+                  layout
+                  className={`lab-row-wrap ${justAdded === e.id ? "is-new" : ""}`}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={springMove}
+                >
+                  <Row
+                    emoji={c.emoji}
+                    title={e.note || c.name}
+                    subtitle={`${e.note ? c.name + " · " : ""}${dateLabel(e.date)}`}
+                    detail={<Amount value={e.amount / 100} />}
+                  />
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </Glass>
 
         <Glass className="lab-note">
@@ -149,7 +207,7 @@ export function GlassLab() {
             <li>Sayfayı kaydır: başlık küçülüp üstteki cama yerleşir, liste camların altından akar.</li>
             <li>Cam butonlara bas: hafifçe büyüyüp parmağının değdiği yerden parlar.</li>
             <li>Karta ve satırlara bas: içeri çöküp yaylanarak geri gelir.</li>
-            <li>+ butonuna bas: panel aşağıdan yaylanarak gelir, aşağı sürükleyerek kapat.</li>
+            <li>+ butonuna bas, tutarı yaz, kategoriye dokun: harcama listeye eklenir, bu ayın toplamı kayarak güncellenir.</li>
             <li>Sağ üstteki düğmeyle açık/koyu temayı değiştir.</li>
           </ul>
           <a href="#kit" className="lab-link">Tasarım kitine git →</a>
@@ -177,65 +235,14 @@ export function GlassLab() {
         <AddButton onClick={() => setSheet(true)} />
       </div>
 
-      <AddSheet open={sheet} onClose={() => setSheet(false)} />
+      <AddExpenseSheet
+        open={sheet}
+        onClose={() => setSheet(false)}
+        onSaved={(e) => {
+          setJustAdded(e.id);
+          setTimeout(() => setJustAdded(null), 1600);
+        }}
+      />
     </div>
-  );
-}
-
-/** Ekleme paneli denemesi: aşağıdan yaylanarak gelir, aşağı sürükleyince kapanır */
-function AddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [digits, setDigits] = useState("");
-  const value = digits ? Number(digits) / 100 : 0;
-  const press = (k: string) =>
-    setDigits((d) => (k === "⌫" ? d.slice(0, -1) : (d + k).replace(/^0+/, "").slice(0, 9)));
-
-  return (
-    <AnimatePresence onExitComplete={() => setDigits("")}>
-      {open && (
-        <>
-          <motion.div
-            key="dim"
-            className="lab-dim"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-          />
-          <Glass
-            key="sheet"
-            className="lab-sheet"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={springSheet}
-            drag="y"
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0.04, bottom: 0.9 }}
-            onDragEnd={(_, info) => {
-              if (info.offset.y > 110 || info.velocity.y > 600) onClose();
-            }}
-          >
-            <span className="lab-grabber" />
-            <p className="lab-sheet-cap">Yeni harcama (deneme)</p>
-            <motion.div
-              key={digits.length}
-              className="lab-sheet-amount"
-              initial={{ scale: 0.96, opacity: 0.6 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={springPress}
-            >
-              <Amount value={value} size="xl" />
-            </motion.div>
-            <div className="lab-keys">
-              {["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "⌫"].map((k) => (
-                <Glass key={k} interactive className="lab-key" onClick={() => press(k)} role="button" aria-label={k}>
-                  {k}
-                </Glass>
-              ))}
-            </div>
-          </Glass>
-        </>
-      )}
-    </AnimatePresence>
   );
 }
