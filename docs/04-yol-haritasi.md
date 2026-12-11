@@ -1,0 +1,31 @@
+# Yol haritası
+
+> Sırayla ilerliyoruz, bir adım bitmeden diğerine geçmiyoruz.
+> Claude Code biten adımları [x] ile işaretler.
+
+## Aşama 1: Temel
+- [ ] Proje kurulumu (Claude Code teknolojiyi seçer, `kararlar.md`'ye yazar)
+- [ ] Tasarım kimliği koda aktarılır (renkler, yazı tipleri, butonlar)
+- [ ] Cam efekti ve temel animasyonlar (yaylanma, dokunma tepkisi) hazırlanır.
+      Önce küçük bir deneme ekranında bana gösterilir, ben beğenince devam edilir.
+
+## Aşama 2: Çalışan ilk sürüm
+- [ ] Gider ekleme ekranı
+- [ ] Ana ekran: ayın toplamı ve son harcamalar
+- [ ] Veriler kalıcı olarak kaydediliyor (uygulamayı kapatıp açınca duruyor)
+
+## Aşama 3: Tamamlama
+- [ ] Kategori dağılımı (grafik)
+- [ ] Geçmiş ekranı: düzenleme ve silme
+- [ ] Ayarlar: kategori ekleme, para birimi
+- [ ] Yedek al / geri yükle
+
+## Aşama 4: Cilalama
+- [ ] Telefonda ana ekrana eklenebilme
+- [ ] Küçük animasyonlar ve son rötuşlar
+- [ ] Bir hafta kendim kullanıp eksikleri buraya yazmak
+
+## Sonra belki
+- Bütçe hedefleri
+- Galaksi uygulamasına "dal" olarak taşımak
+- [aklına gelen fikirler buraya]
