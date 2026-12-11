@@ -57,3 +57,11 @@
 - **Kategori ekleme, gider ekleme panelinin içinde** (kategori sırasının sonundaki "Yeni"). Ad ve emoji seçiliyor, renk paletten otomatik geliyor. Kategoriler yana kayıyor, böylece kaç kategori olursa olsun panel uzamıyor.
 - **Yeni kategori emojileri cihazın kendi emojisiyle gösteriliyor.** iPhone'da bu zaten iOS emojisi demek. Varsayılan 5 kategori ise her cihazda aynı görünen resimlerle duruyor.
 - **Düzenleme için ayrı ekran yok:** listedeki harcamaya dokununca aynı panel o harcamanın bilgileriyle açılıyor. Burada kategoriye dokunmak kaydetmiyor, sadece seçiyor; değişiklik sağ üstteki "Kaydet" ile kaydediliyor (yanlışlıkla değişmesin diye).
+
+## 2026-12-11: Kalıcı kayıt
+
+- **Veriler tarayıcının cihazdaki kendi kayıt alanında (localStorage) duruyor**, her değişiklikte hemen kaydediliyor. İnternete hiçbir şey gitmiyor. Ek araç gerekmedi; Keto'nun veri miktarı (yıllarca harcama) bu alana rahatça sığıyor.
+- **Kayıt tek bir anahtarda ("keto:data") ve sürüm numarasıyla tutuluyor.** Galaksi uygulamasına taşınınca karışmasın, yapı değişirse eski kayıt dönüştürülebilsin diye.
+- **Kayıt bozulursa üzerine yazılmıyor:** önce ayrı bir yere yedekleniyor ve ekranda uyarı çıkıyor. Kaydetme başarısız olursa da (ör. yer kalmadı) uyarı çıkıyor.
+- **Tarayıcıdan "bu verileri kendiliğinden silme" izni isteniyor.** iPhone'da Safari, ana ekrana eklenmemiş sitelerin verilerini uzun süre girilmezse silebiliyor. Bu yüzden iPhone'da Keto'yu ana ekrana eklemek (Aşama 4) ve düzenli yedek almak (Aşama 3) önemli.
+- **Örnek harcamalar kaldırıldı;** uygulama boş başlıyor.

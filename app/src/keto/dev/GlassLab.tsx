@@ -22,29 +22,6 @@ const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "
 const THEME_ICON: Record<Theme, IconName> = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", dark: "Koyu" };
 
-// Örnek harcamalar (gün: bugünden kaç gün önce). Kalıcı kayıt gelince kalkacak.
-const SAMPLE: [string, string, number, number][] = [
-  ["Öğle yemeği", "yemek", 245, 0],
-  ["Metro kartı", "ulasim", 100, 0],
-  ["Sinema", "eglence", 320, 1],
-  ["Market", "yemek", 1243.9, 1],
-  ["Elektrik faturası", "ev", 865.4, 3],
-  ["Taksi", "ulasim", 210, 4],
-  ["Kahve", "yemek", 85, 4],
-  ["Konser bileti", "eglence", 950, 6],
-  ["Kira", "ev", 8500, 9],
-  ["Kırtasiye", "diger", 140, 9],
-];
-
-function sampleExpenses(): Expense[] {
-  const now = new Date();
-  return SAMPLE.map(([note, categoryId, tl, ago], i) => {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ago);
-    const t = new Date(d.getTime() + (12 - i) * 60000).toISOString();
-    return { id: `ornek-${i}`, amount: Math.round(tl * 100), currency: "TRY", categoryId, date: todayISO(d), note, createdAt: t, updatedAt: t };
-  });
-}
-
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 const TABS: { id: string; label: string; icon: IconName }[] = [
@@ -55,14 +32,14 @@ const TABS: { id: string; label: string; icon: IconName }[] = [
 
 export function GlassLab() {
   return (
-    <ExpensesProvider initial={sampleExpenses()}>
+    <ExpensesProvider>
       <Lab />
     </ExpensesProvider>
   );
 }
 
 function Lab() {
-  const { expenses, categories, categoryById } = useExpenses();
+  const { expenses, categories, categoryById, storageIssue } = useExpenses();
   const [justAdded, setJustAdded] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>("auto");
   const [tab, setTab] = useState("ozet");
@@ -125,6 +102,14 @@ function Lab() {
           </div>
         </div>
 
+        {storageIssue && (
+          <div className="lab-warn" role="alert">
+            {storageIssue === "corrupt"
+              ? "Önceki kayıt okunamadı. Eski hali cihazda ayrıca saklandı, kaybolmadı. Lütfen bana haber ver."
+              : "Son değişiklik cihaza kaydedilemedi (yer kalmamış olabilir). Uygulamayı kapatmadan önce bana haber ver."}
+          </div>
+        )}
+
         {/* Bu ay kartı */}
         <Glass
           className="lab-hero"
@@ -139,7 +124,8 @@ function Lab() {
             <RollingText text={`${month.count} harcama · günde ortalama ${formatKurus(month.avg)}`} />
           </span>
           <div className="lab-hero-bar">
-            {categories.map((c, i) => (
+            {month.total === 0 && <span className="lab-hero-bar-empty" />}
+            {month.total > 0 && categories.map((c, i) => (
               <motion.span
                 key={c.id}
                 style={{ background: c.color }}
@@ -178,6 +164,12 @@ function Lab() {
         {/* Son harcamalar: kaydırınca camın altından akar */}
         <h2 className="lab-sec">Son harcamalar</h2>
         <Glass className="lab-list keto-glass-card">
+          {recent.length === 0 && (
+            <motion.div className="lab-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              <b>Henüz harcama yok</b>
+              <span>Sağ alttaki + ile ilk harcamanı ekle.</span>
+            </motion.div>
+          )}
           <AnimatePresence initial={false}>
             {recent.map((e) => {
               const c = categoryById(e.categoryId);

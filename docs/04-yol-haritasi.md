@@ -12,7 +12,7 @@
 ## Aşama 2: Çalışan ilk sürüm
 - [x] Gider ekleme ekranı
 - [ ] Ana ekran: ayın toplamı ve son harcamalar
-- [ ] Veriler kalıcı olarak kaydediliyor (uygulamayı kapatıp açınca duruyor)
+- [x] Veriler kalıcı olarak kaydediliyor (uygulamayı kapatıp açınca duruyor)
 
 ## Aşama 3: Tamamlama
 - [ ] Kategori dağılımı (grafik)
