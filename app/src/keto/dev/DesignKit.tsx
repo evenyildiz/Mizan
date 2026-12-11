@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "../design/Icon";
 import { Wordmark, LensMark } from "../design/Logo";
 import { PALETTES, DEFAULT_CATEGORIES } from "../design/palettes";
-import { SCHEMES, FIERY_OCEAN, type Scheme } from "../design/schemes";
+import { APP_PALETTES, makeSchemes, type Scheme } from "../design/schemes";
 import { Button, AddButton, IconButton, Group, Row, Amount } from "../design/parts";
 import "./design-kit.css";
 
@@ -81,6 +81,9 @@ function MiniHome({ scheme, mode }: { scheme: Scheme; mode: "light" | "dark" }) 
 export function DesignKit() {
   const [theme, setTheme] = useState<Theme>("auto");
   const mode = useResolvedTheme(theme);
+  const [palId, setPalId] = useState("summer");
+  const pal = APP_PALETTES.find((p) => p.id === palId)!;
+  const schemes = makeSchemes(pal);
 
   return (
     <div className="keto-root" data-theme={theme === "auto" ? undefined : theme}>
@@ -121,16 +124,29 @@ export function DesignKit() {
         {/* 2. Genel palet */}
         <section className="kit-sec">
           <h2 className="kit-h2"><span className="kit-pick">Seç</span> Yeni palet: nasıl kullanılsın?</h2>
+          <div className="kit-seg kit-pal-seg" role="radiogroup" aria-label="Palet">
+            {APP_PALETTES.map((p) => (
+              <button
+                key={p.id}
+                role="radio"
+                aria-checked={palId === p.id}
+                className={palId === p.id ? "on" : ""}
+                onClick={() => setPalId(p.id)}
+              >
+                {p.name}
+              </button>
+            ))}
+          </div>
           <div className="kit-card kit-fiery">
-            {Object.entries(FIERY_OCEAN).map(([k, c]) => (
-              <div key={k} className="kit-fiery-sw">
-                <i style={{ background: c }} />
-                <code>{c}</code>
+            {pal.colors.map((c) => (
+              <div key={c.hex} className="kit-fiery-sw">
+                <i style={{ background: c.hex }} />
+                <code>{c.hex}</code>
               </div>
             ))}
           </div>
           <div className="kit-three kit-minis">
-            {SCHEMES.map((sc) => (
+            {schemes.map((sc) => (
               <div key={sc.id}>
                 <MiniHome scheme={sc} mode={mode} />
                 <h3 className="kit-h3 kit-mini-name">{sc.name}</h3>
