@@ -20,23 +20,39 @@ function appUrl() {
   return hostname === "localhost" || hostname === "127.0.0.1" ? PUBLIC_URL : origin + pathname;
 }
 
-/** mizan'ı paylaş: paylaş penceresi, olmazsa adresi kopyala */
+/** Paylaşım mesajı (onaylı metin, 12 Aralık 2026). Adres en sonda, metnin içinde:
+ *  böylece her uygulamada (WhatsApp, Mesajlar, kopyala) aynı sırayla görünür. */
+export function shareMessage(url = appUrl()) {
+  return [
+    `${BRAND.name} — ${BRAND.slogan}`,
+    "Harcamalarını birkaç saniyede gir, paranın nereye gittiğini gör. Hesap açmak yok, verilerin sadece senin telefonunda kalır.",
+    "",
+    "📱 Telefona eklemek için:",
+    "• iPhone: Bağlantıyı Safari'de aç → alttaki Paylaş düğmesi → \"Ana Ekrana Ekle\"",
+    "• Android: Bağlantıyı Chrome'da aç → sağ üstteki ⋮ menü → \"Ana ekrana ekle\"",
+    "",
+    "Sonra ana ekrandan uygulama gibi açılır, internetsiz de çalışır.",
+    "",
+    url,
+  ].join("\n");
+}
+
+/** mizan'ı paylaş: paylaş penceresi, olmazsa mesajın tamamını kopyala */
 export async function shareApp(onToast: (t: ToastData) => void) {
-  const url = appUrl();
-  const data = { title: `${BRAND.name} — ${BRAND.slogan}`, text: "Harcamalarını birkaç saniyede gir, paranın nereye gittiğini gör.", url };
+  const text = shareMessage();
   if (navigator.share) {
     try {
-      await navigator.share(data);
+      await navigator.share({ title: `${BRAND.name} — ${BRAND.slogan}`, text });
       return;
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return; // vazgeçildi
     }
   }
   try {
-    await navigator.clipboard.writeText(url);
-    onToast({ id: "paylas-" + Date.now(), text: "Adres kopyalandı" });
+    await navigator.clipboard.writeText(text);
+    onToast({ id: "paylas-" + Date.now(), text: "Mesaj kopyalandı, istediğin yere yapıştır" });
   } catch {
-    onToast({ id: "paylas-" + Date.now(), text: url });
+    onToast({ id: "paylas-" + Date.now(), text: appUrl() });
   }
 }
 
