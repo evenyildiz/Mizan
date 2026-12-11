@@ -17,13 +17,13 @@ import { dateLabel, formatKurus, todayISO } from "../../data/format";
 import type { Expense } from "../../data/types";
 import { AddExpenseSheet } from "../add/AddExpenseSheet";
 import { HistoryScreen } from "../history/HistoryScreen";
+import { SettingsScreen, type Theme } from "../settings/SettingsScreen";
 import { SwipeRow } from "../../design/SwipeRow";
 import { Toast, type ToastData } from "../../design/Toast";
 import { CategoryChart, ChartToggle, loadChartMode, saveChartMode, type ChartMode } from "./CategoryChart";
 import { CategoryDetail, rowBox, type Box } from "./CategoryDetail";
 import "./home.css";
 
-type Theme = "auto" | "light" | "dark";
 const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "auto" };
 const THEME_ICON: Record<Theme, IconName> = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", dark: "Koyu" };
@@ -158,8 +158,8 @@ function Home() {
 
         {tab === "gecmis" ? (
           <HistoryScreen onEdit={openEdit} onDelete={deleteExpense} />
-        ) : tab !== "ozet" ? (
-          <ComingSoon key={tab} tab={TABS.find((t) => t.id === tab)!} />
+        ) : tab === "ayarlar" ? (
+          <SettingsScreen theme={theme} onTheme={setTheme} onToast={setToast} />
         ) : (
         <>
         {storageIssue && (
@@ -329,21 +329,5 @@ function MonthArrow({ dir, disabled, onClick }: { dir: -1 | 1; disabled: boolean
     >
       <Icon name={dir < 0 ? "back" : "chevron"} size={18} weight={2.2} />
     </motion.button>
-  );
-}
-
-/** Henüz yapılmamış sekmeler için geçici ekran */
-function ComingSoon({ tab }: { tab: { label: string; icon: IconName } }) {
-  return (
-    <Glass
-      className="home-soon keto-glass-card"
-      initial={{ opacity: 0, y: 16, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={springMove}
-    >
-      <Icon name={tab.icon} size={40} weight={1.6} />
-      <b>{tab.label}</b>
-      <span>Bu bölüm yakında geliyor.</span>
-    </Glass>
   );
 }

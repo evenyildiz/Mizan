@@ -6,13 +6,21 @@
 // - Kayıt okunamazsa (bozulmuşsa) üzerine YAZILMAZ: önce ayrı bir yere yedeklenir.
 // - Tarayıcıdan "bu verileri silme" izni istenir (destekleyen tarayıcılarda).
 
-import type { Category, Expense } from "./types";
+import type { Category, Expense, Settings } from "./types";
 
 /** Galaksi uygulamasına taşınınca karışmasın diye "keto:" ile başlar */
 export const STORAGE_KEY = "keto:data";
 const CURRENT_VERSION = 1;
 
-export type SavedData = { version: number; expenses: Expense[]; categories: Category[] };
+/** settings sonradan eklendi; eski kayıtlarda yoksa varsayılan kullanılır */
+export type SavedData = { version: number; expenses: Expense[]; categories: Category[]; settings: Settings };
+
+export const DEFAULT_SETTINGS: Settings = { currency: "TRY" };
+
+function readSettings(v: unknown): Settings {
+  const s = isObj(v) ? v : {};
+  return { currency: typeof s.currency === "string" && s.currency ? s.currency : DEFAULT_SETTINGS.currency };
+}
 
 export type LoadResult =
   | { status: "empty" }
@@ -61,7 +69,7 @@ export function loadData(): LoadResult {
     }));
     const categories = parsed.categories.filter(validCategory);
     if (categories.length === 0) throw new Error("kategori yok");
-    return { status: "ok", data: { version: CURRENT_VERSION, expenses, categories } };
+    return { status: "ok", data: { version: CURRENT_VERSION, expenses, categories, settings: readSettings(parsed.settings) } };
   } catch {
     // aynı bozuk kayıt zaten yedeklendiyse tekrar yedekleme
     const existing = Object.keys(localStorage).find(
@@ -81,9 +89,9 @@ export function loadData(): LoadResult {
 }
 
 /** Kaydeder. Başarısız olursa false döner (ör. cihazda yer kalmadı). */
-export function saveData(expenses: Expense[], categories: Category[]): boolean {
+export function saveData(expenses: Expense[], categories: Category[], settings: Settings): boolean {
   try {
-    const data: SavedData = { version: CURRENT_VERSION, expenses, categories };
+    const data: SavedData = { version: CURRENT_VERSION, expenses, categories, settings };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     return true;
   } catch {

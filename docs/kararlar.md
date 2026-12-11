@@ -90,3 +90,11 @@
 
 - **Yeni kategoride renk seçilebiliyor.** 14 hazır renk (Blush'la uyumlu sakin tonlar, `palettes.ts` içinde `COLOR_CHOICES`) ve sondaki "+" ile cihazın kendi renk seçicisinden istenen her renk. Varsayılan olarak henüz kullanılmamış ilk renk seçili geliyor. Var olan kategorilerin rengini değiştirmek Ayarlar adımında gelecek.
 - **Geçmiş'teki ay sütunları kategorilere göre renkli parçalara bölünüyor**; her parçanın boyu o kategorinin o aydaki payı kadar. Kategori sırası her ayda aynı (alttan üste), aylar kolayca karşılaştırılsın diye. Kartın sağ üstündeki yazısız düğmeyle kapatılıp açılıyor; seçim cihazda ayrı bir anahtarda ("keto:gecmis-renk") hatırlanıyor.
+
+## 2026-12-11: Ayarlar
+
+- **Ayarlar, Ayarlar uygulaması gibi gruplu listeler** (`app/src/keto/features/settings/`): Kategoriler, Para birimi, Görünüm (tema). Yedek alma bir sonraki adımda buraya eklenecek.
+- **Kategori formu tek parça** (`features/categories/CategoryForm.tsx`): ad, renk, emoji. Harcama eklerken "Yeni"de ve Ayarlar'da aynısı kullanılıyor.
+- **Harcaması olan kategori silinemez** (senin seçimin); son kalan kategori de silinemez. Silinebilen kategori hemen silinir, 5 saniye "Geri al" çıkar ve eski sırasına geri döner. Bu kural veri deposunun içinde de kontrol ediliyor, yani bir hata olsa bile harcamalı kategori silinmiyor.
+- **Tek para birimi** (₺, €, $, £). Seçim kaydın içinde "ayarlar" olarak tutuluyor, yedekle birlikte taşınacak. Değiştirince tutarlar yeni simgeyle gösteriliyor, kur çevirisi yok. Eski kayıtlar sorunsuz açılıyor (ayar yoksa ₺).
+- **İleride harcama başına para birimi kolay olsun diye** her harcama kendi para birimini ayrıca kaydetmeye devam ediyor (yeni harcamalar o anki ayarın para birimiyle). Para birimini değiştirmek eski harcamaların bu bilgisini değiştirmiyor.

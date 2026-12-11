@@ -4,6 +4,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { springPress } from "./motion";
+import { formatKurus } from "../data/format";
 
 export function RollingText({ text, className }: { text: string; className?: string }) {
   return (
@@ -28,11 +29,10 @@ export function RollingText({ text, className }: { text: string; className?: str
   );
 }
 
-const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
 
 /** Büyük para tutarı (kuruş cinsinden), kuruş kısmı küçük; değişince rakamlar kayar */
 export function RollingAmount({ kurus }: { kurus: number }) {
-  const text = tl.format(kurus / 100);
+  const text = formatKurus(kurus);
   const i = text.lastIndexOf(",");
   return (
     <span className="keto-amount keto-amount-xl">

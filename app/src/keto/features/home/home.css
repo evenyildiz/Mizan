@@ -216,21 +216,6 @@
 }
 .home-hero-bar-empty { flex: 1; background: rgba(255, 255, 255, 0.18); }
 
-/* Henüz yapılmamış sekmeler */
-.home-soon {
-  margin-top: var(--keto-s6);
-  padding: var(--keto-s8) var(--keto-s5);
-  border-radius: var(--keto-r-lg);
-  display: grid;
-  justify-items: center;
-  gap: var(--keto-s2);
-  text-align: center;
-  font: var(--keto-subhead);
-  color: var(--keto-label-2);
-}
-.home-soon > * { position: relative; z-index: 2; }
-.home-soon svg { color: var(--keto-accent); margin-bottom: var(--keto-s2); }
-.home-soon b { font: var(--keto-title-3); color: var(--keto-label); }
 
 /* Kategori detayı: satırdan büyüyerek açılan tam ekran */
 .home-detail {

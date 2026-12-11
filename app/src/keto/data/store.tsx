@@ -4,11 +4,11 @@
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import { COLOR_CHOICES, DEFAULT_CATEGORIES } from "../design/palettes";
-import { newId } from "./format";
-import { STORAGE_KEY, askPersistentStorage, loadData, saveData } from "./storage";
-import type { Category, Expense, NewExpense } from "./types";
+import { newId, setDisplayCurrency } from "./format";
+import { DEFAULT_SETTINGS, STORAGE_KEY, askPersistentStorage, loadData, saveData } from "./storage";
+import type { Category, Expense, NewExpense, Settings } from "./types";
 
-type State = { expenses: Expense[]; categories: Category[] };
+type State = { expenses: Expense[]; categories: Category[]; settings: Settings };
 
 type Action =
   | { type: "add"; expense: Expense }
@@ -16,6 +16,10 @@ type Action =
   | { type: "remove"; id: string }
   | { type: "restore"; expense: Expense }
   | { type: "addCategory"; category: Category }
+  | { type: "updateCategory"; id: string; changes: Partial<Omit<Category, "id">> }
+  | { type: "removeCategory"; id: string }
+  | { type: "restoreCategory"; category: Category; index: number }
+  | { type: "setCurrency"; currency: string }
   /** başka bir sekmede değişiklik olunca */
   | { type: "replace"; state: State };
 
@@ -38,6 +42,23 @@ function reducer(state: State, action: Action): State {
       return { ...state, expenses: state.expenses.filter((e) => e.id !== action.id) };
     case "addCategory":
       return { ...state, categories: [...state.categories, action.category] };
+    case "updateCategory":
+      return {
+        ...state,
+        categories: state.categories.map((c) => (c.id === action.id ? { ...c, ...action.changes } : c)),
+      };
+    case "removeCategory":
+      // güvenlik: harcaması olan veya son kalan kategori silinmez
+      if (state.categories.length <= 1 || state.expenses.some((e) => e.categoryId === action.id)) return state;
+      return { ...state, categories: state.categories.filter((c) => c.id !== action.id) };
+    case "restoreCategory": {
+      if (state.categories.some((c) => c.id === action.category.id)) return state;
+      const categories = [...state.categories];
+      categories.splice(Math.min(action.index, categories.length), 0, action.category);
+      return { ...state, categories };
+    }
+    case "setCurrency":
+      return { ...state, settings: { ...state.settings, currency: action.currency } };
     case "replace":
       return action.state;
   }
@@ -57,6 +78,13 @@ type Store = State & {
   addCategory: (input: { name: string; emoji: string; color?: string }) => Category;
   /** yeni kategori için önerilen renk: paletten henüz kullanılmamış ilk renk */
   suggestColor: () => string;
+  updateCategory: (id: string, changes: Partial<Omit<Category, "id">>) => void;
+  /** kategorideki harcama sayısı (silinebilir mi diye bakmak için) */
+  countInCategory: (id: string) => number;
+  /** sadece harcaması yoksa ve son kategori değilse siler; silindiyse geri almak için bilgiyi döner */
+  removeCategory: (id: string) => { category: Category; index: number } | null;
+  restoreCategory: (category: Category, index: number) => void;
+  setCurrency: (code: string) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -64,7 +92,7 @@ const Ctx = createContext<Store | null>(null);
 function initialState(): { state: State; issue: StorageIssue; canSave: boolean } {
   const r = loadData();
   if (r.status === "ok") return { state: r.data, issue: null, canSave: true };
-  const fresh = { expenses: [], categories: DEFAULT_CATEGORIES };
+  const fresh = { expenses: [], categories: DEFAULT_CATEGORIES, settings: DEFAULT_SETTINGS };
   if (r.status === "corrupt") return { state: fresh, issue: "corrupt", canSave: r.backedUp };
   return { state: fresh, issue: null, canSave: true };
 }
@@ -80,7 +108,7 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (state === saved.current || !boot.canSave) return;
     saved.current = state;
-    const ok = saveData(state.expenses, state.categories);
+    const ok = saveData(state.expenses, state.categories, state.settings);
     setIssue((i) => (ok ? (i === "save-failed" ? null : i) : "save-failed"));
   }, [state, boot.canSave]);
 
@@ -98,6 +126,9 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
     return () => removeEventListener("storage", onStorage);
   }, []);
 
+  // tutarlar bu para birimiyle gösterilir (alttaki ekranlar çizilmeden önce)
+  setDisplayCurrency(state.settings.currency);
+
   const store = useMemo<Store>(() => {
     // renk önerisi: paletten henüz kullanılmamış ilk renk (hepsi kullanıldıysa sırayla)
     const suggestColor = () => {
@@ -114,7 +145,7 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
         const now = new Date().toISOString();
         const expense: Expense = {
           id: newId(),
-          currency: "TRY",
+          currency: state.settings.currency,
           ...input,
           note: input.note?.trim() || undefined,
           createdAt: now,
@@ -128,6 +159,16 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
       restoreExpense: (expense) => dispatch({ type: "restore", expense }),
       categoryById: (id) => state.categories.find((c) => c.id === id) ?? fallback,
       suggestColor,
+      updateCategory: (id, changes) => dispatch({ type: "updateCategory", id, changes }),
+      countInCategory: (id) => state.expenses.filter((e) => e.categoryId === id).length,
+      removeCategory(id) {
+        const index = state.categories.findIndex((c) => c.id === id);
+        if (index < 0 || state.categories.length <= 1 || state.expenses.some((e) => e.categoryId === id)) return null;
+        dispatch({ type: "removeCategory", id });
+        return { category: state.categories[index], index };
+      },
+      restoreCategory: (category, index) => dispatch({ type: "restoreCategory", category, index }),
+      setCurrency: (code) => dispatch({ type: "setCurrency", currency: code }),
       addCategory({ name, emoji, color = suggestColor() }) {
         const category: Category = { id: newId(), name: name.trim(), emoji, color };
         dispatch({ type: "addCategory", category });

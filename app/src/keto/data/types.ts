@@ -25,4 +25,10 @@ export type Expense = {
   updatedAt: string;
 };
 
+/** Uygulama ayarları (yedekle birlikte taşınır) */
+export type Settings = {
+  /** Uygulamanın para birimi, ör. "TRY" */
+  currency: string;
+};
+
 export type NewExpense = Pick<Expense, "amount" | "categoryId" | "date"> & { note?: string; currency?: string };

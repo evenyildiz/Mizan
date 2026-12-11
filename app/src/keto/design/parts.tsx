@@ -8,6 +8,7 @@ import { Icon, type IconName } from "./Icon";
 import { useGlow } from "./Glass";
 import { Emoji } from "./Emoji";
 import { glassPress, pressIn, springPress } from "./motion";
+import { formatMoney } from "../data/format";
 
 type ButtonKind = "filled" | "tinted" | "plain";
 
@@ -130,12 +131,10 @@ export function Row({
   );
 }
 
-const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
-export const formatTL = (v: number) => tl.format(v);
 
 /** Para tutarı: rakamlar alt alta hizalı. Büyük boyda kuruş küçük yazılır (Cüzdan gibi). */
 export function Amount({ value, size = "md" }: { value: number; size?: "md" | "xl" }) {
-  const text = tl.format(value);
+  const text = formatMoney(value);
   if (size !== "xl") return <span className="keto-amount">{text}</span>;
   const i = text.lastIndexOf(",");
   return (

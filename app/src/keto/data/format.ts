@@ -1,10 +1,40 @@
 // Tutar ve tarih biçimlendirme yardımcıları (Türkçe).
 
-const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+// ── Para birimi ──
+// Keto tek para birimiyle çalışır (Ayarlar'dan seçilir). Tüm tutarlar buradan
+// biçimlenir; seçim değişince store.tsx setDisplayCurrency'yi çağırır.
+// Not: her harcama kendi para birimini ayrıca kaydeder; ileride harcama başına
+// para birimi gerekirse veri hazır.
+
+export const CURRENCIES = [
+  { code: "TRY", name: "Türk lirası", symbol: "₺" },
+  { code: "EUR", name: "Euro", symbol: "€" },
+  { code: "USD", name: "ABD doları", symbol: "$" },
+  { code: "GBP", name: "İngiliz sterlini", symbol: "£" },
+] as const;
+
+let currency = "TRY";
+let money = new Intl.NumberFormat("tr-TR", { style: "currency", currency });
+
+export function setDisplayCurrency(code: string) {
+  if (code === currency) return;
+  try {
+    money = new Intl.NumberFormat("tr-TR", { style: "currency", currency: code });
+    currency = code;
+  } catch {
+    /* bilinmeyen kod: değiştirme */
+  }
+}
+export const displayCurrency = () => currency;
+export const currencySymbol = () => CURRENCIES.find((c) => c.code === currency)?.symbol ?? currency;
+
+/** Tam birimden ("1234.5") → "₺1.234,50" */
+export const formatMoney = (value: number) => money.format(value);
+
 const group = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 
 /** Kuruştan "₺1.234,50" */
-export const formatKurus = (kurus: number) => tl.format(kurus / 100);
+export const formatKurus = (kurus: number) => money.format(kurus / 100);
 
 /** Klavyeyle yazılan tutar metni ("1234,5") → kuruş (123450). Geçersizse 0. */
 export function parseAmountInput(text: string): number {
@@ -73,4 +103,4 @@ export function dayHeading(iso: string, today = todayISO()) {
 
 const whole = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 /** Kısa tutar (kuruşsuz): "₺1.930" */
-export const formatKurusShort = (kurus: number) => "₺" + whole.format(Math.round(kurus / 100));
+export const formatKurusShort = (kurus: number) => currencySymbol() + whole.format(Math.round(kurus / 100));
