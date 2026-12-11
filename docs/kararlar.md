@@ -85,3 +85,8 @@
 - **Geçmiş: üstte ay sütunları, altta seçili ayın listesi** (`app/src/keto/features/history/`). Her ay bir dikey sütun, boyu o ayın toplamı; grafik yana kayıyor ve açılışta bu ayı gösteriyor. En az 6 ay görünüyor ki yeni başlayınca boş durmasın. Liste gün gün gruplu, her günün toplamı yanında.
 - **Sola kaydırınca hemen silme, onay sorusu yok.** Yanlışlıkla silmeye karşı 5 saniye "Geri al" çıkıyor; geri alınan harcama kimliği ve tarihleriyle olduğu gibi geri geliyor. Kaydırarak silme Geçmiş'te, ana ekrandaki son harcamalarda ve kategori detayında aynı parçayla çalışıyor (`design/SwipeRow.tsx`).
 - **Düzenleme panelinde "Harcamayı sil" düğmesi** de var; o da aynı şekilde hemen siler ve "Geri al" gösterir.
+
+## 2026-12-11: Kategori rengi ve renkli ay sütunları
+
+- **Yeni kategoride renk seçilebiliyor.** 14 hazır renk (Blush'la uyumlu sakin tonlar, `palettes.ts` içinde `COLOR_CHOICES`) ve sondaki "+" ile cihazın kendi renk seçicisinden istenen her renk. Varsayılan olarak henüz kullanılmamış ilk renk seçili geliyor. Var olan kategorilerin rengini değiştirmek Ayarlar adımında gelecek.
+- **Geçmiş'teki ay sütunları kategorilere göre renkli parçalara bölünüyor**; her parçanın boyu o kategorinin o aydaki payı kadar. Kategori sırası her ayda aynı (alttan üste), aylar kolayca karşılaştırılsın diye. Kartın sağ üstündeki yazısız düğmeyle kapatılıp açılıyor; seçim cihazda ayrı bir anahtarda ("keto:gecmis-renk") hatırlanıyor.

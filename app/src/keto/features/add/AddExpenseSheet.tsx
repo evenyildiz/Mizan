@@ -16,6 +16,7 @@ import { springMove, springPress } from "../../design/motion";
 import { useExpenses } from "../../data/store";
 import { dateLabel, displayAmountInput, parseAmountInput, pressAmountKey, todayISO } from "../../data/format";
 import type { Expense } from "../../data/types";
+import { COLOR_CHOICES } from "../../design/palettes";
 import "./add.css";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"];
@@ -51,7 +52,7 @@ export function AddExpenseSheet({
   /** düzenlenen harcamayı sil (hemen silinir, "Geri al" ile geri gelir) */
   onDelete?: (e: Expense) => void;
 }) {
-  const { categories, addExpense, updateExpense, addCategory } = useExpenses();
+  const { categories, addExpense, updateExpense, addCategory, suggestColor } = useExpenses();
   const [text, setText] = useState("");
   const [date, setDate] = useState(todayISO());
   const [note, setNote] = useState("");
@@ -165,8 +166,9 @@ export function AddExpenseSheet({
         {newCat ? (
           <NewCategory
             key="new"
+            initialColor={suggestColor()}
             onCancel={() => setNewCat(false)}
-            onCreate={(name, emoji) => onCategoryCreated(addCategory({ name, emoji }).id)}
+            onCreate={(name, emoji, color) => onCategoryCreated(addCategory({ name, emoji, color }).id)}
           />
         ) : (
           <motion.div
@@ -330,12 +332,23 @@ export function AddExpenseSheet({
 }
 
 /** Yeni kategori: ad + emoji seçimi. Renk paletten otomatik gelir. */
-function NewCategory({ onCancel, onCreate }: { onCancel: () => void; onCreate: (name: string, emoji: string) => void }) {
+function NewCategory({
+  initialColor,
+  onCancel,
+  onCreate,
+}: {
+  initialColor: string;
+  onCancel: () => void;
+  onCreate: (name: string, emoji: string, color: string) => void;
+}) {
   const [name, setName] = useState("");
   const [emoji, setEmoji] = useState(EMOJI_CHOICES[0]);
+  const [color, setColor] = useState(initialColor);
+  const customInput = useRef<HTMLInputElement>(null);
+  const isCustom = !COLOR_CHOICES.some((c) => c.toLowerCase() === color.toLowerCase());
   const ok = name.trim().length > 0;
   const create = () => {
-    if (ok) onCreate(name, emoji);
+    if (ok) onCreate(name, emoji, color);
   };
 
   return (
@@ -352,7 +365,7 @@ function NewCategory({ onCancel, onCreate }: { onCancel: () => void; onCreate: (
         <button type="button" className="add-link add-link-strong" onClick={create} disabled={!ok}>Ekle</button>
       </div>
 
-      <div className="add-newcat-preview">
+      <div className="add-newcat-preview" style={{ ["--cat" as string]: color }}>
         <motion.span
           key={emoji}
           className="add-newcat-emoji"
@@ -375,6 +388,42 @@ function NewCategory({ onCancel, onCreate }: { onCancel: () => void; onCreate: (
             if (e.key === "Escape") onCancel();
           }}
         />
+      </div>
+
+      <p className="add-hint">Bir renk seç</p>
+      <div className="add-colors" onPointerDown={(e) => e.stopPropagation()}>
+        {COLOR_CHOICES.map((c) => (
+          <motion.button
+            key={c}
+            type="button"
+            className={`add-color ${c.toLowerCase() === color.toLowerCase() ? "is-picked" : ""}`}
+            style={{ ["--cat" as string]: c }}
+            onClick={() => setColor(c)}
+            whileTap={{ scale: 0.82 }}
+            transition={springPress}
+            aria-label={`Renk ${c}`}
+          />
+        ))}
+        {/* Paletin dışında bir renk: cihazın kendi renk seçicisi */}
+        <motion.button
+          type="button"
+          className={`add-color add-color-custom ${isCustom ? "is-picked" : ""}`}
+          style={isCustom ? { ["--cat" as string]: color } : undefined}
+          onClick={() => customInput.current?.click()}
+          whileTap={{ scale: 0.82 }}
+          transition={springPress}
+          aria-label="Başka bir renk"
+        >
+          {!isCustom && <Icon name="plus" size={16} weight={2.2} />}
+          <input
+            ref={customInput}
+            type="color"
+            value={color}
+            onChange={(e) => setColor(e.target.value)}
+            tabIndex={-1}
+            aria-hidden="true"
+          />
+        </motion.button>
       </div>
 
       <p className="add-hint">Bir emoji seç</p>

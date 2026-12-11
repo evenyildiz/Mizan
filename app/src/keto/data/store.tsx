@@ -3,7 +3,7 @@
 // (bkz. storage.ts). Ekranlar veriye sadece buradan ulaşır.
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
-import { CATEGORY_COLORS, DEFAULT_CATEGORIES } from "../design/palettes";
+import { COLOR_CHOICES, DEFAULT_CATEGORIES } from "../design/palettes";
 import { newId } from "./format";
 import { STORAGE_KEY, askPersistentStorage, loadData, saveData } from "./storage";
 import type { Category, Expense, NewExpense } from "./types";
@@ -54,7 +54,9 @@ type Store = State & {
   /** silineni olduğu gibi geri koyar ("Geri al") */
   restoreExpense: (expense: Expense) => void;
   categoryById: (id: string) => Category;
-  addCategory: (input: { name: string; emoji: string }) => Category;
+  addCategory: (input: { name: string; emoji: string; color?: string }) => Category;
+  /** yeni kategori için önerilen renk: paletten henüz kullanılmamış ilk renk */
+  suggestColor: () => string;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -97,6 +99,13 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const store = useMemo<Store>(() => {
+    // renk önerisi: paletten henüz kullanılmamış ilk renk (hepsi kullanıldıysa sırayla)
+    const suggestColor = () => {
+      const used = new Set(state.categories.map((c) => c.color.toLowerCase()));
+      return (
+        COLOR_CHOICES.find((c) => !used.has(c.toLowerCase())) ?? COLOR_CHOICES[state.categories.length % COLOR_CHOICES.length]
+      );
+    };
     const fallback = state.categories[state.categories.length - 1];
     return {
       ...state,
@@ -118,11 +127,8 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
       removeExpense: (id) => dispatch({ type: "remove", id }),
       restoreExpense: (expense) => dispatch({ type: "restore", expense }),
       categoryById: (id) => state.categories.find((c) => c.id === id) ?? fallback,
-      addCategory({ name, emoji }) {
-        // renk: paletten henüz kullanılmamış ilk renk (hepsi kullanıldıysa sırayla)
-        const used = new Set(state.categories.map((c) => c.color));
-        const color =
-          CATEGORY_COLORS.find((c) => !used.has(c)) ?? CATEGORY_COLORS[state.categories.length % CATEGORY_COLORS.length];
+      suggestColor,
+      addCategory({ name, emoji, color = suggestColor() }) {
         const category: Category = { id: newId(), name: name.trim(), emoji, color };
         dispatch({ type: "addCategory", category });
         return category;

@@ -14,6 +14,18 @@ export const CATEGORY_COLORS = [
   "#D99B7B", // yeni: kiremit
 ];
 
+/** Yeni kategoride seçilebilecek renkler: yukarıdakiler + birkaç sakin ton daha.
+ *  (Bunların dışında istenen her renk "+" ile seçilebilir.) */
+export const COLOR_CHOICES = [
+  ...CATEGORY_COLORS,
+  "#9A86D1", // lavanta
+  "#6E9FB8", // deniz mavisi
+  "#5E6FA3", // gece mavisi
+  "#E592AE", // gül pembesi
+  "#C7A27E", // kum
+  "#8C7B6B", // toprak
+];
+
 // Kategori simgeleri: emojiler, arka plansız. Her cihazda aynı görünsün diye
 // resim olarak gösterilir (bkz. Emoji.tsx).
 export const DEFAULT_CATEGORIES: { id: string; name: string; emoji: string; color: string }[] = [
