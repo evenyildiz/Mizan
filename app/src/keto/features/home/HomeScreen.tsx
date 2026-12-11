@@ -1,21 +1,21 @@
-// Cam ve animasyon deneme ekranı.
-// Gerçek ana ekran değil: cam efektini, gölgeleri, yaylanmayı ve
-// dokunma tepkisini denemen için hazırlandı. Veriler örnek.
+// Ana ekran: bu ayın toplamı, kategorilere göre dağılım ve son harcamalar.
+// Alttaki cam menüden sekmeler, + ile harcama ekleme; listedeki harcamaya
+// dokununca düzenleme.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { Backdrop, Glass } from "../design/Glass";
-import { Icon, type IconName } from "../design/Icon";
-import { Wordmark } from "../design/Logo";
-import { Emoji } from "../design/Emoji";
-import { AddButton, Amount, IconButton, Row } from "../design/parts";
-import { RollingAmount, RollingText } from "../design/Rolling";
-import { springFill, springMove, springPress, springSheet } from "../design/motion";
-import { ExpensesProvider, useExpenses } from "../data/store";
-import { dateLabel, formatKurus, todayISO } from "../data/format";
-import type { Expense } from "../data/types";
-import { AddExpenseSheet } from "../features/add/AddExpenseSheet";
-import "./lab.css";
+import { Backdrop, Glass } from "../../design/Glass";
+import { Icon, type IconName } from "../../design/Icon";
+import { Wordmark } from "../../design/Logo";
+import { Emoji } from "../../design/Emoji";
+import { AddButton, Amount, IconButton, Row } from "../../design/parts";
+import { RollingAmount, RollingText } from "../../design/Rolling";
+import { springFill, springMove, springPress, springSheet } from "../../design/motion";
+import { ExpensesProvider, useExpenses } from "../../data/store";
+import { dateLabel, formatKurus, todayISO } from "../../data/format";
+import type { Expense } from "../../data/types";
+import { AddExpenseSheet } from "../add/AddExpenseSheet";
+import "./home.css";
 
 type Theme = "auto" | "light" | "dark";
 const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "auto" };
@@ -24,24 +24,42 @@ const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", d
 
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
+const THEME_KEY = "keto:tema";
+function loadTheme(): Theme {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === "light" || t === "dark" ? t : "auto";
+  } catch {
+    return "auto";
+  }
+}
+function saveTheme(t: Theme) {
+  try {
+    localStorage.setItem(THEME_KEY, t);
+  } catch {
+    /* önemli değil */
+  }
+}
+
 const TABS: { id: string; label: string; icon: IconName }[] = [
   { id: "ozet", label: "Özet", icon: "chart" },
   { id: "gecmis", label: "Geçmiş", icon: "clock" },
   { id: "ayarlar", label: "Ayarlar", icon: "gear" },
 ];
 
-export function GlassLab() {
+export function HomeScreen() {
   return (
     <ExpensesProvider>
-      <Lab />
+      <Home />
     </ExpensesProvider>
   );
 }
 
-function Lab() {
+function Home() {
   const { expenses, categories, categoryById, storageIssue } = useExpenses();
   const [justAdded, setJustAdded] = useState<string | null>(null);
-  const [theme, setTheme] = useState<Theme>("auto");
+  const [theme, setTheme] = useState<Theme>(loadTheme);
+  useEffect(() => saveTheme(theme), [theme]);
   const [tab, setTab] = useState("ozet");
   const [sheet, setSheet] = useState(false);
   // düzenlenen harcama (panel kapanma animasyonu bitene kadar tutulur)
@@ -74,26 +92,26 @@ function Lab() {
 
   return (
     <div
-      className="keto-root lab"
+      className="keto-root home"
       data-theme={theme === "auto" ? undefined : theme}
     >
       <Backdrop />
 
       {/* Üst cam başlık: kaydırınca belirir */}
-      <Glass className="lab-top" style={{ opacity: barOpacity }}>
+      <Glass className="home-top" style={{ opacity: barOpacity }}>
         <Wordmark size={19} withMark />
       </Glass>
 
       <motion.div
-        className="lab-page"
+        className="home-page"
         animate={sheet ? { scale: 0.94, borderRadius: 28, y: 10 } : { scale: 1, borderRadius: 0, y: 0 }}
         transition={springSheet}
       >
-        <div className="lab-head">
+        <div className="home-head">
           <motion.div style={{ opacity: bigOpacity, scale: bigScale, originX: 0 }}>
             <Wordmark size={34} withMark />
           </motion.div>
-          <div className="lab-theme">
+          <div className="home-theme">
             <IconButton
               icon={THEME_ICON[theme]}
               label={`Tema: ${THEME_NAME[theme]}`}
@@ -102,8 +120,12 @@ function Lab() {
           </div>
         </div>
 
+        {tab !== "ozet" ? (
+          <ComingSoon key={tab} tab={TABS.find((t) => t.id === tab)!} />
+        ) : (
+        <>
         {storageIssue && (
-          <div className="lab-warn" role="alert">
+          <div className="home-warn" role="alert">
             {storageIssue === "corrupt"
               ? "Önceki kayıt okunamadı. Eski hali cihazda ayrıca saklandı, kaybolmadı. Lütfen bana haber ver."
               : "Son değişiklik cihaza kaydedilemedi (yer kalmamış olabilir). Uygulamayı kapatmadan önce bana haber ver."}
@@ -112,19 +134,19 @@ function Lab() {
 
         {/* Bu ay kartı */}
         <Glass
-          className="lab-hero"
+          className="home-hero"
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={springMove}
           whileTap={{ scale: 0.98 }}
         >
-          <span className="lab-hero-cap">{month.name} · bu ay</span>
+          <span className="home-hero-cap">{month.name} · bu ay</span>
           <RollingAmount kurus={month.total} />
-          <span className="lab-hero-sub">
+          <span className="home-hero-sub">
             <RollingText text={`${month.count} harcama · günde ortalama ${formatKurus(month.avg)}`} />
           </span>
-          <div className="lab-hero-bar">
-            {month.total === 0 && <span className="lab-hero-bar-empty" />}
+          <div className="home-hero-bar">
+            {month.total === 0 && <span className="home-hero-bar-empty" />}
             {month.total > 0 && categories.map((c, i) => (
               <motion.span
                 key={c.id}
@@ -138,17 +160,17 @@ function Lab() {
         </Glass>
 
         {/* Kategoriler: çubuklar soldan sağa dolar */}
-        <h2 className="lab-sec">Kategoriler</h2>
-        <Glass className="lab-card keto-glass-card">
+        <h2 className="home-sec">Kategoriler</h2>
+        <Glass className="home-card keto-glass-card">
           {categories.map((c, i) => (
-            <div key={c.id} className="lab-cat">
+            <div key={c.id} className="home-cat">
               <Emoji char={c.emoji} size={30} className="keto-row-emoji" />
-              <div className="lab-cat-main">
-                <div className="lab-cat-line">
+              <div className="home-cat-main">
+                <div className="home-cat-line">
                   <span>{c.name}</span>
                   <Amount value={month.byCat[i] / 100} />
                 </div>
-                <div className="lab-cat-track">
+                <div className="home-cat-track">
                   <motion.i
                     style={{ background: c.color }}
                     initial={{ scaleX: 0 }}
@@ -162,10 +184,10 @@ function Lab() {
         </Glass>
 
         {/* Son harcamalar: kaydırınca camın altından akar */}
-        <h2 className="lab-sec">Son harcamalar</h2>
-        <Glass className="lab-list keto-glass-card">
+        <h2 className="home-sec">Son harcamalar</h2>
+        <Glass className="home-list keto-glass-card">
           {recent.length === 0 && (
-            <motion.div className="lab-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.div className="home-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <b>Henüz harcama yok</b>
               <span>Sağ alttaki + ile ilk harcamanı ekle.</span>
             </motion.div>
@@ -177,7 +199,7 @@ function Lab() {
                 <motion.div
                   key={e.id}
                   layout
-                  className={`lab-row-wrap ${justAdded === e.id ? "is-new" : ""}`}
+                  className={`home-row-wrap ${justAdded === e.id ? "is-new" : ""}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -199,34 +221,23 @@ function Lab() {
           </AnimatePresence>
         </Glass>
 
-        <Glass className="lab-note">
-          <b>Denenecekler</b>
-          <ul>
-            <li>Sayfayı kaydır: başlık küçülüp üstteki cama yerleşir, liste camların altından akar.</li>
-            <li>Cam butonlara bas: hafifçe büyüyüp parmağının değdiği yerden parlar.</li>
-            <li>Karta ve satırlara bas: içeri çöküp yaylanarak geri gelir.</li>
-            <li>+ butonuna bas, tutarı yaz, kategoriye dokun: harcama listeye eklenir, bu ayın toplamı kayarak güncellenir.</li>
-            <li>Kategorilerin sonundaki "Yeni" ile kendi kategorini ekle.</li>
-            <li>Son harcamalardan birine dokun: tutarını, kategorisini, tarihini veya notunu değiştir.</li>
-            <li>Sağ üstteki düğmeyle açık/koyu temayı değiştir.</li>
-          </ul>
-          <a href="#kit" className="lab-link">Tasarım kitine git →</a>
-        </Glass>
+        </>
+        )}
       </motion.div>
 
       {/* Alt cam menü + ekle butonu */}
-      <div className="lab-dock">
-        <Glass className="lab-tabs">
+      <div className="home-dock">
+        <Glass className="home-tabs">
           {TABS.map((t) => (
             <motion.button
               key={t.id}
               type="button"
-              className={`lab-tab ${tab === t.id ? "on" : ""}`}
+              className={`home-tab ${tab === t.id ? "on" : ""}`}
               onClick={() => setTab(t.id)}
               whileTap={{ scale: 0.9 }}
               transition={springPress}
             >
-              {tab === t.id && <motion.span layoutId="lab-tab-pill" className="lab-tab-pill" transition={springMove} />}
+              {tab === t.id && <motion.span layoutId="home-tab-pill" className="home-tab-pill" transition={springMove} />}
               <Icon name={t.icon} size={22} weight={tab === t.id ? 2 : 1.6} />
               <span>{t.label}</span>
             </motion.button>
@@ -251,5 +262,21 @@ function Lab() {
         }}
       />
     </div>
+  );
+}
+
+/** Henüz yapılmamış sekmeler için geçici ekran */
+function ComingSoon({ tab }: { tab: { label: string; icon: IconName } }) {
+  return (
+    <Glass
+      className="home-soon keto-glass-card"
+      initial={{ opacity: 0, y: 16, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={springMove}
+    >
+      <Icon name={tab.icon} size={40} weight={1.6} />
+      <b>{tab.label}</b>
+      <span>Bu bölüm yakında geliyor.</span>
+    </Glass>
   );
 }

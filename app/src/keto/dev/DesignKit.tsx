@@ -21,7 +21,7 @@ export function DesignKit() {
       <Backdrop />
       <div className="kit">
         <header className="kit-head">
-          <a href="#" className="kit-back">← Cam denemesine dön</a>
+          <a href="#" className="kit-back">← Ana ekrana dön</a>
           <h1 className="kit-title">Tasarım kiti</h1>
           <p className="kit-lead">Keto'nun seçilmiş renkleri, yazıları ve yapı taşları.</p>
           <div className="kit-seg" role="radiogroup" aria-label="Tema">

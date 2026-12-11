@@ -1,0 +1,162 @@
+/* Ana ekran düzeni */
+.home { overflow-x: hidden; }
+
+.home-page {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 28px) var(--keto-s4) 140px;
+  transform-origin: 50% 0;
+}
+
+.home-top {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 50%;
+  translate: -50% 0;
+  height: 44px;
+  padding: 0 var(--keto-s5);
+  border-radius: var(--keto-r-pill);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.home-top > * { position: relative; z-index: 2; }
+
+.home-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-bottom: var(--keto-s5);
+}
+.home-theme { position: relative; z-index: 21; }
+
+/* Bu ay kartı */
+.home-hero {
+  display: grid;
+  gap: 2px;
+  padding: var(--keto-s5);
+  border-radius: var(--keto-r-xl);
+  color: var(--keto-hero-text);
+  overflow: hidden;
+  cursor: pointer;
+}
+/* Aralık kartı da cam: renkli geçiş yarı saydam, arkası kenarlarda kırılır */
+.keto-glass.home-hero {
+  background:
+    linear-gradient(180deg, var(--keto-glass-shine) 0%, rgba(255, 255, 255, 0) 38%),
+    var(--keto-hero-glass);
+  box-shadow: var(--keto-glass-inner), var(--keto-shadow-hero);
+}
+.home-hero-cap { font: var(--keto-subhead); opacity: 0.75; }
+.home-hero-sub { font: var(--keto-footnote); opacity: 0.7; margin-top: 2px; }
+.home-hero-bar { display: flex; gap: 3px; height: 8px; margin-top: var(--keto-s4); border-radius: 4px; overflow: hidden; }
+.home-hero-bar span { flex-basis: 0; border-radius: 2px; }
+
+.home-sec {
+  font: var(--keto-title-3);
+  margin: var(--keto-s8) var(--keto-s1) var(--keto-s3);
+}
+
+.home-card {
+  border-radius: var(--keto-r-lg);
+  padding: var(--keto-s2) var(--keto-s4);
+}
+.home-list { border-radius: var(--keto-r-lg); overflow: hidden; }
+.home-cat { display: flex; align-items: center; gap: var(--keto-s3); padding: 10px 0; }
+.home-cat-main { flex: 1; min-width: 0; display: grid; gap: 7px; }
+.home-cat-line { display: flex; justify-content: space-between; font: var(--keto-callout); }
+.home-cat-track { height: 6px; border-radius: 3px; background: var(--keto-fill); overflow: hidden; }
+.home-cat-track i { display: block; height: 100%; border-radius: 3px; transform-origin: 0 50%; }
+
+/* Alt menü */
+.home-dock {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--keto-s3);
+  padding: 0 var(--keto-s4);
+  pointer-events: none;
+}
+.home-dock > * { pointer-events: auto; }
+.home-tabs {
+  display: flex;
+  padding: 5px;
+  border-radius: var(--keto-r-pill);
+  flex: 0 1 300px;
+}
+.home-tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 0 6px;
+  border-radius: var(--keto-r-pill);
+  color: var(--keto-label);
+  font: 500 10px/12px var(--keto-font);
+  cursor: pointer;
+  z-index: 2;
+}
+.home-tab > svg, .home-tab > span:not(.home-tab-pill) { position: relative; z-index: 1; }
+.home-tab.on { color: var(--keto-accent); }
+.home-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--keto-accent-tint);
+}
+
+/* Listeye yeni giren harcama kısa bir an vurgulanır */
+.home-row-wrap { overflow: hidden; position: relative; z-index: 2; }
+.home-row-wrap .keto-row { transition: background-color 0.8s ease; }
+.home-row-wrap.is-new .keto-row { background: var(--keto-accent-tint); transition: none; }
+
+.home-empty {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: var(--keto-s6) var(--keto-s4);
+  text-align: center;
+  font: var(--keto-subhead);
+  color: var(--keto-label-2);
+}
+.home-empty b { font: var(--keto-headline); color: var(--keto-label); }
+.home-warn {
+  margin-bottom: var(--keto-s4);
+  padding: 12px 16px;
+  border-radius: var(--keto-r-md);
+  background: color-mix(in srgb, var(--keto-warn) 14%, var(--keto-bg-2));
+  color: var(--keto-label);
+  font: var(--keto-subhead);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--keto-warn) 40%, transparent);
+}
+.home-hero-bar-empty { flex: 1; background: rgba(255, 255, 255, 0.18); }
+
+/* Henüz yapılmamış sekmeler */
+.home-soon {
+  margin-top: var(--keto-s6);
+  padding: var(--keto-s8) var(--keto-s5);
+  border-radius: var(--keto-r-lg);
+  display: grid;
+  justify-items: center;
+  gap: var(--keto-s2);
+  text-align: center;
+  font: var(--keto-subhead);
+  color: var(--keto-label-2);
+}
+.home-soon > * { position: relative; z-index: 2; }
+.home-soon svg { color: var(--keto-accent); margin-bottom: var(--keto-s2); }
+.home-soon b { font: var(--keto-title-3); color: var(--keto-label); }

@@ -65,3 +65,9 @@
 - **Kayıt bozulursa üzerine yazılmıyor:** önce ayrı bir yere yedekleniyor ve ekranda uyarı çıkıyor. Kaydetme başarısız olursa da (ör. yer kalmadı) uyarı çıkıyor.
 - **Tarayıcıdan "bu verileri kendiliğinden silme" izni isteniyor.** iPhone'da Safari, ana ekrana eklenmemiş sitelerin verilerini uzun süre girilmezse silebiliyor. Bu yüzden iPhone'da Keto'yu ana ekrana eklemek (Aşama 4) ve düzenli yedek almak (Aşama 3) önemli.
 - **Örnek harcamalar kaldırıldı;** uygulama boş başlıyor.
+
+## 2026-12-11: Ana ekran
+
+- **Deneme ekranı gerçek ana ekrana dönüştü** (`app/src/keto/features/home/`). Deneme notları kaldırıldı. Tasarım kiti geliştirme için duruyor; adresin sonuna `#kit` yazınca açılıyor.
+- **Geçmiş ve Ayarlar sekmeleri şimdilik "yakında" gösteriyor**; Aşama 3'te yapılacaklar.
+- **Tema seçimi (otomatik/açık/koyu) de cihazda saklanıyor**, ayrı bir anahtarda ("keto:tema") ki harcama verisiyle karışmasın.

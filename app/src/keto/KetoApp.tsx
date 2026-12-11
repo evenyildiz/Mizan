@@ -1,10 +1,10 @@
 // Keto'nun giriş noktası.
-// Şimdilik iki geliştirme sayfası var: cam/animasyon denemesi (varsayılan)
-// ve tasarım kiti (#kit). Gerçek ekranlar geldikçe burası değişecek.
+// Varsayılan: ana ekran. Geliştirme için tasarım kiti adresin sonuna #kit
+// yazınca açılır.
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { DesignKit } from "./dev/DesignKit";
-import { GlassLab } from "./dev/GlassLab";
+import { HomeScreen } from "./features/home/HomeScreen";
 
 export function KetoApp() {
   const [hash, setHash] = useState(location.hash);
@@ -18,5 +18,5 @@ export function KetoApp() {
   }, []);
 
   // reducedMotion="user": telefonda "Hareketi azalt" açıksa animasyonlar sadeleşir
-  return <MotionConfig reducedMotion="user">{hash === "#kit" ? <DesignKit /> : <GlassLab />}</MotionConfig>;
+  return <MotionConfig reducedMotion="user">{hash === "#kit" ? <DesignKit /> : <HomeScreen />}</MotionConfig>;
 }
