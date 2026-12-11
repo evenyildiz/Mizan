@@ -3,7 +3,7 @@
 
 export type IconName =
   | "plus" | "food" | "transport" | "home" | "fun" | "other"
-  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close" | "bars" | "ring" | "back" | "stack";
+  | "gear" | "clock" | "chart" | "chevron" | "trash" | "export" | "moon" | "sun" | "auto" | "calendar" | "pencil" | "check" | "close" | "bars" | "ring" | "back" | "stack" | "import";
 
 import type { ReactElement } from "react";
 
@@ -72,6 +72,12 @@ const PATHS: Record<IconName, ReactElement> = {
   ),
   chevron: <path d="m9.5 6 6 6-6 6" />,
   back: <path d="m14.5 6-6 6 6 6" />,
+  import: (
+    <>
+      <path d="M12 3.5V14M7.5 9.5 12 14l4.5-4.5" />
+      <path d="M5.5 13.5v6.5h13v-6.5" />
+    </>
+  ),
   stack: (
     <>
       <rect x="8" y="3.5" width="8" height="17" rx="2.5" />

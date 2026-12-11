@@ -16,6 +16,7 @@ import { useExpenses } from "../../data/store";
 import { CURRENCIES } from "../../data/format";
 import type { Category } from "../../data/types";
 import { CategoryForm, EMOJI_CHOICES } from "../categories/CategoryForm";
+import { BackupRows } from "./Backup";
 import "./settings.css";
 
 export type Theme = "auto" | "light" | "dark";
@@ -76,6 +77,13 @@ export function SettingsScreen({
         <motion.div layout transition={springMove} className="set-row-wrap set-add">
           <Row icon="plus" title="Yeni kategori" onClick={() => show({ mode: "new" })} />
         </motion.div>
+      </Section>
+
+      <Section
+        title="Yedek"
+        footer="Verilerin sadece bu cihazda duruyor. Yedek tek bir dosya: Excel'de açılabilir, başka bir cihaza taşınıp geri yüklenebilir. Düzenli yedek almanı öneririm."
+      >
+        <BackupRows onToast={onToast} />
       </Section>
 
       <Section title="Para birimi" footer="Değiştirince tüm tutarlar yeni simgeyle gösterilir. Kur çevirisi yapılmaz, rakamlar aynı kalır.">

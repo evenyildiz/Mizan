@@ -18,7 +18,7 @@
 - [x] Kategori dağılımı (grafik): çubuk ve halka görünümü, önceki aylar, kategori detayı
 - [x] Geçmiş ekranı: düzenleme ve silme (ay sütunları, gün gün liste, kaydırarak silme, geri al)
 - [x] Ayarlar: kategori ekleme/düzenleme/silme, para birimi, tema
-- [ ] Yedek al / geri yükle
+- [x] Yedek al / geri yükle (tek dosya, Excel'de açılır; birleştir veya tamamen değiştir)
 
 ## Aşama 4: Cilalama
 - [ ] Telefonda ana ekrana eklenebilme

@@ -85,9 +85,15 @@ type Store = State & {
   removeCategory: (id: string) => { category: Category; index: number } | null;
   restoreCategory: (category: Category, index: number) => void;
   setCurrency: (code: string) => void;
+  /** Tüm verileri değiştirir (yedekten geri yükleme). Önce mevcut hali cihazda
+   *  ayrı bir anahtara ("keto:onceki-hal") kopyalar; geri almak için eski hali döner. */
+  replaceAll: (data: State) => State;
 };
 
 const Ctx = createContext<Store | null>(null);
+
+/** Geri yüklemeden hemen önceki halin cihazdaki kopyası */
+const PREVIOUS_KEY = "keto:onceki-hal";
 
 function initialState(): { state: State; issue: StorageIssue; canSave: boolean } {
   const r = loadData();
@@ -169,6 +175,16 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
       },
       restoreCategory: (category, index) => dispatch({ type: "restoreCategory", category, index }),
       setCurrency: (code) => dispatch({ type: "setCurrency", currency: code }),
+      replaceAll(data) {
+        const before: State = { expenses: state.expenses, categories: state.categories, settings: state.settings };
+        try {
+          localStorage.setItem(PREVIOUS_KEY, JSON.stringify({ version: 1, savedAt: new Date().toISOString(), ...before }));
+        } catch {
+          /* yer yoksa yine de devam: "Geri al" bellekteki kopyayla çalışır */
+        }
+        dispatch({ type: "replace", state: { expenses: data.expenses, categories: data.categories, settings: data.settings } });
+        return before;
+      },
       addCategory({ name, emoji, color = suggestColor() }) {
         const category: Category = { id: newId(), name: name.trim(), emoji, color };
         dispatch({ type: "addCategory", category });

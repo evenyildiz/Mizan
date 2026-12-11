@@ -1,7 +1,10 @@
 // Açılan panel (iOS sheet gibi): aşağıdan yaylanarak gelir, arkası kararır,
 // aşağı sürükleyince veya arkaya dokununca kapanır. Panelin kendisi sıvı cam.
+// Panel, hangi ekrandan açılırsa açılsın Keto'nun en üst katmanına yerleşir
+// (cam kartların içinde açılınca sıkışmasın diye).
 
 import type { ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Glass } from "./Glass";
 import { springSheet } from "./motion";
@@ -22,7 +25,8 @@ export function Sheet({
   className?: string;
   children: ReactNode;
 }) {
-  return (
+  const host = (typeof document !== "undefined" && document.querySelector(".keto-root")) || null;
+  const tree = (
     <AnimatePresence onExitComplete={onClosed}>
       {open && (
         <>
@@ -58,4 +62,5 @@ export function Sheet({
       )}
     </AnimatePresence>
   );
+  return host ? createPortal(tree, host) : tree;
 }
