@@ -106,3 +106,12 @@
 - **Telefonda paylaşma menüsü, bilgisayarda indirme.** iPhone'da "Dosyalar'a Kaydet" veya mesajla gönderme seçilebiliyor. Son yedeğin tarihi cihazda ayrı bir anahtarda ("keto:son-yedek") tutuluyor ve Ayarlar'da gösteriliyor.
 - **Geri yüklerken her seferinde soruluyor** (senin seçimin): "Birleştir" aynı kimlikli harcamaları tekrar eklemiyor, hiçbir şey silmiyor, aynı adlı kategorileri birleştiriyor, mevcut para birimini koruyor. "Tamamen değiştir" her şeyi yedektekiyle değiştiriyor. İkisinde de önce mevcut hal cihazda ayrı bir anahtara ("keto:onceki-hal") kopyalanıyor ve 5 saniye "Geri al" çıkıyor.
 - **Açılan paneller artık hep en üst katmanda açılıyor** (`design/Sheet.tsx`). Ayarlar'daki cam kartların içinden açılan paneller kartın içine sıkışıyordu.
+
+## 2026-12-11: Telefonda ana ekrana eklenebilme
+
+- **Uygulama ikonu: "Böğürtlen"** (senin seçimin): koyu böğürtlen zemin, beyaz-pembe cam mercek. Mercek yine iki eşit dairenin kesişimi (29°). Ana kaynak `app/public/icon.svg`; iPhone (180 px), Android (192, 512 px) resimleri bu çizimden bilgisayardaki tarayıcıyla bir kez üretildi, ek araç kurulmadı. Telefonlar köşeleri kendisi yuvarladığı için ikon tam kare; tarayıcı sekmesi için köşeleri yuvarlatılmış `favicon.svg`.
+- **Uygulama bilgileri** `app/public/manifest.webmanifest` içinde: ad, ikonlar, açılış rengi, tam ekran açılma.
+- **İnternetsiz çalışma: ek araç olmadan, kendi yazdığımız küçük bir yardımcı** (`src/keto/pwa/`). Yapım sırasında o sürümün tüm dosyalarının listesi çıkarılıp telefona kaydediliyor; internet yokken Keto bu kopyadan açılıyor. Sayfanın kendisi önce internetten deneniyor (güncel kalsın diye). Harcama verilerine dokunmuyor. Yeni sürüm internete bağlıyken açılınca kendiliğinden devreye giriyor. Geliştirme sırasında kapalı.
+- **Adresler göreli** (`base: "./"`), Keto hangi adreste yayınlanırsa (ör. `kullanici.github.io/keto/`) orada çalışıyor.
+- **Yayın yeri: GitHub Pages** (senin seçimin), ücretsiz. `main`'e her gönderimde uygulama GitHub'da yapılıp yayınlanıyor (`.github/workflows/yayinla.yml`). Adımlar `docs/yayinlama.md` içinde.
+- **Dikkat:** GitHub Pages ücretsiz sürümde açık depo istiyor; açık olan kod, belgeler ve kayıt geçmişi. Kayıt geçmişinde kayıtları yapanın e-posta adresi de görünür.

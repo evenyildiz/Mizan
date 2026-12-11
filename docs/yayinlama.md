@@ -1,0 +1,34 @@
+# Keto'yu iPhone'a kurmak (GitHub Pages)
+
+Keto internette bir adreste durur, iPhone'da Safari ile açılıp ana ekrana eklenir.
+**Sadece uygulamanın kendisi** internette durur. Harcamaların yine sadece telefonunda kalır,
+hiçbir yere gönderilmez.
+
+## Bir kerelik hazırlık (sen yaparsın)
+1. https://github.com adresinde bir hesap aç (yoksa).
+2. Sağ üstteki **+** → **New repository**:
+   - Ad: `keto`
+   - **Public** seç (GitHub Pages ücretsiz sürümde açık depo ister; açık olan sadece kod, verilerin değil)
+   - README, .gitignore gibi kutuları **işaretleme** (depo boş olsun)
+3. Depoda **Settings → Pages → Build and deployment → Source: GitHub Actions** seç.
+4. Depo adresini (ör. `https://github.com/kullaniciadin/keto`) Claude'a ver. Kodu Claude gönderir;
+   ilk seferde Windows bir GitHub giriş penceresi açar, girişi sen yaparsın.
+
+## Sonrası (kendiliğinden)
+- Her gönderimden birkaç dakika sonra Keto şu adreste güncellenir:
+  `https://kullaniciadin.github.io/keto/`
+- Depodaki **Actions** sekmesinde yeşil tik = yayın tamam.
+
+## iPhone'a ekleme
+1. iPhone'da **Safari** ile adresi aç (Chrome değil, Safari).
+2. Alttaki **Paylaş** düğmesi → **Ana Ekrana Ekle** → **Ekle**.
+3. Artık Keto ana ekranda uygulama gibi açılır, internet olmadan da çalışır.
+
+## Verilerini taşımak
+Telefondaki Keto boş başlar (bilgisayardaki Keto'dan ayrıdır).
+Bilgisayardaki verileri taşımak için: bilgisayarda **Ayarlar → Yedek al** → dosyayı telefona gönder
+(AirDrop, e-posta, mesaj) → telefonda **Ayarlar → Yedekten geri yükle**.
+
+## Güncellemeler
+Yeni bir sürüm yayınlanınca telefondaki Keto, internete bağlıyken açıldığında onu kendiliğinden alır.
+Bazen değişikliği görmek için uygulamayı bir kez tamamen kapatıp açmak gerekir.
