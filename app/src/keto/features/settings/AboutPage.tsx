@@ -48,7 +48,7 @@ export function AboutPage({ open, onClose, onToast }: { open: boolean; onClose: 
         <motion.div
           className="about"
           role="dialog"
-          aria-label="mizan nedir, nasıl çalışır?"
+          aria-label="Mizan nedir, nasıl çalışır?"
           initial={{ x: "100%" }}
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
@@ -112,7 +112,7 @@ export function AboutPage({ open, onClose, onToast }: { open: boolean; onClose: 
 
             <button type="button" className="keto-btn keto-btn-filled about-share" onClick={() => shareApp(onToast)}>
               <Icon name="export" size={20} weight={2} />
-              mizan'ı paylaş
+              Mizan'ı paylaş
             </button>
 
             <p className="about-foot">

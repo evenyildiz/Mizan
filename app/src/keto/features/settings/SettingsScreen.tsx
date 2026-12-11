@@ -114,8 +114,8 @@ export function SettingsScreen({
       </Section>
 
       <Section title="Hakkında" footer="Çevrene mizan'ı anlatmak için bu sayfayı gösterebilir ya da adresi paylaşabilirsin.">
-        <Row icon="info" title="mizan nedir, nasıl çalışır?" chevron onClick={() => setAbout(true)} />
-        <Row icon="export" title="mizan'ı paylaş" onClick={() => shareApp(onToast)} />
+        <Row icon="info" title="Mizan nedir, nasıl çalışır?" chevron onClick={() => setAbout(true)} />
+        <Row icon="export" title="Mizan'ı paylaş" onClick={() => shareApp(onToast)} />
       </Section>
 
       <AboutPage open={about} onClose={() => setAbout(false)} onToast={onToast} />
