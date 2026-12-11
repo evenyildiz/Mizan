@@ -40,12 +40,16 @@
   --keto-blob-1: rgba(255, 200, 251, 0.60);
   --keto-blob-2: rgba(162, 103, 105, 0.16);
   --keto-blob-3: rgba(88, 44, 77, 0.10);
-  --keto-glass-bg: rgba(255, 248, 250, 0.60);
-  --keto-glass-tint: rgba(255, 200, 251, 0.12);
-  --keto-glass-blur: blur(22px) saturate(180%);
-  --keto-glass-edge: rgba(255, 255, 255, 0.9);
-  --keto-glass-edge-2: rgba(255, 255, 255, 0.25);
-  --keto-glass-line: rgba(88, 44, 77, 0.10);
+  /* Cam: saydam, arkası hafif bulanık; kenarlarda belirgin ışık */
+  --keto-glass-bg: rgba(255, 248, 250, 0.30);
+  --keto-glass-tint: rgba(255, 200, 251, 0.10);
+  --keto-glass-blur: blur(14px) saturate(200%) brightness(1.04);
+  --keto-glass-edge: rgba(255, 255, 255, 1);
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.45);
+  --keto-glass-line: rgba(88, 44, 77, 0.08);
+  --keto-glass-shine: rgba(255, 255, 255, 0.55);   /* üst kenardaki parlak şerit */
+  --keto-glass-inner: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.25);
   --keto-shadow-sm: 0 1px 2px rgba(88, 44, 77, 0.05), 0 4px 14px rgba(88, 44, 77, 0.06);
   --keto-shadow-md: 0 2px 6px rgba(88, 44, 77, 0.05), 0 12px 32px rgba(88, 44, 77, 0.10);
   --keto-shadow-lg: 0 4px 12px rgba(88, 44, 77, 0.06), 0 24px 60px rgba(88, 44, 77, 0.16);
@@ -108,11 +112,14 @@
     --keto-blob-1: rgba(88, 44, 77, 0.65);
     --keto-blob-2: rgba(162, 103, 105, 0.22);
     --keto-blob-3: rgba(255, 200, 251, 0.10);
-    --keto-glass-bg: rgba(44, 24, 40, 0.55);
-    --keto-glass-tint: rgba(255, 200, 251, 0.06);
-    --keto-glass-edge: rgba(255, 255, 255, 0.30);
-    --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
-    --keto-glass-line: rgba(255, 255, 255, 0.08);
+    --keto-glass-bg: rgba(44, 24, 40, 0.28);
+    --keto-glass-tint: rgba(255, 200, 251, 0.05);
+    --keto-glass-edge: rgba(255, 255, 255, 0.55);
+    --keto-glass-edge-2: rgba(255, 255, 255, 0.14);
+    --keto-glass-line: rgba(255, 255, 255, 0.10);
+    --keto-glass-shine: rgba(255, 255, 255, 0.16);
+    --keto-glass-inner: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+      inset 0 0 12px rgba(255, 255, 255, 0.06);
     --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
     --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
     --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -139,11 +146,14 @@
   --keto-blob-1: rgba(88, 44, 77, 0.65);
   --keto-blob-2: rgba(162, 103, 105, 0.22);
   --keto-blob-3: rgba(255, 200, 251, 0.10);
-  --keto-glass-bg: rgba(44, 24, 40, 0.55);
-  --keto-glass-tint: rgba(255, 200, 251, 0.06);
-  --keto-glass-edge: rgba(255, 255, 255, 0.30);
-  --keto-glass-edge-2: rgba(255, 255, 255, 0.06);
-  --keto-glass-line: rgba(255, 255, 255, 0.08);
+  --keto-glass-bg: rgba(44, 24, 40, 0.28);
+  --keto-glass-tint: rgba(255, 200, 251, 0.05);
+  --keto-glass-edge: rgba(255, 255, 255, 0.55);
+  --keto-glass-edge-2: rgba(255, 255, 255, 0.14);
+  --keto-glass-line: rgba(255, 255, 255, 0.10);
+  --keto-glass-shine: rgba(255, 255, 255, 0.16);
+  --keto-glass-inner: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+    inset 0 0 12px rgba(255, 255, 255, 0.06);
   --keto-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
   --keto-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
   --keto-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);

@@ -61,26 +61,29 @@ body { background: #ffeef2; }
   position: relative;
   isolation: isolate;
   background:
+    /* üst kenarda ince parlak şerit: ışık camın üst yüzeyinden yansıyor */
+    linear-gradient(180deg, var(--keto-glass-shine) 0%, rgba(255, 255, 255, 0) 38%),
     linear-gradient(var(--keto-glass-tint), var(--keto-glass-tint)),
     var(--keto-glass-bg);
   -webkit-backdrop-filter: var(--keto-glass-blur);
   backdrop-filter: var(--keto-glass-blur);
-  box-shadow: var(--keto-shadow-md), 0 0 0 0.5px var(--keto-glass-line);
+  box-shadow: var(--keto-glass-inner), var(--keto-shadow-md), 0 0 0 0.5px var(--keto-glass-line);
   transition: background-color 0.4s ease, box-shadow 0.3s ease;
 }
-/* kenardaki ışık yansıması: üst-sol ve alt-sağ köşelerde parlak, ortada kaybolan ince çizgi */
+/* kenardaki ışık yansıması: sol üst ve sağ alt köşelerde parlak, ortada incelen çizgi */
 .keto-glass::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 1.5px;
   background: linear-gradient(
-    150deg,
+    135deg,
     var(--keto-glass-edge) 0%,
-    var(--keto-glass-edge-2) 30%,
-    transparent 50%,
-    var(--keto-glass-edge-2) 75%,
+    var(--keto-glass-edge-2) 22%,
+    transparent 45%,
+    transparent 58%,
+    var(--keto-glass-edge-2) 80%,
     var(--keto-glass-edge) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -114,7 +117,8 @@ body { background: #ffeef2; }
     linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
     var(--keto-accent);
   color: var(--keto-on-accent);
-  box-shadow: var(--keto-shadow-lg), 0 0 0 0.5px var(--keto-glass-line);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.15),
+    var(--keto-shadow-lg), 0 0 0 0.5px var(--keto-glass-line);
 }
 
 /* Cam desteklenmeyen tarayıcılarda: daha dolu bir zemin, yazı yine okunur */
