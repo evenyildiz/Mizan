@@ -1,5 +1,7 @@
 # mizan'ı iPhone'a kurmak (GitHub Pages)
 
+**Adres:** https://evenyildiz.github.io/Mizan/ · **Depo:** https://github.com/evenyildiz/Mizan
+
 mizan internette bir adreste durur, iPhone'da Safari ile açılıp ana ekrana eklenir.
 **Sadece uygulamanın kendisi** internette durur. Harcamaların yine sadece telefonunda kalır,
 hiçbir yere gönderilmez.

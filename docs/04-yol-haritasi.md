@@ -21,7 +21,7 @@
 - [x] Yedek al / geri yükle (tek dosya, Excel'de açılır; birleştir veya tamamen değiştir)
 
 ## Aşama 4: Cilalama
-- [ ] Telefonda ana ekrana eklenebilme (hazır: ikon, internetsiz çalışma, otomatik yayın; GitHub deposu ve iPhone'a ekleme kaldı, bkz. `yayinlama.md`)
+- [x] Telefonda ana ekrana eklenebilme: yayında, https://evenyildiz.github.io/Mizan/ (iPhone'a ekleme adımları `yayinlama.md` içinde)
 - [x] Marka kimliği: Keto → mizan (renkler, yazı tipleri, logo, ikon)
 - [x] Açılış animasyonu (mizan videosu, atlanabilir)
 - [ ] Küçük animasyonlar ve son rötuşlar
