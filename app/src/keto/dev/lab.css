@@ -176,3 +176,28 @@
   font-variant-numeric: tabular-nums;
   box-shadow: var(--keto-shadow-sm), 0 0 0 0.5px var(--keto-glass-line);
 }
+
+/* Palet denemesi düğmesi */
+.lab-pal {
+  display: flex;
+  padding: 4px;
+  margin-bottom: var(--keto-s4);
+  border-radius: var(--keto-r-pill);
+}
+.lab-pal button {
+  appearance: none;
+  border: 0;
+  background: none;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: 8px 0;
+  border-radius: var(--keto-r-pill);
+  color: var(--keto-label-2);
+  font: 600 13px/18px var(--keto-font);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.lab-pal button.on { color: var(--keto-on-accent); }
+.lab-pal button > span:not(.lab-pal-pill) { position: relative; z-index: 1; }
+.lab-pal-pill { position: absolute; inset: 0; border-radius: inherit; background: var(--keto-accent); box-shadow: var(--keto-shadow-sm); }

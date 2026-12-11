@@ -17,6 +17,12 @@ const THEME_NEXT: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "
 const THEME_ICON: Record<Theme, IconName> = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_NAME: Record<Theme, string> = { auto: "Otomatik", light: "Açık", dark: "Koyu" };
 
+// Denenen paletler (palet düğmesi)
+const PALETTES = [
+  { id: "summer", name: "Summer Ocean" },
+  { id: "nightfall", name: "Vivid Nightfall" },
+];
+
 const SHARES = [34, 22, 20, 14, 10];
 const TOTAL = 12480.5;
 
@@ -43,6 +49,11 @@ export function GlassLab() {
   const [theme, setTheme] = useState<Theme>("auto");
   const [tab, setTab] = useState("ozet");
   const [sheet, setSheet] = useState(false);
+  const [palette, setPalette] = useState(() => localStorage.getItem("keto-trial-palette") ?? "summer");
+  const pickPalette = (id: string) => {
+    setPalette(id);
+    localStorage.setItem("keto-trial-palette", id);
+  };
 
   // Kaydırınca büyük başlık küçülüp üstteki cama yerleşir
   const { scrollY } = useScroll();
@@ -51,7 +62,11 @@ export function GlassLab() {
   const barOpacity = useTransform(scrollY, [30, 70], [0, 1]);
 
   return (
-    <div className="keto-root lab" data-theme={theme === "auto" ? undefined : theme}>
+    <div
+      className="keto-root lab"
+      data-theme={theme === "auto" ? undefined : theme}
+      data-palette={palette === "summer" ? undefined : palette}
+    >
       <Backdrop />
 
       {/* Üst cam başlık: kaydırınca belirir */}
@@ -76,6 +91,23 @@ export function GlassLab() {
             />
           </div>
         </div>
+
+        {/* Palet denemesi */}
+        <Glass className="lab-pal" role="radiogroup" aria-label="Palet">
+          {PALETTES.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              role="radio"
+              aria-checked={palette === p.id}
+              className={palette === p.id ? "on" : ""}
+              onClick={() => pickPalette(p.id)}
+            >
+              {palette === p.id && <motion.span layoutId="lab-pal-pill" className="lab-pal-pill" transition={springMove} />}
+              <span>{p.name}</span>
+            </button>
+          ))}
+        </Glass>
 
         {/* Bu ay kartı */}
         <motion.section
