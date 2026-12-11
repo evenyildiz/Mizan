@@ -4,7 +4,7 @@
 > Claude Code biten adımları [x] ile işaretler.
 
 ## Aşama 1: Temel
-- [ ] Proje kurulumu (Claude Code teknolojiyi seçer, `kararlar.md`'ye yazar)
+- [x] Proje kurulumu (Claude Code teknolojiyi seçer, `kararlar.md`'ye yazar)
 - [ ] Tasarım kimliği koda aktarılır (renkler, yazı tipleri, butonlar)
 - [ ] Cam efekti ve temel animasyonlar (yaylanma, dokunma tepkisi) hazırlanır.
       Önce küçük bir deneme ekranında bana gösterilir, ben beğenince devam edilir.

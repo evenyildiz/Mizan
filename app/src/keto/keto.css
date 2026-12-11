@@ -1,0 +1,44 @@
+/* Keto'nun temel stilleri. Tüm Keto stilleri .keto-root altında kalır,
+   böylece başka bir uygulamaya taşındığında oradaki stillere karışmaz. */
+:root { color-scheme: light dark; }
+html, body, #root { height: 100%; margin: 0; }
+
+.keto-root {
+  --keto-accent: #003049;
+  --keto-bg: #F2F2F7;
+  --keto-label: #000000;
+  --keto-label-2: rgba(60, 60, 67, 0.6);
+
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--keto-bg);
+  color: var(--keto-label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .keto-root {
+    --keto-accent: #5FA8D3;
+    --keto-bg: #000000;
+    --keto-label: #FFFFFF;
+    --keto-label-2: rgba(235, 235, 245, 0.6);
+  }
+}
+
+.keto-wordmark {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--keto-accent);
+}
+
+.keto-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--keto-label-2);
+}
